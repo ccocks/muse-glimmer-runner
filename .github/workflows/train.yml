@@ -65,6 +65,6 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "training-runner"
           git config user.email "training-runner@users.noreply.github.com"
-          git add -f poc/runs/*.log poc/runs/foreman_state.json
+          git add -f poc/runs/*.log poc/runs/foreman_state.json poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json
           git diff --cached --quiet || git commit -m "progress $(date -u +%FT%TZ)"
           git push || echo "push failed (non-fatal)"
