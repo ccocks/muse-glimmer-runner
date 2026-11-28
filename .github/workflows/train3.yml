@@ -54,7 +54,11 @@ jobs:
           ACCOUNTS: dj49mc6k
           FOREMAN_STATE: poc/runs/foreman_state3.json
           PY: python
-        run: python -u poc/runs/foreman.py 2>&1 | tee -a poc/runs/foreman3.log
+        # pipefail: without it tee swallows the foreman's exit code and a crash
+        # shows up as a green step.
+        run: |
+          set -o pipefail
+          python -u poc/runs/foreman.py 2>&1 | tee -a poc/runs/foreman3.log
 
       - name: persist progress
         if: always()
@@ -67,6 +71,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "training-runner"
           git config user.email "training-runner@users.noreply.github.com"
-          git add -f poc/runs/*.log poc/runs/foreman_state3.json poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json
+          # A first run has no state file yet, and an unmatched pathspec makes
+          # git add exit 128 under bash -e. Stage it only when it exists.
+          git add -f poc/runs/*.log poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json || true
+          [ -f poc/runs/foreman_state3.json ] && git add -f poc/runs/foreman_state3.json || true
           git diff --cached --quiet || git commit -m "progress a3 $(date -u +%FT%TZ)"
           git push || { git pull --rebase --autostash && git push; }

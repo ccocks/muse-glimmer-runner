@@ -52,7 +52,11 @@ jobs:
           FIREWORKS_TOKEN: ${{ secrets.FIREWORKS_TOKEN }}
           FIREWORKS_TOKEN2: ${{ secrets.FIREWORKS_TOKEN2 }}
           PY: python
-        run: python -u poc/runs/foreman.py 2>&1 | tee -a poc/runs/foreman.log
+        # pipefail: without it tee swallows the foreman's exit code and a crash
+        # shows up as a green step.
+        run: |
+          set -o pipefail
+          python -u poc/runs/foreman.py 2>&1 | tee -a poc/runs/foreman.log
 
       - name: persist progress
         if: always()

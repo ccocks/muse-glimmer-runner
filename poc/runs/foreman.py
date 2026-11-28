@@ -43,8 +43,8 @@ MAX_ATTEMPTS = 60
 POLL = 10
 EVAL = "poc/data/eval_small.jsonl"
 DONE_MARKERS = ("Promoting", "saved model", "training complete")
-TOKENS = {"genlabs": os.environ["FIREWORKS_TOKEN"],
-          "caeso-malik-cgyu96ql": os.environ["FIREWORKS_TOKEN2"],
+TOKENS = {"genlabs": os.environ.get("FIREWORKS_TOKEN", ""),
+          "caeso-malik-cgyu96ql": os.environ.get("FIREWORKS_TOKEN2", ""),
           "dj49mc6k": os.environ.get("FIREWORKS_TOKEN3", "")}
 
 C = "poc/data/traces/clean"
