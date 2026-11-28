@@ -44,6 +44,7 @@ jobs:
             gunzip -c "$f" > "poc/data/traces/clean/$(basename "${f%.gz}")"
           done
           cp data/eval_small.jsonl poc/data/eval_small.jsonl
+          cp data/eval_agent_300.jsonl poc/data/eval_agent_300.jsonl
           ls -lh poc/data/traces/clean poc/data/eval_small.jsonl
 
       - name: train

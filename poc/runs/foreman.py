@@ -41,7 +41,9 @@ MORE = RUNS / "queue_more.json"
 SAVE_EVERY = 8
 MAX_ATTEMPTS = 60
 POLL = 10
-EVAL = "poc/data/eval_small.jsonl"
+# 300 held-out greghavens 'val' rows: a split training never touches. The old
+# 11-row eval could not distinguish two adapters; every run now scores on this.
+EVAL = "poc/data/eval_agent_300.jsonl"
 DONE_MARKERS = ("Promoting", "saved model", "training complete")
 TOKENS = {"genlabs": os.environ.get("FIREWORKS_TOKEN", ""),
           "caeso-malik-cgyu96ql": os.environ.get("FIREWORKS_TOKEN2", ""),
@@ -50,6 +52,15 @@ TOKENS = {"genlabs": os.environ.get("FIREWORKS_TOKEN", ""),
 C = "poc/data/traces/clean"
 E = f"{C}/fork_e_union_16k.jsonl"
 O = f"{C}/real_orchard_22k.jsonl"
+# 1 epoch over ~34M tokens, built by poc/build_mixes.py. The _b file is a
+# different sample of the same recipe, so wave 2 adds unseen rows instead of
+# running the same rows twice (that is what produced fable's CE 0.0073).
+MIX_T = f"{C}/mix_teacher.jsonl"
+MIX_T_B = f"{C}/mix_teacher_b.jsonl"
+MIX_U = f"{C}/mix_ultra.jsonl"
+MIX_U_B = f"{C}/mix_ultra_b.jsonl"
+MIX_V = f"{C}/mix_verified.jsonl"
+MIX_V_B = f"{C}/mix_verified_b.jsonl"
 
 
 def job(name, src, batch, seq, epochs, rank):
@@ -60,36 +71,29 @@ def job(name, src, batch, seq, epochs, rank):
 
 # Sized to fill a session, not to finish in half an hour.
 #
-# Naming: <corpus>[_<variant>]_<account>. The corpus is the data, not a codename:
-#   fable   = 739 Fable-5.1-Max reasoning traces        (fork_f_32k.jsonl)
-#   union   = 2,737 deduped public Claude-Code sessions  (fork_e_union_16k.jsonl)
-#   orchard = 1,600 test-verified Orchard SWE runs       (real_orchard_22k.jsonl)
-# and <account> is a=genlabs, b=caeso-malik-cgyu96ql, c=dj49mc6k.
-# Variants: _1ep = one epoch instead of the default, _r64 = LoRA rank 64, not 128.
+# Queue, 2026-11-28 evening. Every job trains ONE epoch over ~34M tokens of a
+# mixed corpus, so no row repeats inside a run. Names are the data, not codenames:
+#   mix_teacher  = greghavens 30% / orchard 30% / UltraData 30% / fable 10%
+#   mix_ultra    = UltraData 55% / greghavens 20% / orchard 15% / union 10%
+#   mix_verified = orchard 40% / greghavens 25% / UltraData 25% / union 10%
+# `_b` is a second, disjoint sample of the same recipe: wave 2 sees new rows.
 #
-# Names must be unique across all accounts. progress() reads poc/runs/<name>.log,
-# so two jobs sharing a name read each other's step counts, and the resume logic
-# then finds no matching checkpoint and restarts the run from zero. Every queued
-# job therefore carries its account tag; the three already-running jobs predate
-# the convention and are unique on their own.
+# The completed runs (fable, union, orchard_c and the earlier forks) keep their
+# logs and checkpoints in poc/runs/ and poc/sft_logs/; they are history, not part
+# of the queue. Names must stay unique across accounts because progress() reads
+# poc/runs/<name>.log.
 QUEUES = {
     "genlabs": [
-        dict(job("fable", "fork_f_32k.jsonl", 4, 30720, 3, 128), ref="genlabs/run-d0cf92ae3177472b8c07519252328eb4/step-88"),
-        job("union_a", E, 8, 16384, 2, 128),
-        job("fable_1ep_a", "fork_f_32k.jsonl", 4, 30720, 1, 128),
+        job("mix_teacher", MIX_T, 8, 24576, 1, 128),
+        job("mix_teacher_b", MIX_T_B, 8, 24576, 1, 128),
     ],
     "caeso-malik-cgyu96ql": [
-        dict(job("union", E, 8, 16384, 2, 128), ref="caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56"),
-        job("fable_b", "fork_f_32k.jsonl", 4, 30720, 3, 128),
-        job("union_r64_b", E, 8, 16384, 1, 64),
-        job("orchard_r64_b", O, 4, 24576, 2, 64),
+        job("mix_ultra", MIX_U, 8, 24576, 1, 128),
+        job("mix_ultra_b", MIX_U_B, 8, 24576, 1, 128),
     ],
-    # Third account: its own workflow (train3.yml), so it starts while the other
-    # two are mid-session. Job names must be unique across accounts — progress()
-    # reads poc/runs/<name>.log, so reusing "fable" would read the other run's steps.
     "dj49mc6k": [
-        job("orchard_c", O, 4, 24576, 2, 128),
-        job("fable_c", "fork_f_32k.jsonl", 4, 30720, 3, 128),
+        job("mix_verified", MIX_V, 8, 24576, 1, 128),
+        job("mix_verified_b", MIX_V_B, 8, 24576, 1, 128),
     ],
 }
 
@@ -214,7 +218,7 @@ def launch(acct: str, j, ref: str | None) -> subprocess.Popen:
            "--dataset", j["data"], "--eval-dataset", EVAL,
            "--epochs", str(j["epochs"]), "--batch-size", str(j["batch"]),
            "--max-seq-len", str(j["seq"]), "--lora-rank", str(j["rank"]),
-           "--log-path", f"poc/sft_logs/{j['name']}", "--max-eval-seqs", "11",
+           "--log-path", f"poc/sft_logs/{j['name']}", "--max-eval-seqs", "200",
            "--dcp-save-interval", str(SAVE_EVERY), "--output-model-id", j["model"]]
     if ref:
         cmd += ["--init-from-checkpoint", ref]
