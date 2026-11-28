@@ -1787,3 +1787,63 @@ Intermediate checkpoints are resumable only; set sampler_save_interval for infer
 {"type": "metrics", "step": 255, "ce_loss": 0.4236400063839835, "ppl": 1.527511600368414, "tokens_per_sec": 4582.850919370876, "lr": 0.0001}
 {"type": "metrics", "step": 256, "ce_loss": 0.36344288417469456, "ppl": 1.4382727064266014, "tokens_per_sec": 4813.240951789041, "lr": 0.0001}
 Received SIGTERM — raising SystemExit for cleanup
+
+=== foreman 21:24:42 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
+
+=== foreman 21:25:25 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
+
+=== foreman 21:26:09 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
+
+=== foreman 21:26:57 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
+
+=== foreman 21:27:45 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
+
+=== foreman 21:28:42 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
+
+PREFLIGHT WARNINGS
+  ! eval dataset missing: poc/data/eval_small.jsonl
+
+refusing to launch: fix the missing paths above
