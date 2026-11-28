@@ -1,9 +1,14 @@
 """Durable queue runner: one serverless training job at a time per account.
 
 A Fireworks serverless run dies when its session ends (~6 h), and a dead run
-leaves the account's only slot idle. This loop owns both accounts, runs each
-account's queue in order, relaunches a job that dies before its last step, and
-never restarts something already finished.
+leaves the account's only slot idle. This loop owns every account in QUEUES,
+runs each account's queue in order, relaunches a job that dies before its last
+step, and never restarts something already finished.
+
+ACCOUNTS=genlabs,caeso-malik-cgyu96ql restricts the loop to those accounts and
+FOREMAN_STATE=poc/runs/foreman_state3.json gives it its own state file, so the
+third account can run in a second workflow without both drivers deleting each
+other's sessions.
 
 It never exits. New work is appended by writing `poc/runs/queue_more.json`:
 
@@ -31,7 +36,7 @@ PY = os.environ.get("PY", ".venv/bin/python")
 DRY = "--dry-run" in sys.argv
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "poc/runs"
-STATE = RUNS / "foreman_state.json"
+STATE = Path(os.environ.get("FOREMAN_STATE") or str(RUNS / "foreman_state.json"))
 MORE = RUNS / "queue_more.json"
 SAVE_EVERY = 8
 MAX_ATTEMPTS = 60
@@ -39,7 +44,8 @@ POLL = 10
 EVAL = "poc/data/eval_small.jsonl"
 DONE_MARKERS = ("Promoting", "saved model", "training complete")
 TOKENS = {"genlabs": os.environ["FIREWORKS_TOKEN"],
-          "caeso-malik-cgyu96ql": os.environ["FIREWORKS_TOKEN2"]}
+          "caeso-malik-cgyu96ql": os.environ["FIREWORKS_TOKEN2"],
+          "dj49mc6k": os.environ.get("FIREWORKS_TOKEN3", "")}
 
 C = "poc/data/traces/clean"
 E = f"{C}/fork_e_union_16k.jsonl"
@@ -58,7 +64,6 @@ QUEUES = {
         dict(job("fable", "fork_f_32k.jsonl", 4, 30720, 3, 128), ref="genlabs/run-d0cf92ae3177472b8c07519252328eb4/step-88"),
         job("union", E, 8, 16384, 2, 128),
         job("fable_hi", "fork_f_32k.jsonl", 4, 30720, 1, 128),
-        job("orchard_r128", O, 4, 24576, 2, 128),
     ],
     "caeso-malik-cgyu96ql": [
         dict(job("union", E, 8, 16384, 2, 128), ref="caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56"),
@@ -66,7 +71,21 @@ QUEUES = {
         job("union_r64", E, 8, 16384, 1, 64),
         job("orchard_r64", O, 4, 24576, 2, 64),
     ],
+    # Third account: its own workflow (train3.yml), so it starts while the other
+    # two are mid-session. Job names must be unique across accounts — progress()
+    # reads poc/runs/<name>.log, so reusing "fable" would read the other run's steps.
+    "dj49mc6k": [
+        job("orchard_c", O, 4, 24576, 2, 128),
+        job("fable_c", "fork_f_32k.jsonl", 4, 30720, 3, 128),
+    ],
 }
+
+# A driver only ever owns the accounts it was started with, and only those whose
+# token is present: two drivers on one account would delete each other's sessions.
+_only = os.environ.get("ACCOUNTS", "").strip()
+if _only:
+    QUEUES = {a: q for a, q in QUEUES.items() if a in set(_only.split(","))}
+QUEUES = {a: q for a, q in QUEUES.items() if TOKENS.get(a)}
 
 
 def log(*a) -> None:
