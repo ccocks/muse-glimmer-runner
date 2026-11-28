@@ -43,7 +43,8 @@ jobs:
           for f in data/*.jsonl.gz; do
             gunzip -c "$f" > "poc/data/traces/clean/$(basename "${f%.gz}")"
           done
-          ls -lh poc/data/traces/clean
+          cp data/eval_small.jsonl poc/data/eval_small.jsonl
+          ls -lh poc/data/traces/clean poc/data/eval_small.jsonl
 
       - name: train
         timeout-minutes: 295
