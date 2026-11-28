@@ -71,12 +71,18 @@ def job(name, src, batch, seq, epochs, rank):
 
 # Sized to fill a session, not to finish in half an hour.
 #
-# Queue, 2026-11-28 evening. Every job trains ONE epoch over ~34M tokens of a
-# mixed corpus, so no row repeats inside a run. Names are the data, not codenames:
+# Queue, 2026-11-28 evening. Wave 1+2: every job trains ONE epoch over ~34M
+# tokens of a mixed corpus, so no row repeats inside a run. Names are the data,
+# not codenames:
 #   mix_teacher  = greghavens 30% / orchard 30% / UltraData 30% / fable 10%
 #   mix_ultra    = UltraData 55% / greghavens 20% / orchard 15% / union 10%
 #   mix_verified = orchard 40% / greghavens 25% / UltraData 25% / union 10%
 # `_b` is a second, disjoint sample of the same recipe: wave 2 sees new rows.
+#
+# Wave 3+4 (added 23:45): Open-SWE-Traces per-turn rows, one 100 MB shard per
+# job (~175M tokens, ~6 h) and one WebArena-Pro coding-agent arm. Shards are
+# fetched and exploded at run time by poc/wave_data.py, so the repo carries no
+# shard data; offsets differ per account so no two accounts see the same rows.
 #
 # The completed runs (fable, union, orchard_c and the earlier forks) keep their
 # logs and checkpoints in poc/runs/ and poc/sft_logs/; they are history, not part
@@ -86,14 +92,26 @@ QUEUES = {
     "genlabs": [
         job("mix_teacher", MIX_T, 8, 24576, 1, 128),
         job("mix_teacher_b", MIX_T_B, 8, 24576, 1, 128),
+        job("oswe_cc", "oswe_cc.jsonl", 8, 24576, 1, 128),
+        job("oswe_swe", "oswe_swe.jsonl", 8, 24576, 1, 128),
+        job("oswe_oh", "oswe_oh.jsonl", 8, 24576, 1, 128),
+        job("oswe_cc2", "oswe_cc2.jsonl", 8, 24576, 1, 128),
     ],
     "caeso-malik-cgyu96ql": [
         job("mix_ultra", MIX_U, 8, 24576, 1, 128),
         job("mix_ultra_b", MIX_U_B, 8, 24576, 1, 128),
+        job("oswe_oc", "oswe_oc.jsonl", 8, 24576, 1, 128),
+        job("oswe_ms", "oswe_ms.jsonl", 8, 24576, 1, 128),
+        job("oswe_swe2", "oswe_swe2.jsonl", 8, 24576, 1, 128),
+        job("oswe_oc2", "oswe_oc2.jsonl", 8, 24576, 1, 128),
     ],
     "dj49mc6k": [
         job("mix_verified", MIX_V, 8, 24576, 1, 128),
         job("mix_verified_b", MIX_V_B, 8, 24576, 1, 128),
+        job("wa_pro", "wa_pro.jsonl", 8, 24576, 1, 128),
+        job("oswe_ms2", "oswe_ms2.jsonl", 8, 24576, 1, 128),
+        job("oswe_oh2", "oswe_oh2.jsonl", 8, 24576, 1, 128),
+        job("oswe_cc3", "oswe_cc3.jsonl", 8, 24576, 1, 128),
     ],
 }
 
@@ -107,6 +125,30 @@ QUEUES = {a: q for a, q in QUEUES.items() if TOKENS.get(a)}
 
 def log(*a) -> None:
     print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def ensure_data(j) -> bool:
+    """Materialise a wave-3/4 corpus from its HF shard, just before launch.
+
+    Only the shard this job needs is fetched (~100 MB, ~30 s), never the whole
+    queue: twelve corpora unpacked at once would be ~10 GB on a 14 GB runner.
+    """
+    p = Path(j["data"])
+    if p.exists():
+        return True
+    stem = p.stem
+    try:
+        from poc.wave_data import CORPORA, build
+    except Exception as e:
+        log(f"wave builder unavailable ({e})")
+        return False
+    if stem not in CORPORA:
+        return False
+    try:
+        build(stem)
+    except Exception as e:
+        log(f"{j['name']}: wave build failed: {e}")
+    return p.exists()
 
 
 def api(path: str, token: str, timeout: int = 30):
@@ -308,6 +350,15 @@ def main() -> None:
             j = q[st["idx"]]
             if st["attempts"] >= MAX_ATTEMPTS:
                 log(f"{j['name']}: {MAX_ATTEMPTS} failed launches → skipping")
+                st["idx"] += 1
+                st["attempts"], st["bad_ref"] = 0, False
+                save_state(state)
+                continue
+            # Wave 3+ data is built at run time from HF shards. If that build
+            # failed the file is absent: skip the job instead of wedging the
+            # queue behind a launch that can never read its corpus.
+            if not ensure_data(j):
+                log(f"{j['name']}: data missing ({j['data']}) → skipped")
                 st["idx"] += 1
                 st["attempts"], st["bad_ref"] = 0, False
                 save_state(state)

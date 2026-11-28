@@ -35,7 +35,7 @@ jobs:
         run: |
           python -m pip install -U pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e .
+          pip install -e . pyarrow zstandard
 
       - name: unzip corpora
         run: |
@@ -46,6 +46,7 @@ jobs:
           cp data/eval_small.jsonl poc/data/eval_small.jsonl
           cp data/eval_agent_300.jsonl poc/data/eval_agent_300.jsonl
           ls -lh poc/data/traces/clean poc/data/eval_small.jsonl
+
 
       - name: train
         timeout-minutes: 295
