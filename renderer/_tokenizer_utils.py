@@ -1,0 +1,252 @@
+"""
+Utilities for working with tokenizers. Create new types to avoid needing to import AutoTokenizer and PreTrainedTokenizer.
+
+
+Avoid importing AutoTokenizer and PreTrainedTokenizer until runtime, because they're slow imports.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Callable
+from functools import cache
+from typing import TYPE_CHECKING, Any, TypeAlias
+
+from training.tokenizer_identity import (
+    is_code_free_model_name,
+    is_kimi_k3_k31_model_name,
+    is_kimi_k3_k31_tokenizer_source,
+    is_minimax_m2_model_name,
+    is_minimax_m2_tokenizer_source,
+    is_standard_tokenizer_model_name,
+    is_standard_tokenizer_renderer_name,
+    requires_code_free_tokenizer_loading,
+)
+
+if TYPE_CHECKING:
+    # this import takes a few seconds, so avoid it on the module import when possible
+    from transformers import PreTrainedTokenizer
+
+    Tokenizer: TypeAlias = PreTrainedTokenizer
+else:
+    # make it importable from other files as a type in runtime
+    Tokenizer: TypeAlias = Any
+
+# Global registry for custom tokenizer factories
+_CUSTOM_TOKENIZER_REGISTRY: dict[str, Callable[[], Tokenizer]] = {}
+
+
+def register_tokenizer(
+    name: str,
+    factory: Callable[[], Tokenizer],
+) -> None:
+    """Register a custom tokenizer factory.
+
+    Once registered, :func:`get_tokenizer` will call ``factory()`` instead
+    of loading from HuggingFace when the given ``name`` is requested.
+
+    Args:
+        name (str): The tokenizer name (typically a HuggingFace model ID
+            like ``"Foo/foo_tokenizer"``).
+        factory (Callable[[], Tokenizer]): A callable that takes no arguments
+            and returns a Tokenizer instance.
+
+    Example::
+
+        def my_tokenizer_factory():
+            return MyCustomTokenizer()
+
+        register_tokenizer("Foo/foo_tokenizer", my_tokenizer_factory)
+    """
+    _CUSTOM_TOKENIZER_REGISTRY[name] = factory
+
+
+def get_registered_tokenizer_names() -> list[str]:
+    """Return a list of all registered custom tokenizer names.
+
+    Returns:
+        list[str]: Names of all tokenizers registered via
+            :func:`register_tokenizer`.
+    """
+    return list(_CUSTOM_TOKENIZER_REGISTRY.keys())
+
+
+def is_tokenizer_registered(name: str) -> bool:
+    """Check if a tokenizer name is registered.
+
+    Args:
+        name (str): The tokenizer name to check.
+
+    Returns:
+        bool: True if the name has been registered via
+            :func:`register_tokenizer`.
+    """
+    return name in _CUSTOM_TOKENIZER_REGISTRY
+
+
+def unregister_tokenizer(name: str) -> bool:
+    """Unregister a custom tokenizer factory.
+
+    Args:
+        name: The tokenizer name to unregister.
+
+    Returns:
+        True if the tokenizer was unregistered, False if it wasn't registered.
+    """
+    if name in _CUSTOM_TOKENIZER_REGISTRY:
+        del _CUSTOM_TOKENIZER_REGISTRY[name]
+        return True
+    return False
+
+
+def get_tokenizer(model_name: str, *, renderer_name: str | None = None, base_model: str | None = None) -> Tokenizer:
+    """Get a tokenizer by name.
+
+    Checks the custom registry first (see :func:`register_tokenizer`),
+    then falls back to HuggingFace ``AutoTokenizer``. HuggingFace
+    tokenizers are cached after first load. A known V4/V4.1
+    renderer or independently selected ``base_model`` constrains the HF
+    load to repository-installed code even if mutable artifact metadata no
+    longer identifies the family. Recognized reviewed Kimi K3/K3.1 data
+    never reaches ``AutoTokenizer`` at all: the checkpoint ships only a
+    tiktoken vocabulary behind a remote-code class, so the load builds the
+    id-identical native fast tokenizer from reviewed installed code.
+
+    Args:
+        model_name (str): HuggingFace model identifier (e.g.
+            ``"Qwen/Qwen3-8B"``) or a custom registered name.
+
+    Returns:
+        Tokenizer: A ``PreTrainedTokenizer`` instance.
+
+    Example::
+
+        from training.renderer.tokenizer import get_tokenizer
+
+        tokenizer = get_tokenizer("Qwen/Qwen3-8B")
+        tokens = tokenizer.encode("Hello world")
+    """
+    # Check custom registry first (not cached, factory handles caching if needed)
+    if (tokenizer := _CUSTOM_TOKENIZER_REGISTRY.get(model_name)) is not None:
+        return tokenizer()
+
+    return _get_hf_tokenizer(model_name, renderer_name=renderer_name, base_model=base_model)
+
+
+# Pinned revisions for Kimi K2 tokenizers, loaded directly via the custom
+# TikTokenTokenizer class (see _get_hf_tokenizer).
+_KIMI_TOKENIZER_REVISIONS: dict[str, str] = {
+    "moonshotai/Kimi-K2-Thinking": "a51ccc050d73dab088bf7b0e2dd9b30ae85a4e55",
+    "moonshotai/Kimi-K2.5": "2426b45b6af0da48d0dcce71bbce6225e5c73adc",
+    "moonshotai/Kimi-K2.6": "b5aabbfb20227ed42becbf5541dbffd213942c58",
+}
+
+
+@cache
+def _get_hf_tokenizer(
+    model_name: str, *, renderer_name: str | None = None, base_model: str | None = None
+) -> Tokenizer:
+    # lazy: tokenizer dependencies and their compatibility backport are optional.
+    from transformers.models.auto.tokenization_auto import AutoTokenizer
+    from training.tokenizer_compat import patch_duplicate_mistral_regex_kwarg
+
+    patch_duplicate_mistral_regex_kwarg()
+
+    model_name = model_name.split(":")[0]
+
+    # The selected V4/V4.1 renderer or base model is independent of mutable artifact
+    # identity. All signals constrain loading to installed code; none enables code.
+    if os.path.isdir(model_name):
+        if is_kimi_k3_k31_model_name(base_model) or is_kimi_k3_k31_tokenizer_source(model_name):
+            # Recognized reviewed Kimi K3/K3.1 data: build the native fast
+            # tokenizer from reviewed installed code; checkpoint Python
+            # stays inert even under an explicit remote-code request.
+            from training.utils.kimi_native_tokenizer import load_native_tokenizer
+
+            return load_native_tokenizer(model_name)
+        if is_minimax_m2_tokenizer_source(model_name) or any(
+            is_minimax_m2_model_name(name) for name in (base_model, renderer_name)
+        ):
+            return _load_minimax_tokenizer_json(model_name)
+        return AutoTokenizer.from_pretrained(
+            model_name,
+            trust_remote_code=(
+                not is_code_free_model_name(renderer_name)
+                and not is_code_free_model_name(base_model)
+                and not is_standard_tokenizer_renderer_name(renderer_name)
+                and not is_standard_tokenizer_model_name(base_model)
+                and not is_standard_tokenizer_model_name(model_name)
+                and not requires_code_free_tokenizer_loading(model_name)
+            ),
+        )
+
+    # Avoid gating of Llama 3 models:
+    if model_name.startswith("meta-llama/Llama-3"):
+        model_name = "thinkingmachineslabinc/meta-llama-3-instruct-tokenizer"
+
+    kwargs: dict[str, Any] = {}
+    if os.environ.get("HF_TRUST_REMOTE_CODE", "").lower() in ("1", "true", "yes"):
+        kwargs["trust_remote_code"] = True
+
+    # Kimi K2 models require the custom TikTokenTokenizer, which overrides
+    # apply_chat_template to format tool declarations as TypeScript. AutoTokenizer
+    # cannot be relied on to resolve it: on some platforms (x86_64 + certain
+    # transformers releases) the model is forced through TokenizersBackend, and on
+    # K2.5/K2.6 AutoTokenizer.from_pretrained raises outright ("Couldn't instantiate
+    # the backend tokenizer ...") instead of using Kimi's tokenization_kimi auto-map.
+    # Load the custom class directly so the result is correct regardless of the
+    # installed transformers version.
+    revision = _KIMI_TOKENIZER_REVISIONS.get(model_name)
+    if is_kimi_k3_k31_model_name(base_model) or is_kimi_k3_k31_tokenizer_source(model_name, revision=revision):
+        # Recognized reviewed Kimi K3/K3.1 hub data: the code-free path
+        # builds the id-identical fast tokenizer from the pinned data files
+        # and never touches ``auto_map``/checkpoint Python, even under the
+        # ambient env opt-in above.
+        from training.utils.kimi_native_tokenizer import load_native_tokenizer
+
+        return load_native_tokenizer(model_name, revision=revision)
+    code_free = (
+        is_code_free_model_name(renderer_name)
+        or is_code_free_model_name(base_model)
+        or is_standard_tokenizer_renderer_name(renderer_name)
+        or is_standard_tokenizer_model_name(base_model)
+        or is_standard_tokenizer_model_name(model_name)
+        or requires_code_free_tokenizer_loading(model_name, revision=revision)
+    )
+    if not code_free and model_name.startswith("moonshotai/Kimi-K2"):
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+
+        cls = get_class_from_dynamic_module("tokenization_kimi.TikTokenTokenizer", model_name, revision=revision)
+        return cls.from_pretrained(model_name, revision=revision)
+
+    if code_free:
+        # Reviewed DeepSeek V4/V4.1 data ships no remote code, and an
+        # independently selected renderer or base model supplies the same
+        # family context: the ambient env opt-in must not re-enable
+        # checkpoint-staged Python for it.
+        kwargs["trust_remote_code"] = False
+
+    if is_minimax_m2_tokenizer_source(model_name) or any(
+        is_minimax_m2_model_name(name) for name in (base_model, renderer_name)
+    ):
+        return _load_minimax_tokenizer_json(model_name, **kwargs)
+    return AutoTokenizer.from_pretrained(model_name, **kwargs)
+
+
+def _load_minimax_tokenizer_json(model_name: str, **kwargs: Any) -> Tokenizer:
+    """Preserve the serialized pre-tokenizer and declared BOS/EOS without code."""
+    # lazy: Transformers is optional and expensive at renderer module import.
+    import transformers
+    from transformers.models.auto.tokenization_auto import AutoTokenizer, get_tokenizer_config
+
+    kwargs["trust_remote_code"] = False
+    tokenizer_backend = getattr(transformers, "TokenizersBackend", None)
+    if tokenizer_backend is None:
+        # Preserve the prior installed-code reader when this optional backend is absent.
+        return AutoTokenizer.from_pretrained(model_name, **kwargs)
+    config = get_tokenizer_config(model_name, **kwargs)
+    declared_flags = {key: config[key] for key in ("add_bos_token", "add_eos_token") if key in config}
+    tokenizer = tokenizer_backend.from_pretrained(model_name, **{**declared_flags, **kwargs})
+    # The generic installed reader needs no checkpoint-code map on export.
+    tokenizer.init_kwargs.pop("auto_map", None)
+    return tokenizer

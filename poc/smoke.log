@@ -1,0 +1,67 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] You are using a model of type `muse_glimmer` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+{"rows": 40, "datums": 40, "drops": {"oversized": 0, "skipped": 0}, "planned_steps": 2, "lora_rank": 8}
+session=ts-4490b775b0fe40c5a7738c4f4c27adc6
+prefill_queue_duration is unavailable; AdaptiveConcurrencyController is using HTTP 429/503 and transport-error congestion signals instead
+base: scored 3/3
+{"label": "base", "n": 3, "passed": 0, "pass@1": 0.0, "top_failure_reasons": {"AssertionError": 3}, "prompt_tokens": 521, "sampled_tokens": 1200, "seconds": 7.7}
+{"step": 1, "epoch": 1, "loss": 0.8062, "grad_norm:last": 4320.0, "grad_norm": 4320.0, "grad_norm_rms:last": 0.1492, "grad_norm_rms": 0.1492, "grad_norm_pre_norm:last": 4320.0, "grad_norm_pre_norm": 4320.0}
+{"step": 2, "epoch": 1, "loss": 0.3197, "grad_norm:last": 1808.0, "grad_norm": 1808.0, "grad_norm_rms:last": 0.0624, "grad_norm_rms": 0.0624, "grad_norm_pre_norm:last": 1808.0, "grad_norm_pre_norm": 1808.0}
+{"step": 3, "epoch": 1, "loss": 0.3064, "grad_norm:last": 780.0, "grad_norm": 780.0, "grad_norm_rms:last": 0.0269, "grad_norm_rms": 0.0269, "grad_norm_pre_norm:last": 780.0, "grad_norm_pre_norm": 780.0}
+prefill_queue_duration is unavailable; AdaptiveConcurrencyController is using HTTP 429/503 and transport-error congestion signals instead
+tuned: scored 3/3
+{"label": "tuned", "n": 3, "passed": 2, "pass@1": 0.6667, "top_failure_reasons": {"AssertionError": 1}, "prompt_tokens": 521, "sampled_tokens": 424, "seconds": 1.7}
+{"promoted_model": "accounts/genlabs/models/muse-starter-sl-cg-smoke", "from_checkpoint": "accounts/genlabs/trainingSessions/ts-4490b775b0fe40c5a7738c4f4c27adc6/checkpoints/run-4b1423346cf44107921c75fa3e198f32-starter-tuned-4adc783b"}
+session deleted; slot freed
+{
+  "run_id": "cg-smoke",
+  "config": {
+    "file": "poc/data/code_train.jsonl",
+    "run_id": "cg-smoke",
+    "human_eval": "poc/data/humaneval.jsonl",
+    "he_limit": 3,
+    "n_train": 40,
+    "lora_rank": 8,
+    "epochs": 1,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "max_seq_len": 4096,
+    "max_tokens": 400,
+    "seed": 0,
+    "no_promote": false,
+    "keep_session": false
+  },
+  "drops": {
+    "oversized": 0,
+    "skipped": 0
+  },
+  "steps": 2,
+  "base": {
+    "label": "base",
+    "n": 3,
+    "passed": 0,
+    "pass@1": 0.0,
+    "top_failure_reasons": {
+      "AssertionError": 3
+    },
+    "prompt_tokens": 521,
+    "sampled_tokens": 1200,
+    "seconds": 7.7
+  },
+  "tuned": {
+    "label": "tuned",
+    "n": 3,
+    "passed": 2,
+    "pass@1": 0.6667,
+    "top_failure_reasons": {
+      "AssertionError": 1
+    },
+    "prompt_tokens": 521,
+    "sampled_tokens": 424,
+    "seconds": 1.7
+  },
+  "delta_pass_at_1": 0.6667,
+  "trained_steps": 3,
+  "promoted_model": "accounts/genlabs/models/muse-starter-sl-cg-smoke",
+  "session": "ts-4490b775b0fe40c5a7738c4f4c27adc6"
+}

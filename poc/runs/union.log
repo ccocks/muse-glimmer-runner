@@ -1,0 +1,1789 @@
+
+=== foreman 17:36:31 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-5786727d4fa547cea1f41ed090f41a81:fut:796c876583f44ab68605a988f943ba43' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:37:07 union epochs=2 rank=256 ref=caeso-malik-cgyu96ql/run-231da87e8f1b403284eda26a72356f51/step-304 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-231da87e8f1b403284eda26a72356f51/step-304
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-3edf5039deae453b8a10cd11eea5e257:fut:c09a093b86c5441c8eebda626126877f' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:37:34 union epochs=2 rank=256 ref=caeso-malik-cgyu96ql/run-231da87e8f1b403284eda26a72356f51/step-304 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-231da87e8f1b403284eda26a72356f51/step-304
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-796b97a6d15345938336cea124436cab:fut:0f5d70076193463dae5d94974922a1e8' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:37:59 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-109f967aa8da4a6784137ed32d863992:fut:62d1c6daada2405faa3d7a4aecb47072' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:38:26 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-092298bd6413439fabdafd60db4b2446:fut:fdd991d23adc433c89c7ad65cabf7b9d' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:38:52 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-c8f1f7fcdca54ebebf327633177f0d25:fut:3b34ee7d1187482f92b3f157bbac8686' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:39:18 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-c54643d7211b4b9d9386d7457063d77e:fut:68d367bc2b924b96a9474639b765cad0' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:39:43 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-d5617219d4894dd5b415c5092b766153:fut:ebc4831e33f14006aa50d23cfddbdb47' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:40:09 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-0967170f78bb42c48fbcaeed0373caed:fut:392bbd7d8b394bfc9cb9ae5a2bbe3964' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:40:36 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-3f73edddd6784b40ac23a988de2576d6:fut:884c14adde83416da16685c6e0e92053' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:41:01 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-b7f591efa0584696b839938aa8063b23:fut:bc6f0d332f334a2c9f56702e764106d2' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:41:27 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-934ccec29bbe41618b2ed3b9ec14f617:fut:98a44eaacdac451f9a02abe35302b407' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:41:43 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-58d5cc4ac1b9438684fb362e98321f12:fut:4020aa1bcba94666b38e173414816d4d' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:41:58 union epochs=2 rank=256 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 298, in _result_async
+    result = await self._handle_outcome(fetched, state, stack, iteration, start_time)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 594, in _handle_outcome
+    raise exc
+fireworks.training.sdk._core._exceptions.RequestFailedError: Request failed: create_model requested lora_rank=256, but trainer is configured with max lora_rank=128. for self.request_id='run-d5fda692e13447e4904a571d69521cad:fut:25c00f64f478491286f22851e894a09c' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+
+=== foreman 17:42:28 union epochs=1 rank=128 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 1   batch 8
+steps ≈ 342   tokens/step ≈ 33,048   train tokens ≈ 11,306,867 (11.31M)
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5187520924785213, "eval_ppl": 1.6799299438871471}
+{"type": "metrics", "step": 1, "ce_loss": 0.5098968450438282, "ppl": 1.6651194207654896, "tokens_per_sec": 17267.479161111678, "lr": 1.4285714285714285e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.5332943154732264, "ppl": 1.704538356586103, "tokens_per_sec": 19178.721411057155, "lr": 2.857142857142857e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.718226707573637, "ppl": 2.0507933280329387, "tokens_per_sec": 15303.491178137861, "lr": 4.2857142857142856e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.6406750526879355, "ppl": 1.8977615360268931, "tokens_per_sec": 15217.50781226001, "lr": 5.714285714285714e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.5571903983217973, "ppl": 1.745760711217786, "tokens_per_sec": 13488.851317935923, "lr": 7.142857142857143e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.514912658352974, "ppl": 1.673492329837799, "tokens_per_sec": 14305.192328688694, "lr": 8.571428571428571e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.3347291066542985, "ppl": 1.3975617437624643, "tokens_per_sec": 14014.725466836675, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.32933193059043914, "ppl": 1.3900391755445443, "tokens_per_sec": 13526.855023569135, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.41498245074822854, "ppl": 1.5143441648518383, "tokens_per_sec": 10539.048808007488, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.38910191250026477, "ppl": 1.475654931353705, "tokens_per_sec": 11065.14022289772, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.5055845860300382, "ppl": 1.6579544542330678, "tokens_per_sec": 10557.028314963904, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.3419179942524383, "ppl": 1.4076448578119414, "tokens_per_sec": 11171.003334252615, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.35637947656762403, "ppl": 1.4281493946786807, "tokens_per_sec": 10861.119630631874, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.33683900389527577, "ppl": 1.4005135683579644, "tokens_per_sec": 10455.866697212874, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.4182013706950081, "ppl": 1.5192265713124096, "tokens_per_sec": 10868.265763541876, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.5989434297461912, "ppl": 1.820194620561699, "tokens_per_sec": 11697.257055199248, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.3453405748130327, "ppl": 1.412470889769056, "tokens_per_sec": 10435.31041021795, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.4992631016691519, "ppl": 1.6475067782813912, "tokens_per_sec": 10466.132068882724, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.3081127736934948, "ppl": 1.3608544488663734, "tokens_per_sec": 10499.779185417581, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.5931839311214097, "ppl": 1.8097413438603045, "tokens_per_sec": 10317.048142025757, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.5632055000578605, "ppl": 1.756293284997033, "tokens_per_sec": 10248.864752061278, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.46184522181625776, "ppl": 1.5869996512916797, "tokens_per_sec": 10478.789752492754, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.4260675626200809, "ppl": 1.5312242251591137, "tokens_per_sec": 10341.789712899314, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.3371063528883118, "ppl": 1.4008880443058513, "tokens_per_sec": 10462.496584397122, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.519866300738985, "ppl": 1.681802778877981, "tokens_per_sec": 9086.064427476216, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.5380029033784662, "ppl": 1.7125832504574603, "tokens_per_sec": 8887.163463536825, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.35793336191760305, "ppl": 1.430370300170031, "tokens_per_sec": 8809.309702244345, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.4200460896616177, "ppl": 1.522031703928271, "tokens_per_sec": 8871.813392549224, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.49221251842296065, "ppl": 1.6359317479003155, "tokens_per_sec": 8799.308897351471, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.3636868014665229, "ppl": 1.4386235687990239, "tokens_per_sec": 8938.397741199242, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.4215227022252506, "ppl": 1.5242808151888505, "tokens_per_sec": 8768.191838826675, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.5172332883885569, "ppl": 1.6773803960394678, "tokens_per_sec": 8804.345417071972, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.47691619650631734, "ppl": 1.6110984227201994, "tokens_per_sec": 8279.152554098882, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.5033583608871834, "ppl": 1.6542675797703628, "tokens_per_sec": 8359.871103083182, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.4699419448106781, "ppl": 1.599901307947821, "tokens_per_sec": 8431.361880796598, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.5800417529062046, "ppl": 1.786113004601977, "tokens_per_sec": 8310.344817272922, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.4135927241475122, "ppl": 1.5122411021628623, "tokens_per_sec": 8406.018084544019, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.3463859465293822, "ppl": 1.4139482189319132, "tokens_per_sec": 8347.528525331643, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.43109854629756983, "ppl": 1.5389472000331843, "tokens_per_sec": 8554.029451930775, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.5694441134051249, "ppl": 1.7672843686390851, "tokens_per_sec": 8806.237021805637, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.36867809528177337, "ppl": 1.4458221117972396, "tokens_per_sec": 8505.392998990275, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.5073678553088081, "ppl": 1.6609136712330794, "tokens_per_sec": 8465.735838338604, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.3458567279373845, "ppl": 1.4132001292152856, "tokens_per_sec": 8460.528432052646, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.44636677651587153, "ppl": 1.5626244954085946, "tokens_per_sec": 8392.745289817163, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.4676589458631368, "ppl": 1.5962529011846567, "tokens_per_sec": 8363.084939434613, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.40552061236743225, "ppl": 1.5000832586994866, "tokens_per_sec": 8412.369582058445, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.5012129650351286, "ppl": 1.6507223253134564, "tokens_per_sec": 8392.417014745803, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.40290540419113174, "ppl": 1.4961653539973911, "tokens_per_sec": 8425.386185921676, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.36409564772677117, "ppl": 1.4392118649181718, "tokens_per_sec": 8278.071267741232, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.5074145847732673, "ppl": 1.6609912866528984, "tokens_per_sec": 8258.657761945089, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.577537929555393, "ppl": 1.7816464871726163, "tokens_per_sec": 8131.430119569021, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.5252342110474674, "ppl": 1.6908548188851942, "tokens_per_sec": 8369.43336697619, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.5303784464093967, "ppl": 1.699575385127878, "tokens_per_sec": 8423.943912657707, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.44702084971423656, "ppl": 1.5636469005375966, "tokens_per_sec": 8495.91051972511, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.3658278391961958, "ppl": 1.4417070158489673, "tokens_per_sec": 8548.151681318746, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.4366968857823144, "ppl": 1.5475869103587503, "tokens_per_sec": 8576.388867313568, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.5093087548841854, "ppl": 1.6641404683038763, "tokens_per_sec": 5730.425598500151, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3746133110886083, "ppl": 1.454428894339185, "tokens_per_sec": 5815.424180519078, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.28900131048864963, "ppl": 1.3350934781522112, "tokens_per_sec": 5895.454282662413, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.5018578540829415, "ppl": 1.6517872013885853, "tokens_per_sec": 5909.663154564928, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.2556721249160658, "ppl": 1.2913292638310672, "tokens_per_sec": 5977.034748816614, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.2950905902135175, "ppl": 1.343248038301299, "tokens_per_sec": 6032.394461106319, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.473866594000085, "ppl": 1.6061926969911917, "tokens_per_sec": 6069.813785847572, "lr": 0.0001}
+
+=== foreman 18:03:22 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56
+
+preflight clean
+
+launching…
+{"type": "metrics", "step": 64, "ce_loss": 0.2927612754159818, "ppl": 1.3401228319766296, "tokens_per_sec": 6081.229412083637, "lr": 0.0001}
+pipeline drain: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '7aa8502a-f36e-4861-a229-3e031c3d88e3'}
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1494, in _pipe_drain_safe
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2181, in _forward_backward_async
+    combined_future = await self._run_chunked_requests(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1899, in _run_chunked_requests
+    raise result
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2133, in _optim_step_async
+    async with self._take_turn(request_id):
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1778, in _take_turn
+    raise result
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1860, in _submit_chunk
+    untyped_future = await self._submit_parallel_backward(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1809, in _submit_parallel_backward
+    return await asyncio.shield(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 677, in execute_with_retries
+    raise e
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 637, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2071, in _send_single_forward_backward_request
+    return await client.training.forward_backward(request=request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/training.py", line 118, in forward_backward
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '7aa8502a-f36e-4861-a229-3e031c3d88e3'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1517, in main
+    step = _pipe_submit(batch, step, cursor.value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1386, in _pipe_submit
+    forward_backward = client.submit_forward_backward(batch, loss_fn="cross_entropy")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 264, in submit_forward_backward
+    return self._require_client().forward_backward(data, loss_fn, loss_fn_config=loss_fn_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 68, in admitted
+    marker = self._register_operation()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 140, in _register_operation
+    self._raise_if_sequence_failed()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 196, in _raise_if_sequence_failed
+    raise RuntimeError(
+RuntimeError: Training request sequence failed; unload this model and reconnect
+
+=== foreman 18:03:38 union epochs=1 rank=128 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 1   batch 8
+steps ≈ 342   tokens/step ≈ 33,048   train tokens ≈ 11,306,867 (11.31M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'f3aafb56-7b6a-444d-ac37-6459f352da0a'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 795, in resume
+    self._client.load_state_with_optimizer(path)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 311, in load_state_with_optimizer
+    return self._client.load_state_with_optimizer(path).result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/telemetry.py", line 373, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 802, in _load_state_async
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'f3aafb56-7b6a-444d-ac37-6459f352da0a'} with status 499 for self.request_id='run-d5689ec587324485b850ad379a0f33c0:fut:6cae439f9eba44ec985294b72a9728dd' and expected type self.model_cls=<class 'fireworks.training.sdk.types._pydantic_types.load_weights_response.LoadWeightsResponse'>
+
+=== foreman 18:03:42 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56
+
+preflight clean
+
+launching…
+dataloader.json under poc/sft_logs/union holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4361, in _create
+    future = await client.models.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/models.py", line 61, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.RateLimitError: Error code: 429 - {'error': {'message': 'create_model: maximum concurrent serverless training runs for base model accounts/fireworks/models/muse-glimmer-30b exceeded: in use 1, limit 1', 'param': None, 'code': 'RATE_LIMIT_EXCEEDED', 'type': 'error'}, 'request_id': 'aff08a45-2450-4ad9-a9d6-6e7cf39ac8e2'}
+{"type": "metrics", "step": 0, "eval_loss": 0.5187520924785213, "eval_ppl": 1.6799299438871471}
+{"type": "metrics", "step": 1, "ce_loss": 0.5098968450438282, "ppl": 1.6651194207654896, "tokens_per_sec": 14810.251554222283, "lr": 1.4285714285714285e-05}
+
+=== foreman 18:04:50 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-64 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-64
+
+preflight clean
+
+launching…
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'ff30d370-eef3-4a45-8e89-b11800e2381e'} with status 499 for self.request_id='run-ee4f4776413547788e07310bfab4b26b:fut:cb2022cc679a468088643dbfc9b8841f' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '7df808b6-1bea-4cd0-8fdd-748a314d5ade'} with status 499 for self.request_id='run-ee4f4776413547788e07310bfab4b26b:fut:8d6b3eb85e3b417183ce49af022f81b4' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'c6ab29ab-9a89-4925-bdf8-daa7fe7da455'} with status 499 for self.request_id='run-ee4f4776413547788e07310bfab4b26b:fut:5f4cb2d8150c46a291114c253135c0ab' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '22176756-b88a-4a18-a869-b570a55470b7'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '22176756-b88a-4a18-a869-b570a55470b7'} with status 499 for self.request_id='run-ee4f4776413547788e07310bfab4b26b:fut:9a9e104201814e1f913857c489acd8db' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== foreman 18:05:08 union epochs=1 rank=128 ref=None ===
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'c42ff636-1ac9-4379-b23d-def24f90ff57'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4371, in _create
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'c42ff636-1ac9-4379-b23d-def24f90ff57'} with status 499 for self.request_id='run-3d6d68a46b6a4c6bb80422c23934ccf4:fut:9c77ad3c19704d989b85a82b12fb8d9c' and expected type self.model_cls=<class 'fireworks.training.sdk.client._CreateModelResponse'>
+rows 2,737   mean 4131 tok/row   epochs 1   batch 8
+steps ≈ 342   tokens/step ≈ 33,048   train tokens ≈ 11,306,867 (11.31M)
+
+preflight clean
+
+launching…
+dataloader.json under poc/sft_logs/union holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM
+
+=== foreman 18:05:56 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+
+=== foreman 18:07:05 union epochs=1 rank=128 ref=None ===
+rows 2,737   mean 4131 tok/row   epochs 1   batch 8
+steps ≈ 342   tokens/step ≈ 33,048   train tokens ≈ 11,306,867 (11.31M)
+
+preflight clean
+
+launching…
+pipeline drain: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'ce3ac209-55f5-4821-906e-8eb012cf9309'}
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1494, in _pipe_drain_safe
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2181, in _forward_backward_async
+    combined_future = await self._run_chunked_requests(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1899, in _run_chunked_requests
+    raise result
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2133, in _optim_step_async
+    async with self._take_turn(request_id):
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1778, in _take_turn
+    raise result
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1860, in _submit_chunk
+    untyped_future = await self._submit_parallel_backward(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1809, in _submit_parallel_backward
+    return await asyncio.shield(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 677, in execute_with_retries
+    raise e
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 637, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2071, in _send_single_forward_backward_request
+    return await client.training.forward_backward(request=request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/training.py", line 118, in forward_backward
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'ce3ac209-55f5-4821-906e-8eb012cf9309'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1517, in main
+    step = _pipe_submit(batch, step, cursor.value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1386, in _pipe_submit
+    forward_backward = client.submit_forward_backward(batch, loss_fn="cross_entropy")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 264, in submit_forward_backward
+    return self._require_client().forward_backward(data, loss_fn, loss_fn_config=loss_fn_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 68, in admitted
+    marker = self._register_operation()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 140, in _register_operation
+    self._raise_if_sequence_failed()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 196, in _raise_if_sequence_failed
+    raise RuntimeError(
+RuntimeError: Training request sequence failed; unload this model and reconnect
+dataloader.json under poc/sft_logs/union holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+
+=== foreman 18:08:38 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 57, "ce_loss": 0.5093087548841854, "ppl": 1.6641404683038763, "tokens_per_sec": 1140.6957501925854, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3746133110886083, "ppl": 1.454428894339185, "tokens_per_sec": 2888.8950574566716, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.28900131048864963, "ppl": 1.3350934781522112, "tokens_per_sec": 3232.4992527568843, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.5018578540829415, "ppl": 1.6517872013885853, "tokens_per_sec": 2979.38658496893, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.2556721249160658, "ppl": 1.2913292638310672, "tokens_per_sec": 3055.8348140032363, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.2950905902135175, "ppl": 1.343248038301299, "tokens_per_sec": 3518.4097360280202, "lr": 0.0001}
+
+=== foreman 18:13:31 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 57, "ce_loss": 0.5093087548841854, "ppl": 1.6641404683038763, "tokens_per_sec": 1380.1796656510003, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3746133110886083, "ppl": 1.454428894339185, "tokens_per_sec": 4244.211909118109, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.28900131048864963, "ppl": 1.3350934781522112, "tokens_per_sec": 5979.638451272857, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.5018578540829415, "ppl": 1.6517872013885853, "tokens_per_sec": 5472.681117504583, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.2556721249160658, "ppl": 1.2913292638310672, "tokens_per_sec": 6299.667779106703, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.2950905902135175, "ppl": 1.343248038301299, "tokens_per_sec": 6976.256806210583, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.473866594000085, "ppl": 1.6061926969911917, "tokens_per_sec": 7428.678507680741, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.2927612754159818, "ppl": 1.3401228319766296, "tokens_per_sec": 7299.151425617664, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.44573729558688446, "ppl": 1.5616411626166566, "tokens_per_sec": 5191.102641218778, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.37020418348927414, "ppl": 1.4480302483492211, "tokens_per_sec": 5792.116404651915, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.5887476653982372, "ppl": 1.8017306323290865, "tokens_per_sec": 6330.745422104028, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.3742644103344662, "ppl": 1.4539215315158867, "tokens_per_sec": 6810.862531741388, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.4984456221123289, "ppl": 1.6461605255124494, "tokens_per_sec": 6606.8988098516975, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.37840867672899814, "ppl": 1.4599594724352842, "tokens_per_sec": 7006.5246657756325, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.4427038704981263, "ppl": 1.5569112187265173, "tokens_per_sec": 7148.148800100964, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.3492418428214197, "ppl": 1.4179920800830017, "tokens_per_sec": 7251.116093111988, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.4098837539283463, "ppl": 1.5066426336451686, "tokens_per_sec": 6093.29041261884, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.43621299467778296, "ppl": 1.54683822797432, "tokens_per_sec": 6879.324967822329, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.41353239445157985, "ppl": 1.512149871868968, "tokens_per_sec": 7566.340059668991, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.4676289368658237, "ppl": 1.5962049999543715, "tokens_per_sec": 7844.994486262453, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.296865831565339, "ppl": 1.3456347456286104, "tokens_per_sec": 7546.3062111462805, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.48361847043185396, "ppl": 1.621932712301796, "tokens_per_sec": 7697.043625185631, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.32427479198188175, "ppl": 1.3830272997203152, "tokens_per_sec": 7958.151940496448, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.33919891243505856, "ppl": 1.4038225552054817, "tokens_per_sec": 7888.1570434537825, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.48338733300009495, "ppl": 1.621557866262333, "tokens_per_sec": 7432.229110100687, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.4803983663769776, "ppl": 1.6167183201465367, "tokens_per_sec": 7692.294237707688, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.49739420768986714, "ppl": 1.644430638167852, "tokens_per_sec": 7647.368316340071, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.45141097329349256, "ppl": 1.570526593967987, "tokens_per_sec": 7672.216450823728, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.38550070219253224, "ppl": 1.4703503448029454, "tokens_per_sec": 7708.992344498101, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.4886387728966839, "ppl": 1.6300957784810133, "tokens_per_sec": 7561.934537938202, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.4619280459679847, "ppl": 1.587131098635021, "tokens_per_sec": 7530.389177696684, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.3701960496857909, "ppl": 1.448018470403643, "tokens_per_sec": 7587.00615357698, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.5559902142973766, "ppl": 1.7436667339321184, "tokens_per_sec": 7091.746928191415, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.47611331753130376, "ppl": 1.6098054247997995, "tokens_per_sec": 6683.90321392999, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.25474076874110047, "ppl": 1.290127136238659, "tokens_per_sec": 6858.288724141024, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.45239921618866813, "ppl": 1.5720794228758506, "tokens_per_sec": 7403.08139594751, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.4428269225121166, "ppl": 1.557102811575287, "tokens_per_sec": 7987.211762525501, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.40685634843811874, "ppl": 1.5020883128306113, "tokens_per_sec": 8063.780780906422, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.5169370564680507, "ppl": 1.6768835760139378, "tokens_per_sec": 8163.596970771923, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.43046761211783985, "ppl": 1.537976531889938, "tokens_per_sec": 8493.71962638994, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.36977857091028127, "ppl": 1.447414079594649, "tokens_per_sec": 7786.070814081493, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.46506791802598874, "ppl": 1.5921223190201075, "tokens_per_sec": 7787.511486924627, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.5241736417174174, "ppl": 1.6890625007295512, "tokens_per_sec": 7770.328210770798, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.42842885944824743, "ppl": 1.534844172268022, "tokens_per_sec": 7748.400686017618, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.35302329458741133, "ppl": 1.4233642997315175, "tokens_per_sec": 7869.485775882941, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.26374004777890897, "ppl": 1.3017897491760673, "tokens_per_sec": 7927.952182974552, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.43671326330288573, "ppl": 1.547612256202761, "tokens_per_sec": 7949.889795303857, "lr": 0.0001}
+{"type": "metrics", "step": 104, "ce_loss": 0.46182180975134257, "ppl": 1.5869624967877567, "tokens_per_sec": 8062.036522985612, "lr": 0.0001}
+{"type": "metrics", "step": 105, "ce_loss": 0.3431266092340652, "ppl": 1.4093471869989596, "tokens_per_sec": 7622.433960538089, "lr": 0.0001}
+{"type": "metrics", "step": 106, "ce_loss": 0.6304748503167037, "ppl": 1.8785023749605303, "tokens_per_sec": 7672.26452520274, "lr": 0.0001}
+{"type": "metrics", "step": 107, "ce_loss": 0.6452501111985598, "ppl": 1.906463797592316, "tokens_per_sec": 7658.441991975802, "lr": 0.0001}
+{"type": "metrics", "step": 108, "ce_loss": 0.4057489813739121, "ppl": 1.500425870342364, "tokens_per_sec": 7539.54208009442, "lr": 0.0001}
+{"type": "metrics", "step": 109, "ce_loss": 0.23621538007824794, "ppl": 1.2664470482590007, "tokens_per_sec": 7420.639134935456, "lr": 0.0001}
+{"type": "metrics", "step": 110, "ce_loss": 0.5129113402081844, "ppl": 1.6701464884362327, "tokens_per_sec": 7509.726223960823, "lr": 0.0001}
+{"type": "metrics", "step": 111, "ce_loss": 0.3356522351301211, "ppl": 1.3988524684655563, "tokens_per_sec": 7650.723448800831, "lr": 0.0001}
+{"type": "metrics", "step": 112, "ce_loss": 0.43548597282802065, "ppl": 1.545714051484487, "tokens_per_sec": 7662.955703587062, "lr": 0.0001}
+{"type": "metrics", "step": 113, "ce_loss": 0.5023311597621885, "ppl": 1.6525691866963552, "tokens_per_sec": 7286.927395289495, "lr": 0.0001}
+{"type": "metrics", "step": 114, "ce_loss": 0.4002028524123909, "ppl": 1.4921273485757494, "tokens_per_sec": 7358.895844561814, "lr": 0.0001}
+{"type": "metrics", "step": 115, "ce_loss": 0.5337316645351765, "ppl": 1.7052839978782888, "tokens_per_sec": 7368.026996543855, "lr": 0.0001}
+{"type": "metrics", "step": 116, "ce_loss": 0.3672578234499001, "ppl": 1.4437701089238313, "tokens_per_sec": 7304.8986538793515, "lr": 0.0001}
+{"type": "metrics", "step": 117, "ce_loss": 0.4791977502306555, "ppl": 1.6147784267939809, "tokens_per_sec": 7388.580722200594, "lr": 0.0001}
+{"type": "metrics", "step": 118, "ce_loss": 0.3311865670502404, "ppl": 1.3926195850011431, "tokens_per_sec": 7426.799359215738, "lr": 0.0001}
+{"type": "metrics", "step": 119, "ce_loss": 0.3474850011126348, "ppl": 1.415503079484208, "tokens_per_sec": 7506.694214755386, "lr": 0.0001}
+{"type": "metrics", "step": 120, "ce_loss": 0.5803337466748217, "ppl": 1.7866346146190981, "tokens_per_sec": 7436.016350728324, "lr": 0.0001}
+{"type": "metrics", "step": 121, "ce_loss": 0.37256474421634983, "ppl": 1.4514524492525058, "tokens_per_sec": 7136.85468725778, "lr": 0.0001}
+{"type": "metrics", "step": 122, "ce_loss": 0.3604058337763108, "ppl": 1.4339112261007505, "tokens_per_sec": 7202.501417354856, "lr": 0.0001}
+{"type": "metrics", "step": 123, "ce_loss": 0.5111863736270025, "ppl": 1.6672680248984473, "tokens_per_sec": 7170.562415497284, "lr": 0.0001}
+{"type": "metrics", "step": 124, "ce_loss": 0.2151131344033697, "ppl": 1.2400021759370752, "tokens_per_sec": 7227.6949905405945, "lr": 0.0001}
+{"type": "metrics", "step": 125, "ce_loss": 0.44923403544916324, "ppl": 1.5671113738997031, "tokens_per_sec": 7213.205047568954, "lr": 0.0001}
+{"type": "metrics", "step": 126, "ce_loss": 0.33628107173552896, "ppl": 1.399732394739222, "tokens_per_sec": 7294.761278813093, "lr": 0.0001}
+{"type": "metrics", "step": 127, "ce_loss": 0.4488188057274606, "ppl": 1.5664607977586642, "tokens_per_sec": 7258.500491762104, "lr": 0.0001}
+{"type": "metrics", "step": 128, "ce_loss": 0.35936046514485875, "ppl": 1.4324130434976805, "tokens_per_sec": 7268.0581899773915, "lr": 0.0001}
+{"type": "metrics", "step": 129, "ce_loss": 0.2433370300028319, "ppl": 1.2754984329256203, "tokens_per_sec": 6969.841841057461, "lr": 0.0001}
+{"type": "metrics", "step": 130, "ce_loss": 0.5175210903087364, "ppl": 1.6778632188136475, "tokens_per_sec": 7000.383492284151, "lr": 0.0001}
+{"type": "metrics", "step": 131, "ce_loss": 0.4175071165359045, "ppl": 1.5181722079870663, "tokens_per_sec": 6967.002504167014, "lr": 0.0001}
+{"type": "metrics", "step": 132, "ce_loss": 0.33300559267280205, "ppl": 1.3951551010939733, "tokens_per_sec": 6958.265294822283, "lr": 0.0001}
+{"type": "metrics", "step": 133, "ce_loss": 0.4507061877996423, "ppl": 1.5694200995732535, "tokens_per_sec": 6947.7615449325285, "lr": 0.0001}
+{"type": "metrics", "step": 134, "ce_loss": 0.41371474498437444, "ppl": 1.5124256383460866, "tokens_per_sec": 7004.956728595886, "lr": 0.0001}
+{"type": "metrics", "step": 135, "ce_loss": 0.5073524656519861, "ppl": 1.6608881105383537, "tokens_per_sec": 6972.654741532053, "lr": 0.0001}
+{"type": "metrics", "step": 136, "ce_loss": 0.3469828844525072, "ppl": 1.4147925102148005, "tokens_per_sec": 7026.742200574725, "lr": 0.0001}
+pipeline drain: Error code: 400 - {'detail': 'LoRA session run-a06f5c22d69a48338ac9e0c4b1ea72c9:train:0 does not exist (adapter may have been unloaded)'}
+pipeline drain: Training request sequence failed; unload this model and reconnect
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1860, in _submit_chunk
+    untyped_future = await self._submit_parallel_backward(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1809, in _submit_parallel_backward
+    return await asyncio.shield(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 677, in execute_with_retries
+    raise e
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 637, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2071, in _send_single_forward_backward_request
+    return await client.training.forward_backward(request=request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/training.py", line 118, in forward_backward
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.BadRequestError: Error code: 400 - {'detail': 'LoRA session run-a06f5c22d69a48338ac9e0c4b1ea72c9:train:0 does not exist (adapter may have been unloaded)'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1517, in main
+    step = _pipe_submit(batch, step, cursor.value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1386, in _pipe_submit
+    forward_backward = client.submit_forward_backward(batch, loss_fn="cross_entropy")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 264, in submit_forward_backward
+    return self._require_client().forward_backward(data, loss_fn, loss_fn_config=loss_fn_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 68, in admitted
+    marker = self._register_operation()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 140, in _register_operation
+    self._raise_if_sequence_failed()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 196, in _raise_if_sequence_failed
+    raise RuntimeError(
+RuntimeError: Training request sequence failed; unload this model and reconnect
+
+=== foreman 18:47:51 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-a06f5c22d69a48338ac9e0c4b1ea72c9/step-136 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-a06f5c22d69a48338ac9e0c4b1ea72c9/step-136
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 137, "ce_loss": 0.33987371403043215, "ppl": 1.4047701765976106, "tokens_per_sec": 1323.0622522227527, "lr": 0.0001}
+{"type": "metrics", "step": 138, "ce_loss": 0.43939048118011964, "ppl": 1.5517611026069054, "tokens_per_sec": 1688.4838169656553, "lr": 0.0001}
+{"type": "metrics", "step": 139, "ce_loss": 0.44102638015085943, "ppl": 1.5543017045149279, "tokens_per_sec": 2148.4512243694267, "lr": 0.0001}
+{"type": "metrics", "step": 140, "ce_loss": 0.3266771346394738, "ppl": 1.3863537992951238, "tokens_per_sec": 3013.6727603102263, "lr": 0.0001}
+{"type": "metrics", "step": 141, "ce_loss": 0.4581031735053481, "ppl": 1.5810721193993995, "tokens_per_sec": 3096.8304375244948, "lr": 0.0001}
+{"type": "metrics", "step": 142, "ce_loss": 0.4099435245064213, "ppl": 1.5067326892376445, "tokens_per_sec": 3151.9944272763946, "lr": 0.0001}
+{"type": "metrics", "step": 143, "ce_loss": 0.48160074758201543, "ppl": 1.6186634009985137, "tokens_per_sec": 3265.351900617061, "lr": 0.0001}
+{"type": "metrics", "step": 144, "ce_loss": 0.25641015049453575, "ppl": 1.2922826496262785, "tokens_per_sec": 3759.078035190529, "lr": 0.0001}
+{"type": "metrics", "step": 145, "ce_loss": 0.4461828300055367, "ppl": 1.5623370825208096, "tokens_per_sec": 3678.6402509556374, "lr": 0.0001}
+{"type": "metrics", "step": 146, "ce_loss": 0.42951365875810615, "ppl": 1.536510073587772, "tokens_per_sec": 3715.5961912461125, "lr": 0.0001}
+{"type": "metrics", "step": 147, "ce_loss": 0.5305494999784233, "ppl": 1.6998661284289647, "tokens_per_sec": 4400.3508211928665, "lr": 0.0001}
+{"type": "metrics", "step": 148, "ce_loss": 0.5112488034357155, "ppl": 1.6673721153714554, "tokens_per_sec": 5186.968545439458, "lr": 0.0001}
+{"type": "metrics", "step": 149, "ce_loss": 0.5512153663678496, "ppl": 1.735360835918412, "tokens_per_sec": 5200.237627818218, "lr": 0.0001}
+{"type": "metrics", "step": 150, "ce_loss": 0.37764032224026245, "ppl": 1.4588381368680414, "tokens_per_sec": 5431.859004258, "lr": 0.0001}
+{"type": "metrics", "step": 151, "ce_loss": 0.3366086091897793, "ppl": 1.400190934614819, "tokens_per_sec": 5817.785404392898, "lr": 0.0001}
+{"type": "metrics", "step": 152, "ce_loss": 0.43872840661081913, "ppl": 1.5507340610697975, "tokens_per_sec": 5820.289008119026, "lr": 0.0001}
+{"type": "metrics", "step": 153, "ce_loss": 0.5130278700085495, "ppl": 1.6703411216131732, "tokens_per_sec": 5306.129204999435, "lr": 0.0001}
+{"type": "metrics", "step": 154, "ce_loss": 0.4296645218692281, "ppl": 1.5367418937638604, "tokens_per_sec": 5439.8102220712, "lr": 0.0001}
+{"type": "metrics", "step": 155, "ce_loss": 0.5933648412700474, "ppl": 1.8100687740526475, "tokens_per_sec": 5659.4384724326665, "lr": 0.0001}
+{"type": "metrics", "step": 156, "ce_loss": 0.44256513117382373, "ppl": 1.55669522889952, "tokens_per_sec": 5666.804700371283, "lr": 0.0001}
+{"type": "metrics", "step": 157, "ce_loss": 0.5275108066668087, "ppl": 1.6947085966411144, "tokens_per_sec": 5706.897510958876, "lr": 0.0001}
+{"type": "metrics", "step": 158, "ce_loss": 0.4260550511906208, "ppl": 1.5312050674750783, "tokens_per_sec": 6137.8775202750685, "lr": 0.0001}
+{"type": "metrics", "step": 159, "ce_loss": 0.3435080608970065, "ppl": 1.4098848873739331, "tokens_per_sec": 6357.255040588446, "lr": 0.0001}
+{"type": "metrics", "step": 160, "ce_loss": 0.5882484671279576, "ppl": 1.8008314359712245, "tokens_per_sec": 6264.341461517447, "lr": 0.0001}
+{"type": "metrics", "step": 161, "ce_loss": 0.4425327532270146, "ppl": 1.556644827120158, "tokens_per_sec": 5928.264500269745, "lr": 0.0001}
+{"type": "metrics", "step": 162, "ce_loss": 0.4904517736416487, "ppl": 1.633053824000878, "tokens_per_sec": 6041.656948060886, "lr": 0.0001}
+{"type": "metrics", "step": 163, "ce_loss": 0.5183384347744836, "ppl": 1.6792351716324696, "tokens_per_sec": 6195.407216568274, "lr": 0.0001}
+{"type": "metrics", "step": 164, "ce_loss": 0.4084073255143057, "ppl": 1.5044198249637788, "tokens_per_sec": 6288.239869173643, "lr": 0.0001}
+{"type": "metrics", "step": 165, "ce_loss": 0.20569225435450805, "ppl": 1.2283751187274294, "tokens_per_sec": 6512.783248236368, "lr": 0.0001}
+{"type": "metrics", "step": 166, "ce_loss": 0.4122126760692024, "ppl": 1.5101555761299745, "tokens_per_sec": 6625.691633818683, "lr": 0.0001}
+{"type": "metrics", "step": 167, "ce_loss": 0.3633440489819368, "ppl": 1.4381305614910003, "tokens_per_sec": 6809.670704364756, "lr": 0.0001}
+{"type": "metrics", "step": 168, "ce_loss": 0.47141353681025966, "ppl": 1.602257443122353, "tokens_per_sec": 6978.900469085446, "lr": 0.0001}
+{"type": "metrics", "step": 169, "ce_loss": 0.3881499151957564, "ppl": 1.4742507803167215, "tokens_per_sec": 6518.487222161661, "lr": 0.0001}
+{"type": "metrics", "step": 170, "ce_loss": 0.3960692504404129, "ppl": 1.4859722182189432, "tokens_per_sec": 6716.763793046821, "lr": 0.0001}
+{"type": "metrics", "step": 171, "ce_loss": 0.46440342979742644, "ppl": 1.591064723899356, "tokens_per_sec": 6708.153146964296, "lr": 0.0001}
+{"type": "metrics", "step": 172, "ce_loss": 0.29213003671953647, "ppl": 1.3392771615251333, "tokens_per_sec": 6856.096035029922, "lr": 0.0001}
+{"type": "metrics", "step": 173, "ce_loss": 0.4519457478691064, "ppl": 1.5713666962734223, "tokens_per_sec": 6882.682867794356, "lr": 0.0001}
+{"type": "metrics", "step": 174, "ce_loss": 0.4289622656882962, "ppl": 1.5356630861144736, "tokens_per_sec": 7168.922942609748, "lr": 0.0001}
+{"type": "metrics", "step": 175, "ce_loss": 0.42454145280874056, "ppl": 1.5288891910581555, "tokens_per_sec": 7247.944113389158, "lr": 0.0001}
+{"type": "metrics", "step": 176, "ce_loss": 0.4219901081083398, "ppl": 1.5249934395387827, "tokens_per_sec": 7527.610146730201, "lr": 0.0001}
+{"type": "metrics", "step": 177, "ce_loss": 0.4334752759072927, "ppl": 1.542609211492993, "tokens_per_sec": 6999.134298176257, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.38250665232656966, "ppl": 1.46595462633404, "tokens_per_sec": 6984.804245807885, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4802371526090175, "ppl": 1.6164577039024437, "tokens_per_sec": 7166.7620911674785, "lr": 0.0001}
+{"type": "metrics", "step": 180, "ce_loss": 0.3125982257955527, "ppl": 1.3669722065120116, "tokens_per_sec": 7291.108900216541, "lr": 0.0001}
+{"type": "metrics", "step": 181, "ce_loss": 0.5979514516863659, "ppl": 1.8183899226918239, "tokens_per_sec": 7351.107910702976, "lr": 0.0001}
+{"type": "metrics", "step": 182, "ce_loss": 0.46206157172190027, "ppl": 1.5873430356607399, "tokens_per_sec": 7364.64261443849, "lr": 0.0001}
+{"type": "metrics", "step": 183, "ce_loss": 0.226968133450741, "ppl": 1.2547898814795995, "tokens_per_sec": 7494.014010103228, "lr": 0.0001}
+{"type": "metrics", "step": 184, "ce_loss": 0.4098452760861907, "ppl": 1.5065846624030375, "tokens_per_sec": 7661.835574412548, "lr": 0.0001}
+{"type": "metrics", "step": 185, "ce_loss": 0.44639125778755145, "ppl": 1.5626627509116702, "tokens_per_sec": 7310.243565007692, "lr": 0.0001}
+{"type": "metrics", "step": 186, "ce_loss": 0.4779964804764311, "ppl": 1.6128398069459204, "tokens_per_sec": 7423.601939569592, "lr": 0.0001}
+{"type": "metrics", "step": 187, "ce_loss": 0.5266289023800691, "ppl": 1.6932146847054568, "tokens_per_sec": 7449.03506645525, "lr": 0.0001}
+{"type": "metrics", "step": 188, "ce_loss": 0.39292237716105616, "ppl": 1.4813034018911044, "tokens_per_sec": 7500.010544606304, "lr": 0.0001}
+{"type": "metrics", "step": 189, "ce_loss": 0.5102283241116633, "ppl": 1.6656714644893338, "tokens_per_sec": 7574.024469078604, "lr": 0.0001}
+{"type": "metrics", "step": 190, "ce_loss": 0.40643608102727996, "ppl": 1.5014571666988916, "tokens_per_sec": 7580.503027050091, "lr": 0.0001}
+{"type": "metrics", "step": 191, "ce_loss": 0.419323426242334, "ppl": 1.5209321846318904, "tokens_per_sec": 7679.182715261678, "lr": 0.0001}
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'ee6dec1b-fa86-4e13-9fee-7add384488d6'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1539, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1434, in _pipe_collect
+    ckpt.save(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 593, in save
+    saved = self._client.save_state(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 298, in save_state
+    return self._client.save_state(name).result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/telemetry.py", line 373, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 760, in _save_state_async
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'ee6dec1b-fa86-4e13-9fee-7add384488d6'} with status 404 for self.request_id='run-2a530fd3ecfb4593a7023796f583e2e2:fut:c2d8d992e14b4e09aea6a3ae52b595b6' and expected type self.model_cls=<class 'fireworks.training.sdk.types.save_weights_response.SaveWeightsResponse'>
+
+=== foreman 19:17:17 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-2a530fd3ecfb4593a7023796f583e2e2/step-184 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-2a530fd3ecfb4593a7023796f583e2e2/step-184
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 185, "ce_loss": 0.44639125778755145, "ppl": 1.5626627509116702, "tokens_per_sec": 1067.8323583446258, "lr": 0.0001}
+{"type": "metrics", "step": 186, "ce_loss": 0.4779964804764311, "ppl": 1.6128398069459204, "tokens_per_sec": 1640.0870261152093, "lr": 0.0001}
+{"type": "metrics", "step": 187, "ce_loss": 0.5266289023800691, "ppl": 1.6932146847054568, "tokens_per_sec": 1984.631633802145, "lr": 0.0001}
+{"type": "metrics", "step": 188, "ce_loss": 0.39292237716105616, "ppl": 1.4813034018911044, "tokens_per_sec": 2465.443883516401, "lr": 0.0001}
+{"type": "metrics", "step": 189, "ce_loss": 0.5102283241116633, "ppl": 1.6656714644893338, "tokens_per_sec": 2789.573830951756, "lr": 0.0001}
+{"type": "metrics", "step": 190, "ce_loss": 0.40643608102727996, "ppl": 1.5014571666988916, "tokens_per_sec": 2835.763514907397, "lr": 0.0001}
+{"type": "metrics", "step": 191, "ce_loss": 0.419323426242334, "ppl": 1.5209321846318904, "tokens_per_sec": 3374.913245405253, "lr": 0.0001}
+{"type": "metrics", "step": 192, "ce_loss": 0.44487520833397187, "ppl": 1.5602954718115285, "tokens_per_sec": 4434.390344613662, "lr": 0.0001}
+{"type": "metrics", "step": 193, "ce_loss": 0.3939548991659393, "ppl": 1.4828336701313292, "tokens_per_sec": 4083.6467303747645, "lr": 0.0001}
+{"type": "metrics", "step": 194, "ce_loss": 0.38395021944278823, "ppl": 1.4680723584029127, "tokens_per_sec": 4536.101152600011, "lr": 0.0001}
+{"type": "metrics", "step": 195, "ce_loss": 0.44459066528396307, "ppl": 1.5598515637375379, "tokens_per_sec": 4833.398065764388, "lr": 0.0001}
+{"type": "metrics", "step": 196, "ce_loss": 0.27250400408951975, "ppl": 1.3132487172673861, "tokens_per_sec": 5192.957156904107, "lr": 0.0001}
+{"type": "metrics", "step": 197, "ce_loss": 0.3689638412295753, "ppl": 1.446235308638778, "tokens_per_sec": 5547.341098397709, "lr": 0.0001}
+{"type": "metrics", "step": 198, "ce_loss": 0.503489797118128, "ppl": 1.6544850247557832, "tokens_per_sec": 5595.259533954354, "lr": 0.0001}
+{"type": "metrics", "step": 199, "ce_loss": 0.4525976188677277, "ppl": 1.5723913585884608, "tokens_per_sec": 6081.967143235114, "lr": 0.0001}
+{"type": "metrics", "step": 200, "ce_loss": 0.29203871941691273, "ppl": 1.339154867931123, "tokens_per_sec": 6230.574342140096, "lr": 0.0001}
+{"type": "metrics", "step": 201, "ce_loss": 0.41917103504882464, "ppl": 1.5207004256204921, "tokens_per_sec": 5554.962310844082, "lr": 0.0001}
+{"type": "metrics", "step": 202, "ce_loss": 0.3613186994964302, "ppl": 1.435220792142785, "tokens_per_sec": 5736.5475705190165, "lr": 0.0001}
+{"type": "metrics", "step": 203, "ce_loss": 0.45824546021570345, "ppl": 1.5812971009556667, "tokens_per_sec": 5791.414102920446, "lr": 0.0001}
+{"type": "metrics", "step": 204, "ce_loss": 0.21530713227188067, "ppl": 1.240242757051513, "tokens_per_sec": 5948.808762958242, "lr": 0.0001}
+{"type": "metrics", "step": 205, "ce_loss": 0.31551115537772406, "ppl": 1.3709599054137265, "tokens_per_sec": 6152.540711447613, "lr": 0.0001}
+{"type": "metrics", "step": 206, "ce_loss": 0.3849960839141641, "ppl": 1.4696085663165848, "tokens_per_sec": 6166.253280208085, "lr": 0.0001}
+{"type": "metrics", "step": 207, "ce_loss": 0.4650528251236908, "ppl": 1.5920982894548386, "tokens_per_sec": 6213.629963584138, "lr": 0.0001}
+{"type": "metrics", "step": 208, "ce_loss": 0.4577663366394539, "ppl": 1.580539645705368, "tokens_per_sec": 6389.151956225257, "lr": 0.0001}
+{"type": "metrics", "step": 209, "ce_loss": 0.33406145965844236, "ppl": 1.3966289772767375, "tokens_per_sec": 6067.20185056328, "lr": 0.0001}
+{"type": "metrics", "step": 210, "ce_loss": 0.33274724736368433, "ppl": 1.3947947158720342, "tokens_per_sec": 6164.141407459766, "lr": 0.0001}
+{"type": "metrics", "step": 211, "ce_loss": 0.2497909123988874, "ppl": 1.2837569709589134, "tokens_per_sec": 6295.877832117069, "lr": 0.0001}
+{"type": "metrics", "step": 212, "ce_loss": 0.4453167423124422, "ppl": 1.5609845473927333, "tokens_per_sec": 6311.967530193613, "lr": 0.0001}
+{"type": "metrics", "step": 213, "ce_loss": 0.12680540791239311, "ppl": 1.1351960961091938, "tokens_per_sec": 6204.734922377906, "lr": 0.0001}
+{"type": "metrics", "step": 214, "ce_loss": 0.4163601845290794, "ppl": 1.516431965850324, "tokens_per_sec": 6710.28947811286, "lr": 0.0001}
+{"type": "metrics", "step": 215, "ce_loss": 0.4081121766323203, "ppl": 1.5039758626551163, "tokens_per_sec": 6745.7977418805585, "lr": 0.0001}
+{"type": "metrics", "step": 216, "ce_loss": 0.34112944380155275, "ppl": 1.4065352963547157, "tokens_per_sec": 6925.895100773836, "lr": 0.0001}
+{"type": "metrics", "step": 217, "ce_loss": 0.553243383463101, "ppl": 1.7388837484160342, "tokens_per_sec": 6384.183033122813, "lr": 0.0001}
+{"type": "metrics", "step": 218, "ce_loss": 0.4721557655611182, "ppl": 1.6034471261167602, "tokens_per_sec": 6464.626181231871, "lr": 0.0001}
+{"type": "metrics", "step": 219, "ce_loss": 0.358523780535354, "ppl": 1.4312150667839576, "tokens_per_sec": 6596.605651836317, "lr": 0.0001}
+{"type": "metrics", "step": 220, "ce_loss": 0.3935427249332996, "ppl": 1.482222610241432, "tokens_per_sec": 6625.889660733464, "lr": 0.0001}
+{"type": "metrics", "step": 221, "ce_loss": 0.49121938696472334, "ppl": 1.6343078591189348, "tokens_per_sec": 6666.465328932257, "lr": 0.0001}
+{"type": "metrics", "step": 222, "ce_loss": 0.3977017592582824, "ppl": 1.4884000621674212, "tokens_per_sec": 7009.53136231725, "lr": 0.0001}
+{"type": "metrics", "step": 223, "ce_loss": 0.32432955810440545, "ppl": 1.3831030448369794, "tokens_per_sec": 7090.909173632068, "lr": 0.0001}
+{"type": "metrics", "step": 224, "ce_loss": 0.47513333272219926, "ppl": 1.6082286126900325, "tokens_per_sec": 7618.91397430328, "lr": 0.0001}
+{"type": "metrics", "step": 225, "ce_loss": 0.5627518469612245, "ppl": 1.7554967178059406, "tokens_per_sec": 7204.860173059286, "lr": 0.0001}
+{"type": "metrics", "step": 226, "ce_loss": 0.4808310827683012, "ppl": 1.61741805204563, "tokens_per_sec": 7378.441234553318, "lr": 0.0001}
+{"type": "metrics", "step": 227, "ce_loss": 0.41610581190946094, "ppl": 1.5160462761352287, "tokens_per_sec": 7514.066475124218, "lr": 0.0001}
+{"type": "metrics", "step": 228, "ce_loss": 0.4734811885616544, "ppl": 1.6055737808650852, "tokens_per_sec": 7698.180341627062, "lr": 0.0001}
+{"type": "metrics", "step": 229, "ce_loss": 0.3696344971546413, "ppl": 1.4472055602336802, "tokens_per_sec": 7703.97999586526, "lr": 0.0001}
+{"type": "metrics", "step": 230, "ce_loss": 0.28179178543322403, "ppl": 1.3255027022814199, "tokens_per_sec": 7827.641698270865, "lr": 0.0001}
+{"type": "metrics", "step": 231, "ce_loss": 0.4741760740022813, "ppl": 1.6066898584373788, "tokens_per_sec": 7879.421315519285, "lr": 0.0001}
+{"type": "metrics", "step": 232, "ce_loss": 0.5622077951528712, "ppl": 1.7545418964017676, "tokens_per_sec": 7922.916558477584, "lr": 0.0001}
+{"type": "metrics", "step": 233, "ce_loss": 0.4010898953645771, "ppl": 1.493451516834302, "tokens_per_sec": 7468.603547040938, "lr": 0.0001}
+{"type": "metrics", "step": 234, "ce_loss": 0.4199440647058806, "ppl": 1.5218764266322615, "tokens_per_sec": 7477.358698289348, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '07a1e39e-bbfc-42fa-b1b7-e25b890065ef'} with status 404 for self.request_id='run-1aaa4a2a28ab4082b89c1d0577cdbd77:fut:a33b2758341c4b5da65976a09ec77e3f' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'df382d0f-06cb-4cdc-8829-954ba5f99a13'} with status 404 for self.request_id='run-1aaa4a2a28ab4082b89c1d0577cdbd77:fut:b9d30b49e4ec47b1b765e865aa06d85e' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'da5d4071-fe81-4f89-b338-16b5e6ad5eb6'} with status 404 for self.request_id='run-1aaa4a2a28ab4082b89c1d0577cdbd77:fut:4ed906e1d0c047f18f329a4f4e27ce8f' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '6e033618-7ead-45ab-8448-b62eae54287e'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '6e033618-7ead-45ab-8448-b62eae54287e'} with status 404 for self.request_id='run-1aaa4a2a28ab4082b89c1d0577cdbd77:fut:2da0d2b436f246e795a1ba072ba2071f' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== foreman 21:13:23 union epochs=2 rank=128 ref=caeso-malik-cgyu96ql/run-1aaa4a2a28ab4082b89c1d0577cdbd77/step-232 ===
+rows 2,737   mean 4131 tok/row   epochs 2   batch 8
+steps ≈ 684   tokens/step ≈ 33,048   train tokens ≈ 22,613,734 (22.61M)
+resume from caeso-malik-cgyu96ql/run-1aaa4a2a28ab4082b89c1d0577cdbd77/step-232
+
+preflight clean
+
+launching…
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 233, "ce_loss": 0.4010898953645771, "ppl": 1.493451516834302, "tokens_per_sec": 68.92813628455438, "lr": 0.0001}
+{"type": "metrics", "step": 234, "ce_loss": 0.4199440647058806, "ppl": 1.5218764266322615, "tokens_per_sec": 433.7632502427916, "lr": 0.0001}
+{"type": "metrics", "step": 235, "ce_loss": 0.3572332666436489, "ppl": 1.429369255137213, "tokens_per_sec": 1035.728857115622, "lr": 0.0001}
+{"type": "metrics", "step": 236, "ce_loss": 0.3956050809159046, "ppl": 1.4852826352550592, "tokens_per_sec": 1955.8025700372102, "lr": 0.0001}
+{"type": "metrics", "step": 237, "ce_loss": 0.41645614493422106, "ppl": 1.5165774902583156, "tokens_per_sec": 2425.0103664104236, "lr": 0.0001}
+{"type": "metrics", "step": 238, "ce_loss": 0.4795678877367062, "ppl": 1.6153762274811019, "tokens_per_sec": 2455.6012012938177, "lr": 0.0001}
+{"type": "metrics", "step": 239, "ce_loss": 0.2946459471081884, "ppl": 1.3426509050877429, "tokens_per_sec": 2905.19575052084, "lr": 0.0001}
+{"type": "metrics", "step": 240, "ce_loss": 0.3496631549022144, "ppl": 1.4185896231440283, "tokens_per_sec": 2980.622809996026, "lr": 0.0001}
+{"type": "metrics", "step": 241, "ce_loss": 0.48973204773999973, "ppl": 1.6318788957288308, "tokens_per_sec": 2463.6411082847612, "lr": 0.0001}
+{"type": "metrics", "step": 242, "ce_loss": 0.3283572227279606, "ppl": 1.388684953523629, "tokens_per_sec": 2649.9575593632367, "lr": 0.0001}
+{"type": "metrics", "step": 243, "ce_loss": 0.4919580689222449, "ppl": 1.635515538838197, "tokens_per_sec": 3003.4428187882427, "lr": 0.0001}
+{"type": "metrics", "step": 244, "ce_loss": 0.5045405646658898, "ppl": 1.6562244176167997, "tokens_per_sec": 2973.9831951018787, "lr": 0.0001}
+{"type": "metrics", "step": 245, "ce_loss": 0.44437894960292523, "ppl": 1.5595213536579626, "tokens_per_sec": 3093.783805045251, "lr": 0.0001}
+{"type": "metrics", "step": 246, "ce_loss": 0.4596250389342453, "ppl": 1.5834801302679922, "tokens_per_sec": 3356.3202087674213, "lr": 0.0001}
+{"type": "metrics", "step": 247, "ce_loss": 0.31456424933620436, "ppl": 1.3696623496252691, "tokens_per_sec": 3683.044590559115, "lr": 0.0001}
+{"type": "metrics", "step": 248, "ce_loss": 0.3806049087320381, "ppl": 1.4631694057406726, "tokens_per_sec": 3877.9693618281835, "lr": 0.0001}
+{"type": "metrics", "step": 249, "ce_loss": 0.44809984885045034, "ppl": 1.5653349847495455, "tokens_per_sec": 3564.5449033958307, "lr": 0.0001}
+{"type": "metrics", "step": 250, "ce_loss": 0.38668722375708636, "ppl": 1.472095982608156, "tokens_per_sec": 3528.2332329526953, "lr": 0.0001}
+{"type": "metrics", "step": 251, "ce_loss": 0.338184636590568, "ppl": 1.4023994137487927, "tokens_per_sec": 3797.076229876038, "lr": 0.0001}
+{"type": "metrics", "step": 252, "ce_loss": 0.42103302682321503, "ppl": 1.5235345950855832, "tokens_per_sec": 3904.71847767781, "lr": 0.0001}
+{"type": "metrics", "step": 253, "ce_loss": 0.482771995961864, "ppl": 1.6205603685776966, "tokens_per_sec": 3903.823250691949, "lr": 0.0001}
+{"type": "metrics", "step": 254, "ce_loss": 0.47482393567992826, "ppl": 1.6077311084811046, "tokens_per_sec": 3972.424057940459, "lr": 0.0001}
+{"type": "metrics", "step": 255, "ce_loss": 0.4236400063839835, "ppl": 1.527511600368414, "tokens_per_sec": 4582.850919370876, "lr": 0.0001}
+{"type": "metrics", "step": 256, "ce_loss": 0.36344288417469456, "ppl": 1.4382727064266014, "tokens_per_sec": 4813.240951789041, "lr": 0.0001}
+Received SIGTERM — raising SystemExit for cleanup

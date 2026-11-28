@@ -1,0 +1,252 @@
+"""Shared configuration dataclasses for cookbook recipes."""
+
+from __future__ import annotations
+
+import functools
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Literal, Mapping
+
+from fireworks.training.sdk.client import FiretitanTrainingClient
+
+# Match FireTitan/Tinker AdamParams for beta2/eps. Smaller eps matters when
+# grad-norm RMS is tiny (common in LoRA RL). Keep weight_decay=0.01 (cookbook
+# default) rather than Tinker's 0.0.
+DEFAULT_ADAM = dict(beta1=0.9, beta2=0.95, eps=1e-12, weight_decay=0.01, grad_clip_norm=0.0)
+
+RewardFn = Callable[[str, dict], float]
+"""Signature: (completion_text, dataset_row) -> reward_float."""
+
+EvalFn = Callable[[int, FiretitanTrainingClient], Dict[str, float]]
+"""Called every eval_every steps: (global_step, policy_client) -> metrics_dict."""
+
+StepCallback = Callable[[int, Dict[str, float]], None]
+"""Called after each optimizer step: (global_step, step_metrics) -> None."""
+
+
+_REMOVED_ACCELERATOR_CONFIG_FIELDS = frozenset(
+    {"accelerator_type", "accelerator_count", "node_count"}
+)
+
+
+def _reject_removed_accelerator_config(
+    values: Mapping[str, Any],
+    *,
+    config_name: str,
+) -> None:
+    removed = sorted(_REMOVED_ACCELERATOR_CONFIG_FIELDS.intersection(values))
+    if not removed:
+        return
+    names = " and ".join(f"`{name}`" for name in removed)
+    raise TypeError(
+        f"{config_name} no longer supports {names}. Cookbook clients cannot set "
+        "trainer hardware or node count; select a training shape with "
+        "`training_shape_id` instead."
+    )
+
+
+def _reject_removed_accelerator_kwargs(cls):
+    original_init = cls.__init__
+
+    @functools.wraps(original_init)
+    def checked_init(self, *args, **kwargs):
+        _reject_removed_accelerator_config(kwargs, config_name=cls.__name__)
+        original_init(self, *args, **kwargs)
+
+    cls.__init__ = checked_init
+    return cls
+
+
+@dataclass
+class ConcurrencyConfig:
+    """Adaptive concurrency for inference sampling.
+
+    ``AdaptiveConcurrencyController`` adjusts the concurrency window from the
+    server-side ``prefill_queue_duration``.
+    """
+
+    initial_window: int | None = None
+    """Starting concurrency window for adaptive mode.
+    Defaults to ``8 * replica_count`` when ``None``."""
+
+    min_window: int = 1
+    """Minimum concurrency window for adaptive mode."""
+
+    max_window: int = 256
+    """Maximum concurrency window for adaptive mode."""
+
+    prefill_queue_target: float = 0.5
+    """Target prefill queue duration (seconds) for the AIMD controller."""
+
+    rollout_adjustment_interval: int = 32
+    """Adjust adaptive concurrency every N completed requests within an RL step.
+    Remaining requests adjust at the step boundary; ``0`` adjusts only there."""
+
+
+@_reject_removed_accelerator_kwargs
+@dataclass
+class TrainerConfig:
+    """Training client launch settings."""
+
+    job_id: str | None = None
+    """Existing trainer job ID to reattach to. Leave unset to create one."""
+
+    training_shape_id: str | None = None
+    """Training shape ID for the policy trainer."""
+
+    reference_training_shape_id: str | None = None
+    """Training shape ID for a separate frozen reference trainer.
+
+    Leave unset for full-parameter KL/DPO runs unless you need to pin a
+    specific LoRA-capable reference shape; backend trainer creation
+    auto-selects one by default.
+    """
+
+    reference_job_id: str | None = None
+    """Existing frozen reference trainer job ID to reattach to."""
+
+    cleanup_reference_on_close: bool = True
+    """Delete SDK-created separate reference trainers when the service closes."""
+
+    custom_image_tag: str | None = None
+    region: str | None = None
+    """Optional explicit trainer region. Prefer leaving unset so the backend
+    can place the trainer from the validated training shape."""
+    timeout_s: float = 3600
+    """Post-placement budget for the trainer to become healthy and ready."""
+    pending_timeout_s: float = 48 * 60 * 60
+    """Capacity-placement budget while the trainer remains ``PENDING``."""
+    extra_args: list[str] | None = None
+    """Opaque trainer arguments for testing. Requires a superuser API key."""
+    replica_count: int | None = None
+    """Data-parallel trainer replica count for service-mode HSDP launches."""
+    inactivity_timeout: str | None = None
+    """Trainer inactivity timeout as a protobuf duration string, e.g. ``"7200s"``.
+
+    Leave unset to use the backend default. Values above 3 hours are rejected.
+    """
+    disable_inactivity_cleanup: bool = False
+    """Disable trainer inactivity cleanup.
+
+    Only supported for trainers created in the ``fireworks`` account.
+    """
+
+    purpose: str | None = None
+    """Optional platform ``Purpose`` proto enum name."""
+    preemptible: bool = False
+    """Request preemptible trainer scheduling. Requires an admin API key."""
+
+    managed_by: str | None = None
+    """Optional parent resource ID for managed trainer ownership."""
+
+    skip_validations: bool = False
+    """Skip server-side shape validation. Requires superuser API key."""
+
+    use_reservation: bool = True
+    """Use the account's matching reservation when one exists.
+
+    With a matching reservation, the trainer runs only on that reservation and
+    never falls back to shared capacity. Accounts without a reservation for the
+    selected accelerator use shared capacity. Set to False to always use shared
+    capacity.
+    """
+
+    reservation_target: str | None = None
+    """Pin the trainer to a named reservation resource or reservation group."""
+
+
+@dataclass
+class DeployConfig:
+    """Inference deployment settings."""
+
+    deployment_id: str | None = None
+    """If set, use this existing deployment.  If ``None``, a new deployment
+    is auto-created (ID derived from the base model name)."""
+    deployment_shape: str | None = None
+    """Deployment shape resource name.  Should always be a **versioned** path
+    (e.g. ``accounts/fw/deploymentShapes/ds-x/versions/abc123``) to pin the
+    exact shape config.  Recipes populate this from
+    ``profile.deployment_shape`` which returns the versioned path.
+    Required: the cookbook never creates deployments without a shape."""
+    hot_load_bucket_type: str = "FW_HOSTED"
+    hot_load_trainer_job: str | None = None
+    """Trainer job name whose hot-load bucket this deployment should use.
+    Format: accounts/{account}/rlorTrainerJobs/{job_id}.
+    When set, the deployment copies the trainer's bucket URL at creation."""
+    enable_hot_load: bool = True
+    """Whether to create a hot-load-capable deployment."""
+    hot_load_transition_type: str | None = None
+    """How the deployment transitions in-flight requests during a weight sync.
+
+    ``"ASYNC"`` pauses generation mid-flight and resumes it on the new weights,
+    reusing the KV cache built under the previous ones. ``"SYNC"`` lets
+    in-flight requests finish on the old weights before the swap, so no single
+    generation ever spans two policy versions -- at the cost of a TTFT stall
+    per hot load.
+
+    Leave unset to let the control plane choose (``ASYNC``)."""
+    reset_prompt_cache: Literal["all", "new_session", "none"] = "new_session"
+    """Prefix-cache policy for future requests after sampler hotload.
+
+    ``new_session`` (default) preserves existing session namespaces;
+    ``all`` resets every session; ``none`` keeps the namespace unchanged.
+    Active KV across async hotload is unaffected.
+    """
+    deployment_timeout_s: float = 5400
+    reattach_settle_timeout_s: int = 600
+    """How long to wait for the serving pod to cycle after a re-attach PATCH
+    (separate from the full deployment creation timeout)."""
+    deployment_extra_args: list[str] | None = None
+    """Opaque serving arguments for testing. Requires a superuser API key."""
+    tokenizer_model: str | None = None
+    """HuggingFace model name for the tokenizer (e.g. ``Qwen/Qwen3-1.7B``).
+    Required for client-side tokenization (GRPO)."""
+    tokenizer_revision: str | None = None
+    """Optional HuggingFace revision for client-side tokenization."""
+    sample_timeout: int = 600
+    """HTTP read timeout in seconds for sampling completions (default 10 min).
+    Increase for R3 + long completions where responses can be very large."""
+    disable_speculative_decoding: bool = False
+    """When true, disable the base model's default draft/EAGLE speculation."""
+    wait_for_trainer_before_deployment: bool = False
+    """Wait for trainer capacity before rollout allocation.
+    Avoids idle rollout GPUs while queued, but serializes trainer/deployment boot."""
+    replica_count: int | None = None
+    """If set, pin the deployment to a fixed replica count."""
+    extra_values: dict[str, str] | None = None
+    """Opaque deployment overrides for testing. Requires a superuser API key."""
+    preemptible: bool = False
+    """Request preemptible deployment scheduling. Requires an admin API key."""
+
+    weight_sync_transport: Literal["RDMA"] | None = None
+    """Compatibility option; eligible full-parameter runtimes negotiate RDMA automatically.
+
+    Recipes choose weight_sync() or save followed by hotload from runtime
+    capabilities. Durable checkpoints are saved separately from RDMA.
+    """
+
+
+    def __post_init__(self) -> None:
+        if self.reset_prompt_cache not in ("all", "new_session", "none"):
+            raise ValueError("reset_prompt_cache must be 'all', 'new_session' or 'none'")
+
+
+@dataclass
+class WeightSyncConfig:
+    """Checkpoint and weight-sync settings."""
+
+    weight_sync_interval: int = 1
+    dcp_save_interval: int = 0
+    dcp_timeout: int = 2700
+    """Timeout in seconds for DCP save_state / load_state_with_optimizer (default 45 min)."""
+    first_checkpoint_type: str = "base"
+    weight_sync_before_training: bool = False
+    weight_sync_timeout: int = 600
+
+
+@dataclass
+class WandBConfig:
+    """Weights & Biases logging settings."""
+
+    entity: str | None = None
+    project: str | None = None
+    run_name: str | None = None

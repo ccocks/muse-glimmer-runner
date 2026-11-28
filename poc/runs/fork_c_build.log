@@ -1,0 +1,4 @@
+toolmind rows=1202 tok=3193697
+  opencode at 0.0GB rows=1288 tok=4210776
+
+wrote poc/data/traces/clean/fork_c_16k.jsonl rows=1288 est_tokens=4,210,776 (4.21M)

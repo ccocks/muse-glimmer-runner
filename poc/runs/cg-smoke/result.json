@@ -1,0 +1,52 @@
+{
+  "run_id": "cg-smoke",
+  "config": {
+    "file": "poc/data/code_train.jsonl",
+    "run_id": "cg-smoke",
+    "human_eval": "poc/data/humaneval.jsonl",
+    "he_limit": 3,
+    "n_train": 40,
+    "lora_rank": 8,
+    "epochs": 1,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "max_seq_len": 4096,
+    "max_tokens": 400,
+    "seed": 0,
+    "no_promote": false,
+    "keep_session": false
+  },
+  "drops": {
+    "oversized": 0,
+    "skipped": 0
+  },
+  "steps": 2,
+  "base": {
+    "label": "base",
+    "n": 3,
+    "passed": 0,
+    "pass@1": 0.0,
+    "top_failure_reasons": {
+      "AssertionError": 3
+    },
+    "prompt_tokens": 521,
+    "sampled_tokens": 1200,
+    "seconds": 7.7
+  },
+  "tuned": {
+    "label": "tuned",
+    "n": 3,
+    "passed": 2,
+    "pass@1": 0.6667,
+    "top_failure_reasons": {
+      "AssertionError": 1
+    },
+    "prompt_tokens": 521,
+    "sampled_tokens": 424,
+    "seconds": 1.7
+  },
+  "delta_pass_at_1": 0.6667,
+  "trained_steps": 3,
+  "promoted_model": "accounts/genlabs/models/muse-starter-sl-cg-smoke",
+  "session": "ts-4490b775b0fe40c5a7738c4f4c27adc6"
+}

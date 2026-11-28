@@ -1,0 +1,242 @@
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+{"type": "metrics", "step": 0, "eval_loss": 0.7860516075476525, "eval_ppl": 2.194713705112449}
+{"type": "metrics", "step": 1, "ce_loss": 0.1362270086198332, "ppl": 1.1459420027826914, "tokens_per_sec": 865.8187299251975, "lr": 5e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.16296712419612516, "ppl": 1.1769979942971778, "tokens_per_sec": 642.2856118724712, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.4331879522795668, "ppl": 1.5421660470870349, "tokens_per_sec": 1773.9803390407392, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.3336466047012148, "ppl": 1.3960496989886493, "tokens_per_sec": 1563.8330020627843, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.3602079265004107, "ppl": 1.4336274727154663, "tokens_per_sec": 1909.2920636239476, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.22761317719969582, "ppl": 1.2555995369524269, "tokens_per_sec": 1845.3777794003886, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.31938695290745694, "ppl": 1.3762837788918147, "tokens_per_sec": 2071.88855277873, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.2455664068444467, "ppl": 1.278345171641131, "tokens_per_sec": 2444.942662867436, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.330042669483148, "ppl": 1.3910274816211723, "tokens_per_sec": 2939.654494113702, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.3311132980783376, "ppl": 1.3925175529338365, "tokens_per_sec": 2829.331199688999, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.32988905944121283, "ppl": 1.3908138222419208, "tokens_per_sec": 2641.5699419725647, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.3300638442056826, "ppl": 1.3910569365539827, "tokens_per_sec": 2429.4999408275257, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.4806402217048024, "ppl": 1.6171093793738287, "tokens_per_sec": 2573.635519827955, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.09569306121590845, "ppl": 1.1004212501920299, "tokens_per_sec": 2316.3383353417485, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.28520724755920335, "ppl": 1.3300376466157668, "tokens_per_sec": 2279.904346543373, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.08870768445094737, "ppl": 1.0927611785505529, "tokens_per_sec": 2116.8580530237214, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.5527110395219873, "ppl": 1.737958310535743, "tokens_per_sec": 2050.6712580871235, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.47910733074604955, "ppl": 1.614632425961637, "tokens_per_sec": 2150.852409547856, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.1120481361260072, "ppl": 1.1185667028169122, "tokens_per_sec": 2028.0501235851045, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.47360459896476226, "ppl": 1.6057719375996509, "tokens_per_sec": 2125.328655063197, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.25171075956183087, "ppl": 1.2862239554964134, "tokens_per_sec": 2013.179442531739, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.6269956830448332, "ppl": 1.8719781070682378, "tokens_per_sec": 1987.15291906147, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.3748993497719025, "ppl": 1.454844976770065, "tokens_per_sec": 2132.2562321222163, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.25347574055178773, "ppl": 1.2884961209012185, "tokens_per_sec": 2194.4655430519238, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.26287038812469005, "ppl": 1.3006581272872046, "tokens_per_sec": 2141.911327558198, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.3233793959993592, "ppl": 1.3817894968769722, "tokens_per_sec": 2151.782822724895, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.23781995454291957, "ppl": 1.2684807880606237, "tokens_per_sec": 2133.6436335143812, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '6db1c5aa-c7f9-437d-8019-bf269ecb6860'} with status 404 for self.request_id='run-fc3a6362c0124a5b96e245d7f0809a65:fut:2efd2a98d86f45dabd3b1165778a4f25' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'b848267e-41f5-4801-ab0b-d8d5f8fcb66b'} with status 404 for self.request_id='run-fc3a6362c0124a5b96e245d7f0809a65:fut:5477f01c2b5847b09edf39429a654edd' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '4921f9b1-d5ec-4719-afae-a126378498d4'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1539, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '4921f9b1-d5ec-4719-afae-a126378498d4'} with status 404 for self.request_id='run-fc3a6362c0124a5b96e245d7f0809a65:fut:5a583609f6d34789825e4f274f29fd63' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== supervisor relaunch 00:31:35 ref=genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20 ===
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 711, in resume
+    _parse_explicit_checkpoint_ref(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 439, in _parse_explicit_checkpoint_ref
+    _validate_serverless_cross_run_ref(spec),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 88, in _validate_serverless_cross_run_ref
+    raise ValueError(
+ValueError: serverless cross-run checkpoints must use '<account>/run-<32 lowercase hex>/<checkpoint>'
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20
+
+preflight clean
+
+launching…
+
+=== supervisor relaunch 00:32:54 ref=genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20 ===
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 711, in resume
+    _parse_explicit_checkpoint_ref(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 439, in _parse_explicit_checkpoint_ref
+    _validate_serverless_cross_run_ref(spec),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 88, in _validate_serverless_cross_run_ref
+    raise ValueError(
+ValueError: serverless cross-run checkpoints must use '<account>/run-<32 lowercase hex>/<checkpoint>'
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20
+
+preflight clean
+
+launching…
+
+=== supervisor relaunch 00:34:05 ref=genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20 ===
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 711, in resume
+    _parse_explicit_checkpoint_ref(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 439, in _parse_explicit_checkpoint_ref
+    _validate_serverless_cross_run_ref(spec),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 88, in _validate_serverless_cross_run_ref
+    raise ValueError(
+ValueError: serverless cross-run checkpoints must use '<account>/run-<32 lowercase hex>/<checkpoint>'
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20
+
+preflight clean
+
+launching…
+
+=== supervisor relaunch 00:35:20 ref=genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20 ===
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 711, in resume
+    _parse_explicit_checkpoint_ref(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 439, in _parse_explicit_checkpoint_ref
+    _validate_serverless_cross_run_ref(spec),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 88, in _validate_serverless_cross_run_ref
+    raise ValueError(
+ValueError: serverless cross-run checkpoints must use '<account>/run-<32 lowercase hex>/<checkpoint>'
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20
+
+preflight clean
+
+launching…

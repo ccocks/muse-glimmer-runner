@@ -1,0 +1,6 @@
+supervisor up
+fork_a: adopting live process (step 3)
+fork_b: adopting live process (step 3)
+fork_a: launch #1 pid=18947 step=55 ref=genlabs/run-e666bbad7ef74c25b474a9bb8a4cdcec/step-56
+fork_b: launch #1 pid=19037 step=46 ref=caeso-malik-cgyu96ql/run-d2208692c0c348d49445e0e6b811c942/step-40
+=== supervisor relaunch 15:01 epoch=1 ===

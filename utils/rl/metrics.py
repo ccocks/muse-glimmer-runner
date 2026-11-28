@@ -1,0 +1,481 @@
+"""RL step metrics: rollout statistics plus the shared trainer helpers.
+
+Loops call :func:`rollout_metrics` beside the generic helpers in
+:mod:`training.utils.metrics`. :func:`compute_step_metrics` composes them for
+loops that pass their batch statistics as one ``loop_stats`` mapping.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Mapping
+from typing import Any, Sequence
+
+from fireworks.training import sdk
+
+from training.utils.metrics import forward_backward_metrics, optimizer_metrics
+from training.utils.rl.losses import PromptGroup
+from training.utils.rl.trial_events import drain as _drain_trial_events
+
+_LOOP_STAT_PASSTHROUGH_KEYS = (
+    "async/version_offset_mean",
+    "async/version_offset_max",
+    "async/version_offset_min",
+    "async/in_flight_samples_mean",
+    "async/admission_capacity_samples_mean",
+    "async/staleness_capacity_samples_mean",
+    "async/concurrency_capacity_samples_mean",
+    "async/realized_training_groups",
+    "async/trained_against_version",
+    "perf/step_time",
+    "perf/train_time",
+    "perf/train_wait_time",
+    "perf/wait_time_ratio",
+    "perf/train_group_wait_time",
+)
+
+_TITO_METRIC_ROOT = "tito/"
+_TITO_DEBUG_METRIC_ROOT = "debug/tito/"
+_DISTRIBUTION_SUFFIXES = ("_count", "_sum", "_mean", "_min", "_max")
+
+_TITO_PUBLIC_DISTRIBUTIONS = {
+    "tito/turn/request_wall_seconds": "tito/turn/runtime_seconds",
+    "tito/turn/prompt_tokens": "tito/turn/input_tokens",
+    "tito/turn/completion_tokens": "tito/turn/output_tokens",
+    # Harness decomposition: inter-call gap is the per-turn window where the
+    # harness (tool calls, sandbox I/O, agent loop) holds wall time; the trial
+    # phase brackets come from Harbor's TrialResult TimingInfo.
+    "tito/turn/inter_call_gap_seconds": "tito/turn/wait_for_harness_seconds",
+    # Per model call, not per turn: a turn retried upstream issues several.
+    "tito/calls/sampler_wall_seconds": "tito/calls/sampling_seconds",
+    "tito/trial/environment_setup_seconds": "tito/trial/environment_setup_seconds",
+    "tito/trial/agent_setup_seconds": "tito/trial/agent_setup_seconds",
+    "tito/trial/agent_execution_seconds": "tito/trial/agent_execution_seconds",
+    "tito/trial/verifier_seconds": "tito/trial/verifier_seconds",
+    "tito/trial/trial_wall_seconds": "tito/trial/trial_wall_seconds",
+    "tito/trial/bound_utilization": "tito/trial/bound_utilization",
+}
+
+_TITO_MODEL_DISTRIBUTIONS = {
+    "tito/server/generation_seconds": "decode_seconds",
+    "tito/server/prefill_seconds": "prefill_seconds",
+    "tito/server/prefill_queue_seconds": "prefill_queue_seconds",
+    "tito/server/generation_queue_seconds": "generation_queue_seconds",
+    "tito/server/client_ttft_seconds": "client_ttft_seconds",
+    "tito/server/upstream_ttft_seconds": "server_ttft_seconds",
+    "tito/server/processing_seconds": "server_processing_seconds",
+}
+
+# Harbor phase brackets that partition a trial's wall clock. Whatever the
+# brackets do not cover is the inter-phase gap where silent provider hangs
+# live, so it is published rather than left implicit.
+_TITO_TRIAL_PHASE_SOURCES = (
+    "tito/trial/environment_setup_seconds",
+    "tito/trial/agent_setup_seconds",
+    "tito/trial/agent_execution_seconds",
+    "tito/trial/verifier_seconds",
+    "tito/trial/artifact_collection_seconds",
+    "tito/trial/artifact_admission_seconds",
+)
+
+# Per-step sums across completed trajectories. Inter-call gaps and sampled
+# request durations do not partition the rollout when branches overlap.
+_TITO_PUBLIC_SUMS = {
+    "tito/turn/inter_call_gap_seconds": "tito/harness/wall_seconds_sum",
+    "tito/turn/request_wall_seconds": "tito/model/request_wall_seconds_sum",
+    "tito/calls/sampler_wall_seconds": "tito/model/sampler_wall_seconds_sum",
+    "tito/trial/environment_setup_seconds": "tito/harness/environment_setup_seconds_sum",
+    "tito/trial/agent_setup_seconds": "tito/harness/agent_setup_seconds_sum",
+    "tito/trial/agent_execution_seconds": "tito/harness/agent_execution_seconds_sum",
+    "tito/trial/verifier_seconds": "tito/harness/verifier_seconds_sum",
+    "tito/trial/trial_wall_seconds": "tito/harness/trial_wall_seconds_sum",
+}
+
+
+def _finite_metric(value: Any, *, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise ValueError(f"TITO sidecar metric {name!r} must be finite numeric data")
+    return float(value)
+
+
+def merge_tito_sidecar_metrics(
+    metrics: dict[str, Any],
+    summaries: Sequence[Mapping[str, Any]],
+) -> None:
+    """Merge trajectory summaries without averaging per-trajectory means."""
+    if not summaries:
+        return
+    for value in summaries:
+        invalid = sorted(
+            str(name) for name in value if not isinstance(name, str) or not name.startswith(_TITO_METRIC_ROOT)
+        )
+        if invalid:
+            raise ValueError("TITO sidecar metrics must use only the canonical root: " + ", ".join(invalid))
+
+    distribution_bases = {
+        name[: -len(suffix)]
+        for summary in summaries
+        for name in summary
+        for suffix in _DISTRIBUTION_SUFFIXES
+        if name.endswith(suffix)
+    }
+    distribution_keys = {f"{base}{suffix}" for base in distribution_bases for suffix in _DISTRIBUTION_SUFFIXES}
+
+    counter_totals: dict[str, float] = {}
+    for summary in summaries:
+        for name, value in summary.items():
+            if name in distribution_keys:
+                continue
+            counter_totals[name] = counter_totals.get(name, 0.0) + _finite_metric(
+                value,
+                name=name,
+            )
+    metrics.update(counter_totals)
+
+    for base in sorted(distribution_bases):
+        base_keys = {f"{base}{suffix}" for suffix in _DISTRIBUTION_SUFFIXES}
+        count = 0.0
+        total = 0.0
+        minimum: float | None = None
+        maximum: float | None = None
+        for summary in summaries:
+            count_name = f"{base}_count"
+            sum_name = f"{base}_sum"
+            if base_keys.isdisjoint(summary):
+                continue
+            if count_name not in summary or sum_name not in summary:
+                raise ValueError(f"TITO distribution {base!r} lacks count or sum")
+            item_count = _finite_metric(summary[count_name], name=count_name)
+            item_sum = _finite_metric(summary[sum_name], name=sum_name)
+            if item_count < 0 or not item_count.is_integer():
+                raise ValueError(f"TITO distribution {base!r} has invalid count")
+            count += item_count
+            total += item_sum
+            if item_count == 0:
+                continue
+            min_name = f"{base}_min"
+            max_name = f"{base}_max"
+            if min_name not in summary or max_name not in summary:
+                raise ValueError(f"TITO distribution {base!r} lacks min or max")
+            item_min = _finite_metric(summary[min_name], name=min_name)
+            item_max = _finite_metric(summary[max_name], name=max_name)
+            minimum = item_min if minimum is None else min(minimum, item_min)
+            maximum = item_max if maximum is None else max(maximum, item_max)
+        metrics[f"{base}_count"] = count
+        metrics[f"{base}_sum"] = total
+        if count:
+            metrics[f"{base}_mean"] = total / count
+            metrics[f"{base}_min"] = minimum
+            metrics[f"{base}_max"] = maximum
+
+
+def publish_tito_sidecar_metrics(
+    metrics: dict[str, Any],
+    summaries: Sequence[Mapping[str, Any]],
+    *,
+    debug_enabled: bool = False,
+    drain_trial_events: bool = False,
+) -> None:
+    """Publish a compact TITO dashboard, with full internals only in debug mode.
+
+    Debug-mode internals mirror under ``debug/tito/*`` so they form a
+    standalone WandB section instead of diluting the curated ``tito/*``
+    dashboard.
+
+    ``drain_trial_events`` moves the process-local accounting for attempts
+    that never produced a trajectory into ``metrics``. Exactly one publisher
+    per payload should drain: the step path does, and evaluation does not,
+    because evaluation keeps its own ``{prefix}/failure/*`` counters and
+    draining there would bill step failures to an eval payload.
+    """
+    if drain_trial_events:
+        # Failed attempts leave no trajectory summary, so this accounting is
+        # published before the empty-merge return below — a step where every
+        # trial failed is exactly the step whose failures matter most.
+        metrics.update(_drain_trial_events())
+    merged: dict[str, Any] = {}
+    merge_tito_sidecar_metrics(merged, summaries)
+    if not merged:
+        return
+
+    turn_count = float(merged.get("tito/turn/completion_tokens_count", 0.0))
+    metrics["tito/turn/count"] = turn_count
+    for source, destination in _TITO_PUBLIC_DISTRIBUTIONS.items():
+        count = merged.get(f"{source}_count")
+        if count is None:
+            continue
+        for suffix in ("_mean", "_min", "_max"):
+            value = merged.get(f"{source}{suffix}")
+            if value is not None:
+                metrics[f"{destination}{suffix}"] = value
+
+    for source, destination in _TITO_PUBLIC_SUMS.items():
+        value = merged.get(f"{source}_sum")
+        if value is not None:
+            metrics[destination] = value
+    for source, public_name in (
+        ("model_requests", "requests"),
+        ("upstream_attempts", "attempts"),
+        ("upstream_retry_attempts", "retries"),
+        ("upstream_completions", "completed_requests"),
+        ("generated_tokens", "generated_tokens"),
+    ):
+        counter = f"tito/calls/{source}"
+        if counter in merged:
+            metrics[f"tito/model/{public_name}"] = merged[counter]
+    completion_key = "tito/calls/upstream_completions"
+    comparable = [summary for summary in summaries if completion_key in summary]
+    completions = sum(float(summary[completion_key]) for summary in comparable)
+    for source, destination in _TITO_MODEL_DISTRIBUTIONS.items():
+        if completions:
+            covered = sum(float(summary.get(f"{source}_count", 0)) for summary in comparable)
+            metrics[f"tito/model/{destination}_coverage"] = covered / completions
+        if count := merged.get(f"{source}_count"):
+            metrics[f"tito/model/{destination}_count"] = count
+            metrics[f"tito/model/{destination}_sum"] = merged[f"{source}_sum"]
+
+    trial_wall_sum = merged.get("tito/trial/trial_wall_seconds_sum")
+    if trial_wall_sum is not None:
+        bracketed = sum(float(merged.get(f"{source}_sum", 0.0)) for source in _TITO_TRIAL_PHASE_SOURCES)
+        metrics["tito/trial/unaccounted_seconds_sum"] = max(0.0, float(trial_wall_sum) - bracketed)
+
+    trajectory_count = float(merged.get("tito/trajectory/policy_turns_count", 0.0))
+    metrics["tito/trajectory/count"] = trajectory_count
+    if trajectory_count and "tito/tool/observed_rollouts" in merged:
+        metrics["tito/tool/rollout_coverage"] = float(merged.get("tito/tool/observed_rollouts", 0)) / trajectory_count
+    for name in ("succeeded", "failed", "unclosed", "work_seconds", "busy_seconds"):
+        key = f"tito/tool/{name}"
+        if key in merged:
+            destination = f"{key}_sum" if name.endswith("_seconds") else key
+            metrics[destination] = merged[key]
+    for name in (
+        "artifact_transferred_bytes",
+        "artifact_retries",
+        "artifact_metadata_retries",
+        "artifact_first_byte_seconds",
+        "artifact_read_seconds",
+        "artifact_codec_seconds",
+        "artifact_collection_seconds",
+        "artifact_admission_seconds",
+        "artifact_materialization_seconds",
+    ):
+        key = f"tito/trial/{name}"
+        if f"{key}_sum" in merged:
+            metrics[f"{key}_sum"] = merged[f"{key}_sum"]
+    new_segments = float(merged.get("tito/lineage/new_segment", 0.0))
+    splits = max(0.0, new_segments - trajectory_count)
+    eligible_boundaries = max(0.0, turn_count - trajectory_count)
+    metrics["tito/lineage/splits"] = splits
+    metrics["tito/lineage/split_ratio"] = splits / eligible_boundaries if eligible_boundaries else 0.0
+    metrics["tito/lineage/realigns"] = float(merged.get("tito/lineage/realign", 0.0))
+    for public_name, source in (
+        ("contract_change", "tito/lineage/boundary_reason_contract_change"),
+        ("history_rewrite", "tito/lineage/boundary_reason_history_rewrite"),
+        (
+            "incremental_unsupported",
+            "tito/lineage/boundary_reason_incremental_unsupported",
+        ),
+        ("token_drift", "tito/lineage/boundary_reason_unbounded_or_ambiguous_drift"),
+    ):
+        if source in merged:
+            metrics[f"tito/lineage/new_segment/{public_name}"] = merged[source]
+    for kind in ("prior_context", "assistant_roundtrip", "truncated"):
+        source = f"tito/lineage/history_rewrite_{kind}"
+        if source in merged:
+            metrics[f"tito/lineage/history_rewrite/{kind}"] = merged[source]
+    if "tito/lineage/realigned_masked_tokens_sum" in merged:
+        metrics["tito/lineage/realigned_masked_tokens"] = merged["tito/lineage/realigned_masked_tokens_sum"]
+    sampled_tokens = merged.get("tito/coverage/sampled_completion_tokens")
+    if sampled_tokens:
+        trained_tokens = float(merged.get("tito/coverage/trained_tokens", 0.0))
+        metrics["tito/coverage/sampled_completion_tokens"] = float(sampled_tokens)
+        metrics["tito/coverage/trained_tokens"] = trained_tokens
+        metrics["tito/coverage/trained_fraction"] = trained_tokens / float(sampled_tokens)
+    for cause in (
+        "realign_overwritten",
+        "checkpoint_trimmed",
+        "retention_dropped",
+        "abandoned",
+        "fail_closed_masked",
+        "invisible",
+        "break_dropped",
+    ):
+        source = f"tito/coverage/lost_{cause}"
+        if source in merged:
+            metrics[f"tito/coverage/lost/{cause}"] = merged[source]
+    if "tito/coverage/unaccounted_tokens" in merged:
+        metrics["tito/coverage/unaccounted_tokens"] = merged["tito/coverage/unaccounted_tokens"]
+    metrics["tito/parser/model_malformed"] = float(merged.get("tito/parser/model_malformed", 0.0))
+    metrics["tito/calls/errors"] = float(merged.get("tito/calls/failed", 0.0)) + float(
+        merged.get("tito/calls/rejected", 0.0)
+    )
+    metrics["tito/calls/upstream_retries"] = float(merged.get("tito/calls/upstream_retry_attempts", 0.0))
+
+    if debug_enabled:
+        for name, value in merged.items():
+            detail_name = name.removeprefix(_TITO_METRIC_ROOT)
+            metrics[f"{_TITO_DEBUG_METRIC_ROOT}{detail_name}"] = value
+
+
+def add_tito_sidecar_metrics(
+    metrics: dict[str, Any],
+    prompt_groups: Sequence[PromptGroup],
+) -> None:
+    summaries: list[Mapping[str, Any]] = []
+    debug_values: set[bool] = set()
+    for group in prompt_groups:
+        for metadata in group.run_metadata:
+            value = metadata.get("tito_metrics")
+            if value is None:
+                continue
+            if not isinstance(value, Mapping):
+                raise ValueError("run_metadata.tito_metrics must be a mapping")
+            summaries.append(value)
+            debug_values.add(bool(metadata.get("tito_debug_enabled", False)))
+    if len(debug_values) > 1:
+        raise ValueError("a batch cannot mix TITO debug modes")
+    publish_tito_sidecar_metrics(
+        metrics,
+        summaries,
+        debug_enabled=debug_values == {True},
+        drain_trial_events=True,
+    )
+
+
+def datum_target_len(datum: sdk.Datum) -> int:
+    """Length of the target-token tensor on a training datum (0 if missing)."""
+    target = datum.loss_fn_inputs.get("target_tokens")
+    shape = getattr(target, "shape", None)
+    if isinstance(shape, (list, tuple)) and shape:
+        return int(shape[0])
+    data = getattr(target, "data", None)
+    if data is not None:
+        return len(data)
+    return 0
+
+
+def total_target_tokens(prompt_groups: Sequence[PromptGroup]) -> int:
+    return sum(datum_target_len(datum) for pg in prompt_groups for datum in pg.data)
+
+
+def rollout_metrics(
+    prompt_groups: Sequence[PromptGroup],
+    *,
+    raw_rewards: Sequence[float] | None = None,
+) -> dict[str, float]:
+    """Rewards and completion statistics for the groups trained this step.
+
+    ``raw_rewards`` holds every sampled reward before group filtering. When it
+    is given, filtered and unfiltered rewards and the filter ratio are
+    reported. Sample counts are logical trajectories, not trainer segments.
+    """
+    metrics: dict[str, float] = {}
+    rewards = [reward for pg in prompt_groups for reward in pg.rewards]
+    if raw_rewards:
+        metrics["rollout/raw_reward"] = sum(raw_rewards) / len(raw_rewards)
+        metrics["rollout/filtered_reward"] = sum(rewards) / len(rewards) if rewards else 0.0
+        metrics["rollout/raw_samples"] = len(raw_rewards)
+        metrics["rollout/filtered_samples"] = len(rewards)
+        metrics["rollout/filter_ratio"] = 1.0 - len(rewards) / len(raw_rewards)
+
+    completion_lens = [n for pg in prompt_groups for n in pg.completion_lens]
+    if completion_lens:
+        metrics["rollout/completion_tokens_mean"] = sum(completion_lens) / len(completion_lens)
+        metrics["rollout/completion_tokens_max"] = max(completion_lens)
+    truncated = [flag for pg in prompt_groups for flag in pg.truncated]
+    if truncated:
+        metrics["rollout/truncated_ratio"] = sum(truncated) / len(truncated)
+
+    trainable_tokens = [
+        float(metadata["trainable_tokens"])
+        for pg in prompt_groups
+        for metadata in pg.run_metadata
+        if isinstance(metadata.get("trainable_tokens"), (int, float))
+        and math.isfinite(float(metadata["trainable_tokens"]))
+    ]
+    if trainable_tokens:
+        metrics["rollout/trainable_tokens_mean"] = sum(trainable_tokens) / len(trainable_tokens)
+        metrics["rollout/trainable_tokens_max"] = max(trainable_tokens)
+        metrics["rollout/trainable_tokens_min"] = min(trainable_tokens)
+    return metrics
+
+
+def add_train_perf_metrics(metrics: dict[str, Any], *, total_model_tokens: int) -> None:
+    if total_model_tokens <= 0:
+        return
+
+    ref_time = metrics.get("perf/ref_forward_time", 0.0)
+    if ref_time > 0:
+        metrics["perf/ref_tokens_per_s"] = total_model_tokens / ref_time
+
+    train_time = metrics.get("perf/fwd_bwd_time", 0.0)
+    if train_time > 0:
+        metrics["perf/train_tokens_per_s"] = total_model_tokens / train_time
+
+
+def _step_samples_and_tokens(prompt_groups: Sequence[PromptGroup]) -> tuple[int, int]:
+    samples = sum(len(pg.rewards) for pg in prompt_groups)
+    completion_tokens = sum(n for pg in prompt_groups for n in pg.completion_lens)
+    return samples, completion_tokens
+
+
+def sync_step_perf_metrics(loop_stats: Mapping[str, Any], prompt_groups: Sequence[PromptGroup]) -> dict[str, float]:
+    """Wall-time windows and throughput for one synchronous optimizer step.
+
+    The sync recipe collects rollouts before training the complete batch.
+    """
+    samples, completion_tokens = _step_samples_and_tokens(prompt_groups)
+    metrics: dict[str, float] = {}
+    rollout = float(loop_stats.get("rollout_batch_wall_time", 0.0))
+    train = float(loop_stats.get("train_wall_time", 0.0))
+    step = float(loop_stats.get("step_wall_time", rollout + train))
+    if rollout > 0:
+        metrics["perf/rollout_batch_wall_time"] = rollout
+        metrics["perf/rollout_batch_samples_per_s"] = samples / rollout
+        metrics["perf/rollout_batch_tokens_per_s"] = completion_tokens / rollout
+    if train > 0:
+        metrics["perf/train_step_wall_time"] = train
+    if step > 0:
+        metrics["perf/scheduler_step_wall_time"] = step
+        metrics["perf/step_samples_per_s"] = samples / step
+        metrics["perf/step_tokens_per_s"] = completion_tokens / step
+        if rollout > 0:
+            metrics["perf/rollout_batch_wall_ratio"] = rollout / step
+    return metrics
+
+
+def async_step_perf_metrics(loop_stats: Mapping[str, Any], prompt_groups: Sequence[PromptGroup]) -> dict[str, float]:
+    """The async scheduler's staleness/wait statistics and step throughput."""
+    metrics = {key: loop_stats[key] for key in _LOOP_STAT_PASSTHROUGH_KEYS if key in loop_stats}
+    step_time = float(loop_stats.get("perf/step_time", 0.0))
+    if step_time > 0:
+        samples, completion_tokens = _step_samples_and_tokens(prompt_groups)
+        metrics["perf/step_samples_per_s"] = samples / step_time
+        metrics["perf/step_tokens_per_s"] = completion_tokens / step_time
+    return metrics
+
+
+def compute_step_metrics(
+    *,
+    prompt_groups: Sequence[PromptGroup],
+    fwd_bwd_results: Sequence,
+    optim_result: Any,
+    timing_metrics: dict[str, Any],
+    raw_rewards: Sequence[float] | None = None,
+) -> dict[str, Any]:
+    """Compose one optimizer step's train, rollout and timing metrics.
+
+    Loop-specific wall-time and throughput metrics come from
+    :func:`sync_step_perf_metrics` or :func:`async_step_perf_metrics`, which
+    the loop adds itself. ``raw_rewards`` are every sampled reward, including
+    groups the filter dropped.
+    """
+    metrics = dict(timing_metrics)
+    total_model_tokens = total_target_tokens(prompt_groups)
+    metrics["train/target_tokens"] = total_model_tokens
+    add_train_perf_metrics(metrics, total_model_tokens=total_model_tokens)
+    metrics.update(optimizer_metrics(optim_result))
+    metrics.update(forward_backward_metrics(fwd_bwd_results))
+    add_tito_sidecar_metrics(metrics, prompt_groups)
+    metrics.update(rollout_metrics(prompt_groups, raw_rewards=raw_rewards))
+    return metrics

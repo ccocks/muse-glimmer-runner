@@ -1,0 +1,333 @@
+
+=== supervisor relaunch 00:38:25 ref=None ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4361, in _create
+    future = await client.models.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/models.py", line 61, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.RateLimitError: Error code: 429 - {'error': {'message': 'create_model: maximum concurrent serverless training runs for base model accounts/fireworks/models/muse-glimmer-30b exceeded: in use 1, limit 1', 'param': None, 'code': 'RATE_LIMIT_EXCEEDED', 'type': 'error'}, 'request_id': '23e54bf4-da4a-4784-b9d5-82916477e863'}
+
+=== supervisor relaunch 00:41:24 ref=None ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.7864307526817693, "eval_ppl": 2.195545977900641}
+{"type": "metrics", "step": 1, "ce_loss": 0.13563386791183887, "ppl": 1.1452624994722995, "tokens_per_sec": 1166.0165996819871, "lr": 5e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.15235536168277153, "ppl": 1.1645740078876525, "tokens_per_sec": 375.57478485484955, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.42767848835073136, "ppl": 1.533692901556114, "tokens_per_sec": 1489.1731933231915, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.2768328693758185, "ppl": 1.3189459163588455, "tokens_per_sec": 1108.4045876336347, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.34499121560542284, "ppl": 1.4119775162455441, "tokens_per_sec": 1732.099202866414, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.2271401851566993, "ppl": 1.2550057887924055, "tokens_per_sec": 1752.985813059998, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.32036294401871196, "ppl": 1.3776276753353909, "tokens_per_sec": 1932.8857473677638, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.24758186946439753, "ppl": 1.2809242266714433, "tokens_per_sec": 2080.873616637358, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.3326676993044215, "ppl": 1.394683767072256, "tokens_per_sec": 1832.3851565709674, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.34158256496247824, "ppl": 1.4071727716769544, "tokens_per_sec": 1915.6749076944307, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.3291241306822002, "ppl": 1.389750355540842, "tokens_per_sec": 1799.6649313216, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.3273846353357416, "ppl": 1.3873349926299539, "tokens_per_sec": 1709.7078693291323, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.4859965580224307, "ppl": 1.625794400253853, "tokens_per_sec": 1789.3064501839247, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.12191481662156362, "ppl": 1.1296578696078756, "tokens_per_sec": 1681.5548206899016, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.2886695740837224, "ppl": 1.3346506524962838, "tokens_per_sec": 1802.065445768561, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.09476925349206948, "ppl": 1.0994051419582072, "tokens_per_sec": 1682.0632001035613, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.557607966452379, "ppl": 1.7464898374737616, "tokens_per_sec": 1456.4029303367422, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.4813297268071988, "ppl": 1.6182247690312805, "tokens_per_sec": 1535.7699331466729, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.11878540431141145, "ppl": 1.1261282300936821, "tokens_per_sec": 1540.7101390966195, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.4756478774471613, "ppl": 1.609056331170052, "tokens_per_sec": 1592.7154888351997, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.2625172307548807, "ppl": 1.3001988713835273, "tokens_per_sec": 1532.9509514635754, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.6271997693486511, "ppl": 1.872360191148675, "tokens_per_sec": 1493.0940443744187, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.380948361984211, "ppl": 1.4636720223392659, "tokens_per_sec": 1632.7945774330458, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.255116634437462, "ppl": 1.2906121419159047, "tokens_per_sec": 1693.477704012061, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.2632224161374903, "ppl": 1.3011160759837415, "tokens_per_sec": 1591.6318306114185, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.32695039965943845, "ppl": 1.3867326930606148, "tokens_per_sec": 1565.6827205322709, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.25266163419982274, "ppl": 1.2874475748966037, "tokens_per_sec": 1580.0082422425153, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.3648684148443671, "ppl": 1.4403244703597167, "tokens_per_sec": 1656.1133172351406, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.3184960970822134, "ppl": 1.3750582544340522, "tokens_per_sec": 1720.2818734957425, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.3841266548232321, "ppl": 1.4683314011594684, "tokens_per_sec": 1736.1855117649707, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.2650127530740011, "ppl": 1.3034475986360543, "tokens_per_sec": 1794.9848713180925, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.2638835443130325, "ppl": 1.3019765648966153, "tokens_per_sec": 1840.25104607291, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.2580340091671677, "ppl": 1.2943828387580318, "tokens_per_sec": 1866.8775830867341, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.4067100267818347, "ppl": 1.5018685408598844, "tokens_per_sec": 1928.1462488977193, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.05313684692351433, "ppl": 1.0545739504459977, "tokens_per_sec": 1922.6062054578772, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.11060346408169315, "ppl": 1.1169519074773446, "tokens_per_sec": 1949.854487432344, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.20128107557594038, "ppl": 1.222968470085557, "tokens_per_sec": 1988.22156240504, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.2668271846801776, "ppl": 1.3058147620346343, "tokens_per_sec": 2028.612091951172, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.2701484179186535, "ppl": 1.3101588873591181, "tokens_per_sec": 2011.2329691054988, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.3904976001218307, "ppl": 1.477715922590519, "tokens_per_sec": 2055.314651320593, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.2346218104715165, "ppl": 1.2644304839289229, "tokens_per_sec": 2023.6900221630947, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.5140977477905289, "ppl": 1.6721291387768793, "tokens_per_sec": 2126.3463075321165, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.20699886875421575, "ppl": 1.2299811803689407, "tokens_per_sec": 2165.99470523441, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.2436972014510136, "ppl": 1.2759579137843367, "tokens_per_sec": 2183.9368929015423, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.2799023120967259, "ppl": 1.3230005648733698, "tokens_per_sec": 2221.494990427467, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.21936325314379995, "ppl": 1.2452835477017492, "tokens_per_sec": 2240.458719010897, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.48141688899520046, "ppl": 1.6183658231900329, "tokens_per_sec": 2311.2081934980065, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.3458297570059246, "ppl": 1.4131620144054597, "tokens_per_sec": 2354.2820069983213, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.40038764923972764, "ppl": 1.4924031144552936, "tokens_per_sec": 2333.760894372934, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.14382068464594167, "ppl": 1.154677038638057, "tokens_per_sec": 2323.9911274089472, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.3379598959429046, "ppl": 1.4020842730100571, "tokens_per_sec": 2285.2713231791035, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.14920237729554425, "ppl": 1.1609079068398487, "tokens_per_sec": 2296.216288062407, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.2778301150501387, "ppl": 1.3202618855318184, "tokens_per_sec": 2305.177838605217, "lr": 0.0001}
+{"type": "metrics", "step": 53, "eval_loss": 0.3791595286381385, "eval_ppl": 1.4610560974423987}
+{"type": "metrics", "step": 54, "ce_loss": 0.24108600822002332, "ppl": 1.2726304872842356, "tokens_per_sec": 2350.2550026639287, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.14015627677704023, "ppl": 1.1504535739861994, "tokens_per_sec": 2376.3874371842494, "lr": 0.0001}
+Session heartbeat failed for 333.8592843630013 seconds for session ts-15b85ab78d75417189875d2004d70def. Last exception: InternalServerError: Error code: 503 - {'error': {'message': 'session_heartbeat: trainer route not found', 'param': None, 'code': 'SERVICE_UNAVAILABLE', 'type': 'error'}, 'request_id': '58ae963d-91f7-4911-8d46-9b937599ff9d'}.
+Your connection may be unreliable or Tinker is down. If this persists, the session will be terminated.
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'f0936a1d-b64d-4271-8ce2-1b002a59bc93'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1539, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1434, in _pipe_collect
+    ckpt.save(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 593, in save
+    saved = self._client.save_state(name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 298, in save_state
+    return self._client.save_state(name).result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/telemetry.py", line 373, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 760, in _save_state_async
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'f0936a1d-b64d-4271-8ce2-1b002a59bc93'} with status 404 for self.request_id='run-e666bbad7ef74c25b474a9bb8a4cdcec:fut:a6f9559910aa4f658cb509b0be6a9cc2' and expected type self.model_cls=<class 'fireworks.training.sdk.types.save_weights_response.SaveWeightsResponse'>
+
+=== supervisor relaunch 14:55:39 ref=genlabs/run-e666bbad7ef74c25b474a9bb8a4cdcec/step-56 ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/run-e666bbad7ef74c25b474a9bb8a4cdcec/step-56
+
+preflight clean
+
+launching…
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 776, in resume
+    raise UserConfigError(
+training.utils.errors.UserConfigError: Checkpoint 'genlabs/run-e666bbad7ef74c25b474a9bb8a4cdcec/step-56' has no committed client recovery state. Choose a checkpoint present in dataloader.json or use a weights-only initialization.
+rows 844   mean 4390 tok/row   epochs 1   batch 16
+steps ≈ 52   tokens/step ≈ 70,240   train tokens ≈ 3,705,617 (3.71M)
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+dataloader.json under poc/sft_logs/fork_a holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.13563386791183887, "ppl": 1.1452624994722995, "tokens_per_sec": 2021.6863771173148, "lr": 0.0001}
+{"type": "metrics", "step": 2, "ce_loss": 0.1812213941979275, "ppl": 1.1986805308331652, "tokens_per_sec": 3413.4502964054413, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.8635100178798426, "ppl": 2.3714700043771098, "tokens_per_sec": 11034.482113028324, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.3168269784438268, "ppl": 1.3727650334340666, "tokens_per_sec": 12324.437743953567, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.3889561603742563, "ppl": 1.4754398671836162, "tokens_per_sec": 13995.408599510916, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.27022958350865844, "ppl": 1.3102652314938945, "tokens_per_sec": 14968.891294920173, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.3658622397494884, "ppl": 1.4417566122210648, "tokens_per_sec": 15813.557254745681, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.27186729621225236, "ppl": 1.312412827601297, "tokens_per_sec": 17093.29663446055, "lr": 0.0001}
+
+=== foreman 15:04:30 fork_a epochs=2 rank=128 ref=None ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1102, in main
+    service, client, ckpt, job_id, max_seq_len = setup_serverless_training(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/serverless.py", line 155, in setup_serverless_training
+    training_client = service.create_lora_training_client(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4428, in create_lora_training_client
+    return self.create_training_client(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4380, in create_training_client
+    response = self.holder.run_coroutine_threadsafe(_create()).result()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 4361, in _create
+    future = await client.models.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/models.py", line 61, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.RateLimitError: Error code: 429 - {'error': {'message': 'create_model: maximum concurrent serverless training runs for base model accounts/fireworks/models/muse-glimmer-30b exceeded: in use 1, limit 1', 'param': None, 'code': 'RATE_LIMIT_EXCEEDED', 'type': 'error'}, 'request_id': 'b3689043-cb5a-4e7a-94f7-a8e6fb2b518a'}
+
+=== foreman 15:05:12 fork_a epochs=2 rank=128 ref=None ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+dataloader.json under poc/sft_logs/fork_a holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.13563386791183887, "ppl": 1.1452624994722995, "tokens_per_sec": 1419.676341854149, "lr": 5e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.1532058901541989, "ppl": 1.1655649325835427, "tokens_per_sec": 2735.374605767747, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.42827451890205376, "ppl": 1.5346073018599762, "tokens_per_sec": 4798.1227434188795, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.28198480285782407, "ppl": 1.325758572092186, "tokens_per_sec": 5831.99046595214, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.34022455840617094, "ppl": 1.4052631187812155, "tokens_per_sec": 7274.395309347105, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.22712999276232926, "ppl": 1.2549929973436573, "tokens_per_sec": 6677.286617172819, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.3179587557465327, "ppl": 1.3743195772736354, "tokens_per_sec": 7447.278476973183, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.24625933953568557, "ppl": 1.279231285774518, "tokens_per_sec": 7354.062226269367, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.3324206747315514, "ppl": 1.394339288459499, "tokens_per_sec": 6295.188492166256, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.33554265673111655, "ppl": 1.39869919284962, "tokens_per_sec": 6559.261919977541, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.3244665194260362, "ppl": 1.3832924894309468, "tokens_per_sec": 6471.388880556264, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.324305433360754, "ppl": 1.3830696782330614, "tokens_per_sec": 6146.026413902811, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.48364350111008453, "ppl": 1.6219733108857322, "tokens_per_sec": 6605.596215870722, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.0961640372419726, "ppl": 1.1009396442854544, "tokens_per_sec": 6166.577123371629, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.28381884478015756, "ppl": 1.3281922999895956, "tokens_per_sec": 6535.674121269767, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.09222329316689898, "ppl": 1.0966096601883368, "tokens_per_sec": 6434.325262341287, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.5579135356274363, "ppl": 1.7470235924780295, "tokens_per_sec": 5324.139449339872, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.4952657411004785, "ppl": 1.6409342447941804, "tokens_per_sec": 5953.64229487421, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.11310215982362935, "ppl": 1.1197463201921767, "tokens_per_sec": 5971.052333313654, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.4780287331851542, "ppl": 1.612891826237308, "tokens_per_sec": 6437.615110859669, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.2804421655192743, "ppl": 1.3237149840798261, "tokens_per_sec": 6269.916195988877, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.6302088502370682, "ppl": 1.878002759631, "tokens_per_sec": 6136.848367650937, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.38230020431887496, "ppl": 1.4656520141599776, "tokens_per_sec": 6502.791834774187, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.25761972204481964, "ppl": 1.2938467036811434, "tokens_per_sec": 6787.174708308187, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.2680724602461941, "ppl": 1.3074418741427503, "tokens_per_sec": 6106.667164176582, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.3211956010334849, "ppl": 1.3787752443824102, "tokens_per_sec": 5991.8781293107895, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.24728650722939208, "ppl": 1.2805459458966586, "tokens_per_sec": 5999.505333077942, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.3618710472563871, "ppl": 1.4360137521070386, "tokens_per_sec": 6237.198096731373, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.31498398175313735, "ppl": 1.3702373619808803, "tokens_per_sec": 6404.225082617284, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.3846637657354463, "ppl": 1.4691202698137942, "tokens_per_sec": 6487.560496709548, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.2678479870667632, "ppl": 1.3071484214457025, "tokens_per_sec": 6446.899925906486, "lr": 0.0001}
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM

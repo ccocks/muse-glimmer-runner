@@ -1,0 +1,90 @@
+Metadata-Version: 2.4
+Name: fireworks-training-cookbook
+Version: 2026.11.24.1
+Summary: Training recipes and utilities for the Fireworks Training API
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fireworks-ai<2,>=1.2.37
+Requires-Dist: aiohttp>=3.14.3
+Requires-Dist: pydantic<2.13,>=2.9.2
+Requires-Dist: tqdm>=4.60.0
+Requires-Dist: torch>=2.13.0
+Requires-Dist: datasets>=5.0.1
+Requires-Dist: tiktoken>=0.12.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: transformers==5.10.4
+Requires-Dist: huggingface-hub<2.0,>=1.5.0
+Requires-Dist: python-dotenv
+Requires-Dist: rich>=13
+Requires-Dist: wandb>=0.28.2
+Requires-Dist: httpx[http2]<1,>=0.23.0
+Requires-Dist: orjson>=3.10.0
+Requires-Dist: protobuf<8,>=4.25.3
+Requires-Dist: pyqwest==0.10.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: urllib3>=2.0.0
+Requires-Dist: zstandard>=0.22.0
+Requires-Dist: hydra-core<2,>=1.3.6
+Requires-Dist: pillow>=12.3.0
+Requires-Dist: mcp<2,>=1.30.0
+Requires-Dist: math-verify>=0.9.0
+Provides-Extra: eval
+Requires-Dist: eval-protocol==0.3.33; extra == "eval"
+Requires-Dist: litellm<2,>=1.96.2; extra == "eval"
+Provides-Extra: dev
+Requires-Dist: fireworks-training-cookbook[eval]; extra == "dev"
+Requires-Dist: pytest>=9.0.3; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: pytest-timeout; extra == "dev"
+
+# Muse Glimmer run queue — always-on driver
+
+Runs `poc/runs/foreman.py` on GitHub Actions so the two Fireworks accounts keep
+training while your own machine is off. One job per account, one job at a time,
+queue order fixed in `poc/runs/foreman.py` (`QUEUES`).
+
+## Why this shape
+
+- Actions caps a job at **6 h**; a Fireworks serverless session dies at ~54 min.
+  The foreman already relaunches into a new run id and resumes from the last
+  checkpoint (every 8 steps), so a 5 h step is simply `~6` sessions.
+- **Chaining:** `cron: 0 */3 * * *` + `concurrency: group: train` (no cancel).
+  A scheduled run waits in the queue while one is live and starts the instant it
+  ends — no gap, no pile-up.
+- **Resume across runners:** each run commits `poc/runs/*.log` and
+  `poc/runs/foreman_state.json` back to the repo. The foreman reads the last
+  logged step to pick the newest checkpoint ≤ that step, so a new runner picks up
+  where the last one died instead of restarting a job.
+
+## Setup (once)
+
+1. Create a repo — **public** if you can. Public repos get unlimited Actions
+   minutes; private ones bill this at ~5 h/run and blow through the free quota.
+   Nothing secret lives in the repo.
+2. Settings → Secrets and variables → Actions → two repository secrets:
+   `FIREWORKS_TOKEN` (genlabs), `FIREWORKS_TOKEN2` (caeso-malik-cgyu96ql).
+   Never commit tokens; the workflow injects them as env vars.
+3. Stop any other driver first (the cloud VM foreman, a laptop run). Two drivers
+   fight over each account's single training slot — they delete each other's
+   sessions.
+4. Push and run:
+
+       git init -b main && git add -A
+       git commit -m "training runner"
+       git remote add origin git@github.com:<you>/muse-glimmer-runner.git
+       git push -u origin main
+
+   Then Actions → **train** → *Run workflow*. The cron takes over from there.
+
+## Watch it
+
+- Run page → **train** step log (same lines as `poc/runs/foreman.log`).
+- End of every run: "last steps" summary on the run page.
+- Add more work at any time by editing `QUEUES` (or appending to
+  `poc/runs/queue_more.json` — consumed on the next idle poll).
+
+## Cost / limits
+
+- Job wall clock: 355 min max, training step 295 min, leaving room for install.
+- Data: corpora are committed gzipped (~75 MB) and unzipped inside the job.
+- The persist step runs `if: always()`; a timed-out job still saves its progress.

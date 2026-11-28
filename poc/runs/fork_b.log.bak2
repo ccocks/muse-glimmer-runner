@@ -1,0 +1,129 @@
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 16384
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+rows 506   mean 7784 tok/row   epochs 2   batch 8
+steps ≈ 126   tokens/step ≈ 62,272   train tokens ≈ 7,877,572 (7.88M)
+
+preflight clean
+
+launching…
+{"type": "metrics", "step": 0, "eval_loss": 0.5115678774179796, "eval_ppl": 1.667904215317333}
+{"type": "metrics", "step": 1, "ce_loss": 0.5000363072238685, "ppl": 1.6487811322790975, "tokens_per_sec": 1452.0136754641594, "lr": 3.3333333333333335e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.5427637964565541, "ppl": 1.7207561158320628, "tokens_per_sec": 3577.515771243934, "lr": 6.666666666666667e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.3490251712803723, "ppl": 1.4176848748363362, "tokens_per_sec": 3005.5121079302257, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.5135132680552685, "ppl": 1.6711520987383919, "tokens_per_sec": 3520.8339399975785, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.32905701819685473, "ppl": 1.3896570890701792, "tokens_per_sec": 3312.957013883768, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.41246331923438134, "ppl": 1.5105341337429457, "tokens_per_sec": 2947.447851300972, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.22881797106947094, "ppl": 1.2571131872126249, "tokens_per_sec": 2517.0797358199975, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.5324487341515556, "ppl": 1.7030976399970648, "tokens_per_sec": 2523.5062346016484, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.3348696113360452, "ppl": 1.3977581215261676, "tokens_per_sec": 2621.4236897247097, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.40913225514839674, "ppl": 1.5055108188761392, "tokens_per_sec": 2424.8076303054, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.4423089709334779, "ppl": 1.5562965165448464, "tokens_per_sec": 2588.246638997069, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.3287508595504397, "ppl": 1.3892316986586075, "tokens_per_sec": 2532.461184145016, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.40287315555040737, "ppl": 1.4961171054764046, "tokens_per_sec": 2583.458912368221, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.4033525798298544, "ppl": 1.4968345523086393, "tokens_per_sec": 2891.596391182723, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.3605228634816622, "ppl": 1.4340790461288138, "tokens_per_sec": 2844.4756206333286, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.5006311443094537, "ppl": 1.649762180195505, "tokens_per_sec": 3129.9864089957537, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.3923076799394598, "ppl": 1.480393128605513, "tokens_per_sec": 3141.046821333061, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.3556120248097743, "ppl": 1.427053779384979, "tokens_per_sec": 2985.781765474081, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.4726546880614193, "ppl": 1.6042473215671815, "tokens_per_sec": 2836.1074777306626, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.4617615398840802, "ppl": 1.5868668536509536, "tokens_per_sec": 2948.235897259263, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.3185832758611415, "ppl": 1.375178135559098, "tokens_per_sec": 2879.2568972014055, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.4491517294905831, "ppl": 1.5669823966037453, "tokens_per_sec": 2856.7888534919334, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '56c8f2de-78a7-409a-a784-03f1e5cd0326'} with status 404 for self.request_id='run-497dbda64bbc4ab2b4878dfb5d03a179:fut:52335d5c02da48c9b9c667d1dac99acb' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '5df8b04a-297e-4502-96fc-c52e021f4f08'} with status 404 for self.request_id='run-497dbda64bbc4ab2b4878dfb5d03a179:fut:ce35be0cd135424aa1219db4bc75e994' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'a116cb77-a628-4a6d-b015-76f72c865ccb'} with status 404 for self.request_id='run-497dbda64bbc4ab2b4878dfb5d03a179:fut:cf3c714d03434fc88fb0f38d95a19aa7' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '520cdbf5-a888-41c4-807d-c6c4167cd371'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '520cdbf5-a888-41c4-807d-c6c4167cd371'} with status 404 for self.request_id='run-497dbda64bbc4ab2b4878dfb5d03a179:fut:bfc070a3e7184de6b67d4929614520a5' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== supervisor relaunch 00:31:45 ref=None ===
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 16384
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+rows 506   mean 7784 tok/row   epochs 2   batch 8
+steps ≈ 126   tokens/step ≈ 62,272   train tokens ≈ 7,877,572 (7.88M)
+
+preflight clean
+
+launching…
+{"type": "metrics", "step": 0, "eval_loss": 0.511867587449047, "eval_ppl": 1.6684041778596752}
+{"type": "metrics", "step": 1, "ce_loss": 0.4994317969171848, "ppl": 1.647784728289753, "tokens_per_sec": 1509.8010438737958, "lr": 3.3333333333333335e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.5435097605064856, "ppl": 1.722040216920251, "tokens_per_sec": 3493.1220323902044, "lr": 6.666666666666667e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.3489915886480387, "ppl": 1.4176372660458383, "tokens_per_sec": 3892.474504209173, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.5148132691988943, "ppl": 1.673326011116053, "tokens_per_sec": 2774.169671780233, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.3297719117185076, "ppl": 1.3906509011130441, "tokens_per_sec": 3225.514736221449, "lr": 0.0001}
+Received SIGTERM — raising SystemExit for cleanup
+{"type": "metrics", "step": 7, "ce_loss": 0.23216097209954875, "ppl": 1.2613227502588158, "tokens_per_sec": 2671.7879592394074, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'db215c1d-3d10-4640-a61b-831fb1a98adc'} with status 499 for self.request_id='run-536f10277dd246c39251e1bf967f86a0:fut:047eed61b3394e5fbc7f1603346c14a6' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'a0623901-09e9-421c-89a9-4fc991165fa3'} with status 499 for self.request_id='run-536f10277dd246c39251e1bf967f86a0:fut:30d9f5d525604cf4b41530d075267944' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Terminated by SIGTERM

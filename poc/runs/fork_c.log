@@ -1,0 +1,717 @@
+
+=== foreman 15:14:19 fork_c epochs=4 rank=128 ref=None ===
+rows 1,288   mean 2771 tok/row   epochs 4   batch 8
+steps ≈ 644   tokens/step ≈ 22,168   train tokens ≈ 14,277,744 (14.28M)
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.7656883055845933, "ppl": 2.1504740486600773, "tokens_per_sec": 3960.869008302483, "lr": 7.692307692307694e-06}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1507, in main
+    for raw_batch_idx, batch in enumerate(batch_iter, start=epoch_start_batch):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/streaming.py", line 468, in __getitem__
+    return self._render_fn(self.raw_row(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 520, in _render_one_worker
+    rendered_examples = render_messages_to_datums(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 1564, in render_messages_to_datums
+    normalized_messages = build_tool_prefixed_messages(messages, renderer=renderer, tools=tools)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 177, in build_tool_prefixed_messages
+    normalize_messages(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 775, in normalize_messages
+    "content": _normalize_content(message.get("content")),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 684, in _normalize_content
+    raise TypeError(f"Unsupported message content part: {part!r}")
+TypeError: Unsupported message content part: {'type': 'tool-result', 'toolCallId': 'call_9db0c5f990c1465b85281b29', 'toolName': 'bash', 'output': {'type': 'text', 'value': ''}}
+
+=== foreman 15:14:52 fork_c epochs=4 rank=128 ref=caeso-malik-cgyu96ql/run-0eec26d6087744529d58a4bcac95d633/step-32 ===
+rows 1,288   mean 2771 tok/row   epochs 4   batch 8
+steps ≈ 644   tokens/step ≈ 22,168   train tokens ≈ 14,277,744 (14.28M)
+resume from caeso-malik-cgyu96ql/run-0eec26d6087744529d58a4bcac95d633/step-32
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.7619742963142819, "ppl": 2.1425019814373734, "tokens_per_sec": 9748.168870935015, "lr": 7.692307692307694e-06}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1507, in main
+    for raw_batch_idx, batch in enumerate(batch_iter, start=epoch_start_batch):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/streaming.py", line 468, in __getitem__
+    return self._render_fn(self.raw_row(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 520, in _render_one_worker
+    rendered_examples = render_messages_to_datums(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 1564, in render_messages_to_datums
+    normalized_messages = build_tool_prefixed_messages(messages, renderer=renderer, tools=tools)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 177, in build_tool_prefixed_messages
+    normalize_messages(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 775, in normalize_messages
+    "content": _normalize_content(message.get("content")),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/supervised.py", line 684, in _normalize_content
+    raise TypeError(f"Unsupported message content part: {part!r}")
+TypeError: Unsupported message content part: {'type': 'tool-result', 'toolCallId': 'call_9db0c5f990c1465b85281b29', 'toolName': 'bash', 'output': {'type': 'text', 'value': ''}}
+
+=== foreman 15:15:28 fork_c epochs=4 rank=128 ref=caeso-malik-cgyu96ql/run-0eec26d6087744529d58a4bcac95d633/step-32 ===
+rows 1,288   mean 2771 tok/row   epochs 4   batch 8
+steps ≈ 644   tokens/step ≈ 22,168   train tokens ≈ 14,277,744 (14.28M)
+resume from caeso-malik-cgyu96ql/run-0eec26d6087744529d58a4bcac95d633/step-32
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM
+
+=== foreman 15:15:45 fork_c epochs=4 rank=128 ref=None ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.7906925035474593, "ppl": 2.204922814551233, "tokens_per_sec": 3981.02981966354, "lr": 8.333333333333334e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.7023638883655926, "ppl": 2.0185186248959073, "tokens_per_sec": 8915.963550097815, "lr": 1.6666666666666667e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.5605751644980665, "ppl": 1.7516797145951994, "tokens_per_sec": 16054.05335972165, "lr": 2.5e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.5163126580204132, "ppl": 1.6758368593303494, "tokens_per_sec": 15965.744124370813, "lr": 3.3333333333333335e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.5427406040394854, "ppl": 1.7207162078013345, "tokens_per_sec": 18459.281167747595, "lr": 4.166666666666667e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.5155014310405792, "ppl": 1.67447792653226, "tokens_per_sec": 18727.675440099047, "lr": 5e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.46475686908893765, "ppl": 1.5916271680772005, "tokens_per_sec": 19141.115581842987, "lr": 5.833333333333334e-05}
+{"type": "metrics", "step": 8, "ce_loss": 0.5225875764809906, "ppl": 1.6863856607975272, "tokens_per_sec": 19073.14663622755, "lr": 6.666666666666667e-05}
+{"type": "metrics", "step": 9, "ce_loss": 0.5194431965988363, "ppl": 1.681091351673835, "tokens_per_sec": 10760.788252131868, "lr": 7.500000000000001e-05}
+{"type": "metrics", "step": 10, "ce_loss": 0.5669534753410711, "ppl": 1.7628881798506766, "tokens_per_sec": 12897.657204458483, "lr": 8.333333333333334e-05}
+{"type": "metrics", "step": 11, "ce_loss": 0.5427505601013334, "ppl": 1.7207333394436037, "tokens_per_sec": 13033.436809222441, "lr": 9.166666666666667e-05}
+{"type": "metrics", "step": 12, "ce_loss": 0.4853461564046788, "ppl": 1.6247373247448704, "tokens_per_sec": 13030.02340083055, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.5539978319811801, "ppl": 1.7401961416874676, "tokens_per_sec": 13921.00511839358, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.49148795203004664, "ppl": 1.6347468360601745, "tokens_per_sec": 15744.251601203467, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.5641457474412565, "ppl": 1.7579454117449376, "tokens_per_sec": 15888.60187539202, "lr": 0.0001}
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM
+
+=== foreman 15:17:47 fork_c epochs=4 rank=128 ref=None ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+dataloader.json under poc/sft_logs/fork_c holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.7906925035474593, "ppl": 2.204922814551233, "tokens_per_sec": 1603.1052629022465, "lr": 8.333333333333334e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.7019353905719129, "ppl": 2.017653879402637, "tokens_per_sec": 4393.849804811896, "lr": 1.6666666666666667e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.5600635389588033, "ppl": 1.7507837397379573, "tokens_per_sec": 7603.598325243477, "lr": 2.5e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.5164805941068186, "ppl": 1.676118316446701, "tokens_per_sec": 7366.788349857665, "lr": 3.3333333333333335e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.5428489002602278, "ppl": 1.720902564954315, "tokens_per_sec": 8917.397671687631, "lr": 4.166666666666667e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.5162440229565379, "ppl": 1.6757218421076172, "tokens_per_sec": 8456.393387962593, "lr": 5e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.46609428605229575, "ppl": 1.5937572613450581, "tokens_per_sec": 8306.728463391306, "lr": 5.833333333333334e-05}
+{"type": "metrics", "step": 8, "ce_loss": 0.5242888947883054, "ppl": 1.68925718158825, "tokens_per_sec": 7852.980680211522, "lr": 6.666666666666667e-05}
+{"type": "metrics", "step": 9, "ce_loss": 0.5194757846539917, "ppl": 1.6811461360641782, "tokens_per_sec": 6205.044536621543, "lr": 7.500000000000001e-05}
+{"type": "metrics", "step": 10, "ce_loss": 0.5665415510176209, "ppl": 1.762162152874225, "tokens_per_sec": 7843.5030727219955, "lr": 8.333333333333334e-05}
+{"type": "metrics", "step": 11, "ce_loss": 0.5465240319281808, "ppl": 1.7272387444835797, "tokens_per_sec": 7502.222015388816, "lr": 9.166666666666667e-05}
+{"type": "metrics", "step": 12, "ce_loss": 0.4849057055858383, "ppl": 1.6240218654336718, "tokens_per_sec": 7142.143662797333, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.5524359946697315, "ppl": 1.7374803597809554, "tokens_per_sec": 7918.948990834902, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.4926631531283868, "ppl": 1.6366691216522513, "tokens_per_sec": 9168.393567520045, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.5628874422986662, "ppl": 1.7557347711148639, "tokens_per_sec": 8888.97775112606, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.467572264209154, "ppl": 1.5961145413397237, "tokens_per_sec": 8512.310986454539, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.5003822600872735, "ppl": 1.6493516315101688, "tokens_per_sec": 7687.891494305673, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.5055592328462768, "ppl": 1.6579124203419702, "tokens_per_sec": 9478.926724459414, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.42947189756654147, "ppl": 1.5364459084360638, "tokens_per_sec": 9284.309161379248, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.5732296713219142, "ppl": 1.7739872049549925, "tokens_per_sec": 9328.02214519965, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.4993405091320095, "ppl": 1.6476343125371267, "tokens_per_sec": 9300.980507323487, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.4656819658596122, "ppl": 1.5931002585010472, "tokens_per_sec": 9084.808519897006, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.5246233485982004, "ppl": 1.6898222545786643, "tokens_per_sec": 9053.823027738228, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.4683636389000624, "ppl": 1.5973781659258413, "tokens_per_sec": 8871.3559799299, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.5190982803167338, "ppl": 1.6805116158808457, "tokens_per_sec": 8040.885459005497, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.49716009786130655, "ppl": 1.6440457058530478, "tokens_per_sec": 8027.433557195522, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.5453821506398028, "ppl": 1.7252675685193506, "tokens_per_sec": 8803.97222778721, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.4669833644958171, "ppl": 1.5951748666581083, "tokens_per_sec": 8829.456849744114, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.5489324453154567, "ppl": 1.7314036628081388, "tokens_per_sec": 8801.165838104003, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.49537926405102406, "ppl": 1.6411205390654384, "tokens_per_sec": 8173.718355376939, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.5450784412603104, "ppl": 1.7247436681374142, "tokens_per_sec": 8179.8560683307305, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.5001644487485611, "ppl": 1.6489924231445499, "tokens_per_sec": 8639.298664802807, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.4269835925004992, "ppl": 1.5326275149325352, "tokens_per_sec": 8006.230303831234, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.5174977847081664, "ppl": 1.6778241156593219, "tokens_per_sec": 8072.795013368039, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.44815055655831454, "ppl": 1.5654143613111464, "tokens_per_sec": 8032.932585880769, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.5305291983436136, "ppl": 1.699831618717903, "tokens_per_sec": 8082.619980615352, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.4909215323235974, "ppl": 1.633821145426632, "tokens_per_sec": 8009.502973056361, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.4018871547420642, "ppl": 1.4946426598227864, "tokens_per_sec": 7942.679240248969, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.4632687714204066, "ppl": 1.5892604328025846, "tokens_per_sec": 8111.21107631109, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.4666664215602705, "ppl": 1.594669367364606, "tokens_per_sec": 8166.0714350652, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.4411438093098851, "ppl": 1.5544842355739859, "tokens_per_sec": 8048.673517210633, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.43313161787841603, "ppl": 1.542079172533333, "tokens_per_sec": 8015.149731093639, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.5401304591494592, "ppl": 1.7162307455840666, "tokens_per_sec": 7952.368024602851, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.5193583759335523, "ppl": 1.6809487664341558, "tokens_per_sec": 7994.444918542162, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.36462512761425203, "ppl": 1.4399741004308488, "tokens_per_sec": 7922.474617549781, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.45492191382883307, "ppl": 1.576050310494609, "tokens_per_sec": 7841.5461075734165, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.6168481497002408, "ppl": 1.8530782026918335, "tokens_per_sec": 7645.42953985291, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.4667118755051671, "ppl": 1.5947418530255255, "tokens_per_sec": 7682.260071140489, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.535375355816206, "ppl": 1.7080892631807527, "tokens_per_sec": 7330.33973999128, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.4589720951073917, "ppl": 1.5824465441655422, "tokens_per_sec": 7321.080069173845, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.5419613063843328, "ppl": 1.7193757800593472, "tokens_per_sec": 7338.803389971186, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.475219700052466, "ppl": 1.6083675171000842, "tokens_per_sec": 7317.111477541758, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.5002929375767352, "ppl": 1.6492043138611712, "tokens_per_sec": 7323.001856893772, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.5365473932811282, "ppl": 1.7100923814261448, "tokens_per_sec": 7418.593311248362, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.4540238054524299, "ppl": 1.5746354819389095, "tokens_per_sec": 7466.238479663437, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.4855547817709619, "ppl": 1.6250763215247932, "tokens_per_sec": 7547.03285615394, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.49999046090506744, "ppl": 1.6487055434664215, "tokens_per_sec": 7270.414829804882, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.44679535899381423, "ppl": 1.5632943524211664, "tokens_per_sec": 7235.545392433029, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.6178475241947976, "ppl": 1.8549310474727203, "tokens_per_sec": 7230.524986785907, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.47819998464101143, "ppl": 1.61316805996273, "tokens_per_sec": 7205.509793100074, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.514643941518402, "ppl": 1.673042694691217, "tokens_per_sec": 7171.308994904514, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.5384629060941037, "ppl": 1.7133712246246597, "tokens_per_sec": 7140.4032018224025, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.5690619263651934, "ppl": 1.7666090645119803, "tokens_per_sec": 7107.552151018544, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.48182406403675515, "ppl": 1.6190249155352114, "tokens_per_sec": 7115.660667071789, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.4415831044308353, "ppl": 1.5551672629285755, "tokens_per_sec": 6849.533111110301, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.534809017359316, "ppl": 1.707122180417141, "tokens_per_sec": 6850.100102918988, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.48058558804892393, "ppl": 1.6170210331898376, "tokens_per_sec": 6820.431409062659, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.4106671406384895, "ppl": 1.5078233798913752, "tokens_per_sec": 6803.125975044024, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.4467905505968105, "ppl": 1.5632868354993585, "tokens_per_sec": 6759.452300111569, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.5052786412331786, "ppl": 1.65744728928056, "tokens_per_sec": 6772.031257478882, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.41265917434696037, "ppl": 1.5108300085491153, "tokens_per_sec": 6720.372026322505, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.4276567404522925, "ppl": 1.5336595473213483, "tokens_per_sec": 6773.272286046517, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.4414623483167884, "ppl": 1.5549794783115098, "tokens_per_sec": 6671.658321809943, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.48443129589681494, "ppl": 1.6232515964515053, "tokens_per_sec": 6701.235392984028, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.44825944558005626, "ppl": 1.5655848270303243, "tokens_per_sec": 6687.447203719227, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.45485004379367705, "ppl": 1.5759370437736764, "tokens_per_sec": 6657.411917929788, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.5553529143995647, "ppl": 1.7425558493216886, "tokens_per_sec": 6632.186346278157, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.5581169217900076, "ppl": 1.7473789490385037, "tokens_per_sec": 6629.064276016303, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.4882230020699315, "ppl": 1.6294181730855477, "tokens_per_sec": 6616.626643672642, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.4942880061586427, "ppl": 1.6393306301285862, "tokens_per_sec": 6717.590803638478, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.42487670828092666, "ppl": 1.5294018454561182, "tokens_per_sec": 6485.834548235944, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.5029258802938791, "ppl": 1.65355229583034, "tokens_per_sec": 6501.094648637761, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.44682352728242036, "ppl": 1.5633383883678675, "tokens_per_sec": 6502.997201271158, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.5276310420832235, "ppl": 1.6949123728852484, "tokens_per_sec": 6485.041173116871, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.4489456934832981, "ppl": 1.5666595750648356, "tokens_per_sec": 6438.953218050112, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.4603565813562774, "ppl": 1.5846389369641785, "tokens_per_sec": 6501.167149586481, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.4197705163167538, "ppl": 1.5216123303473745, "tokens_per_sec": 6578.304211529562, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.5127300901991563, "ppl": 1.6698438018019317, "tokens_per_sec": 6632.090633930374, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.49240528346452506, "ppl": 1.6362471287479206, "tokens_per_sec": 6457.482108291292, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.4797209274275905, "ppl": 1.6156234630775643, "tokens_per_sec": 6852.498261387391, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.582202423340694, "ppl": 1.7899763783994362, "tokens_per_sec": 6837.938786461889, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.45096295182190155, "ppl": 1.5698231219292407, "tokens_per_sec": 6794.631068341428, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.4041753080699272, "ppl": 1.4980665470944985, "tokens_per_sec": 6710.92177429531, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.5316127527731638, "ppl": 1.7016744770361942, "tokens_per_sec": 6747.444051511505, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.5031810073631299, "ppl": 1.6539742156007167, "tokens_per_sec": 6775.606183009536, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.39155474512311317, "ppl": 1.4792789085972629, "tokens_per_sec": 6785.799796306164, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.4468344877562272, "ppl": 1.5633555233912282, "tokens_per_sec": 6625.501430679429, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.531595882705183, "ppl": 1.7016457699142318, "tokens_per_sec": 6638.181377191464, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.44978560715117294, "ppl": 1.5679759866134766, "tokens_per_sec": 6602.58754338974, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.44682955012104497, "ppl": 1.5633478041310511, "tokens_per_sec": 6597.002985460059, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.41126358152045106, "ppl": 1.5087229756490947, "tokens_per_sec": 6587.201916538819, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.478342753050417, "ppl": 1.6133983858419934, "tokens_per_sec": 6592.723161823402, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.4460698865778527, "ppl": 1.5621606367798928, "tokens_per_sec": 6617.566240268968, "lr": 0.0001}
+{"type": "metrics", "step": 104, "ce_loss": 0.4797689303551424, "ppl": 1.6157010195950687, "tokens_per_sec": 6613.062183211174, "lr": 0.0001}
+{"type": "metrics", "step": 105, "ce_loss": 0.5038671004259785, "ppl": 1.6551093852076377, "tokens_per_sec": 6512.788667976022, "lr": 0.0001}
+{"type": "metrics", "step": 106, "ce_loss": 0.4854978819960497, "ppl": 1.6249838576784943, "tokens_per_sec": 6520.235692709276, "lr": 0.0001}
+{"type": "metrics", "step": 107, "ce_loss": 0.39182908781710113, "ppl": 1.479684793631458, "tokens_per_sec": 6506.347120748558, "lr": 0.0001}
+{"type": "metrics", "step": 108, "ce_loss": 0.4229582125138784, "ppl": 1.5264705072685438, "tokens_per_sec": 6514.445306416062, "lr": 0.0001}
+{"type": "metrics", "step": 109, "ce_loss": 0.4190212033704337, "ppl": 1.5204725935920456, "tokens_per_sec": 6565.629872102722, "lr": 0.0001}
+{"type": "metrics", "step": 110, "ce_loss": 0.3940772942526109, "ppl": 1.483015172794195, "tokens_per_sec": 6440.740195014964, "lr": 0.0001}
+{"type": "metrics", "step": 111, "ce_loss": 0.43580156391318137, "ppl": 1.5462019420422488, "tokens_per_sec": 6701.716511660428, "lr": 0.0001}
+{"type": "metrics", "step": 112, "ce_loss": 0.38618716859689145, "ppl": 1.4713600374376763, "tokens_per_sec": 6723.679513603415, "lr": 0.0001}
+{"type": "metrics", "step": 113, "ce_loss": 0.38144239780394124, "ppl": 1.4643953073962905, "tokens_per_sec": 6570.644552148377, "lr": 0.0001}
+{"type": "metrics", "step": 114, "ce_loss": 0.35754081840995594, "ppl": 1.4298089277839194, "tokens_per_sec": 6533.63420688795, "lr": 0.0001}
+{"type": "metrics", "step": 115, "ce_loss": 0.4009839093390016, "ppl": 1.4932932402313455, "tokens_per_sec": 6530.620269756368, "lr": 0.0001}
+{"type": "metrics", "step": 116, "ce_loss": 0.512339579408023, "ppl": 1.6691918370857348, "tokens_per_sec": 6527.549331751802, "lr": 0.0001}
+{"type": "metrics", "step": 117, "ce_loss": 0.47639067990286144, "ppl": 1.6102519861769669, "tokens_per_sec": 6522.689568268901, "lr": 0.0001}
+{"type": "metrics", "step": 118, "ce_loss": 0.5239755984192698, "ppl": 1.6887280263424278, "tokens_per_sec": 6566.322516629064, "lr": 0.0001}
+{"type": "metrics", "step": 119, "ce_loss": 0.38114178696717976, "ppl": 1.4639551604573688, "tokens_per_sec": 6578.194144922953, "lr": 0.0001}
+{"type": "metrics", "step": 120, "ce_loss": 0.4513105869643476, "ppl": 1.5703689424815537, "tokens_per_sec": 6557.227786903696, "lr": 0.0001}
+{"type": "metrics", "step": 121, "ce_loss": 0.531580661260702, "ppl": 1.701619868604747, "tokens_per_sec": 6445.5984699311875, "lr": 0.0001}
+{"type": "metrics", "step": 122, "ce_loss": 0.47596032911238295, "ppl": 1.6095591620512437, "tokens_per_sec": 6459.659208752767, "lr": 0.0001}
+{"type": "metrics", "step": 123, "ce_loss": 0.5462207918918219, "ppl": 1.72671505594958, "tokens_per_sec": 6460.146802880649, "lr": 0.0001}
+{"type": "metrics", "step": 124, "ce_loss": 0.43958488249526756, "ppl": 1.5520627963299256, "tokens_per_sec": 6445.875858726121, "lr": 0.0001}
+{"type": "metrics", "step": 125, "ce_loss": 0.46192414267303455, "ppl": 1.587124903606309, "tokens_per_sec": 6464.73861784618, "lr": 0.0001}
+{"type": "metrics", "step": 126, "ce_loss": 0.4203244461735362, "ppl": 1.522455430335172, "tokens_per_sec": 6440.371421231726, "lr": 0.0001}
+{"type": "metrics", "step": 127, "ce_loss": 0.5046963328861132, "ppl": 1.6564824248407637, "tokens_per_sec": 6409.143891242746, "lr": 0.0001}
+{"type": "metrics", "step": 128, "ce_loss": 0.4679487603134472, "ppl": 1.596715585384815, "tokens_per_sec": 6384.014062448172, "lr": 0.0001}
+{"type": "metrics", "step": 129, "ce_loss": 0.4438256709337915, "ppl": 1.5586587424131308, "tokens_per_sec": 6261.048572999485, "lr": 0.0001}
+{"type": "metrics", "step": 130, "ce_loss": 0.46891302729589046, "ppl": 1.598255988064519, "tokens_per_sec": 6276.845126994131, "lr": 0.0001}
+{"type": "metrics", "step": 131, "ce_loss": 0.5082047363727757, "ppl": 1.6623042402226875, "tokens_per_sec": 6301.958164376012, "lr": 0.0001}
+{"type": "metrics", "step": 132, "ce_loss": 0.585113037953808, "ppl": 1.7951938992162721, "tokens_per_sec": 6315.199468569916, "lr": 0.0001}
+{"type": "metrics", "step": 133, "ce_loss": 0.5306838337206273, "ppl": 1.7000944931454425, "tokens_per_sec": 6332.614010325151, "lr": 0.0001}
+{"type": "metrics", "step": 134, "ce_loss": 0.5157299819694119, "ppl": 1.6748606737546294, "tokens_per_sec": 6358.8783040245025, "lr": 0.0001}
+{"type": "metrics", "step": 135, "ce_loss": 0.5511598779028757, "ppl": 1.7352645460809633, "tokens_per_sec": 6380.309347433827, "lr": 0.0001}
+{"type": "metrics", "step": 136, "ce_loss": 0.41019514006591656, "ppl": 1.5071118543261743, "tokens_per_sec": 6421.939667658101, "lr": 0.0001}
+{"type": "metrics", "step": 137, "ce_loss": 0.5658224641953458, "ppl": 1.760895460776761, "tokens_per_sec": 6314.731025175075, "lr": 0.0001}
+{"type": "metrics", "step": 138, "ce_loss": 0.4779422257083724, "ppl": 1.6127523050699972, "tokens_per_sec": 6320.5731271924815, "lr": 0.0001}
+{"type": "metrics", "step": 139, "ce_loss": 0.458522693326263, "ppl": 1.5817355496431218, "tokens_per_sec": 6343.904855121868, "lr": 0.0001}
+{"type": "metrics", "step": 140, "ce_loss": 0.4631080290698144, "ppl": 1.5890049918755502, "tokens_per_sec": 6444.043046092613, "lr": 0.0001}
+{"type": "metrics", "step": 141, "ce_loss": 0.49928868472467575, "ppl": 1.647548927077921, "tokens_per_sec": 6435.614746785498, "lr": 0.0001}
+{"type": "metrics", "step": 142, "ce_loss": 0.5062772613752625, "ppl": 1.6591032762414268, "tokens_per_sec": 6474.7437152389575, "lr": 0.0001}
+{"type": "metrics", "step": 143, "ce_loss": 0.4730069524055474, "ppl": 1.6048125402450812, "tokens_per_sec": 6463.421278929747, "lr": 0.0001}
+{"type": "metrics", "step": 144, "ce_loss": 0.49764270782975684, "ppl": 1.6448393301893847, "tokens_per_sec": 6448.205888410796, "lr": 0.0001}
+{"type": "metrics", "step": 145, "ce_loss": 0.3891534521243353, "ppl": 1.4757309880140739, "tokens_per_sec": 6334.444062051302, "lr": 0.0001}
+{"type": "metrics", "step": 146, "ce_loss": 0.5195264707784762, "ppl": 1.6812313490060462, "tokens_per_sec": 6358.964332983241, "lr": 0.0001}
+{"type": "metrics", "step": 147, "ce_loss": 0.4465021665042515, "ppl": 1.5628360734433209, "tokens_per_sec": 6364.523864509983, "lr": 0.0001}
+{"type": "metrics", "step": 148, "ce_loss": 0.49183194245611866, "ppl": 1.6353092700512388, "tokens_per_sec": 6381.162515731526, "lr": 0.0001}
+{"type": "metrics", "step": 149, "ce_loss": 0.48684947284920155, "ppl": 1.6271816559244774, "tokens_per_sec": 6412.952210816266, "lr": 0.0001}
+{"type": "metrics", "step": 150, "ce_loss": 0.5035111227509047, "ppl": 1.6545203080720738, "tokens_per_sec": 6441.3855204418305, "lr": 0.0001}
+{"type": "metrics", "step": 151, "ce_loss": 0.3814082475261241, "ppl": 1.4643452987436183, "tokens_per_sec": 6415.529204660218, "lr": 0.0001}
+{"type": "metrics", "step": 152, "ce_loss": 0.35838797816118617, "ppl": 1.4310207175767842, "tokens_per_sec": 6399.487324023637, "lr": 0.0001}
+{"type": "metrics", "step": 153, "ce_loss": 0.28069780809546857, "ppl": 1.324053425246646, "tokens_per_sec": 6322.692059409924, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '53fc9c4e-192b-4256-9a8d-a9aac1267a73'} with status 404 for self.request_id='run-1576059df14c485198479f739b6eb828:fut:5718f318a62944789a18be13e6bb0e82' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'bb7f3094-5b41-43d7-8a31-8800144bf854'} with status 404 for self.request_id='run-1576059df14c485198479f739b6eb828:fut:0d01d24f80ef4cc6977128c9bdf59f91' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '56f6bb49-0616-4caa-a4b5-834807daf2a4'} with status 404 for self.request_id='run-1576059df14c485198479f739b6eb828:fut:2ec5065818674902ad0be4aec0a5d644' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'a7b0e18f-f717-465f-a1ac-61cb5783f30a'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'a7b0e18f-f717-465f-a1ac-61cb5783f30a'} with status 404 for self.request_id='run-1576059df14c485198479f739b6eb828:fut:b49b5b631fbf45ea9e22b1b1e61f78e8' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== foreman 16:28:50 fork_c epochs=4 rank=128 ref=caeso-malik-cgyu96ql/run-1576059df14c485198479f739b6eb828/step-152 ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+resume from caeso-malik-cgyu96ql/run-1576059df14c485198479f739b6eb828/step-152
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 153, "ce_loss": 0.28069780809546857, "ppl": 1.324053425246646, "tokens_per_sec": 8904.205498720834, "lr": 0.0001}
+{"type": "metrics", "step": 154, "ce_loss": 0.35314480299903067, "ppl": 1.4235372609746437, "tokens_per_sec": 13786.451745379427, "lr": 0.0001}
+{"type": "metrics", "step": 155, "ce_loss": 0.21074634309941448, "ppl": 1.234599150745812, "tokens_per_sec": 8789.434452453606, "lr": 0.0001}
+{"type": "metrics", "step": 156, "ce_loss": 0.22478426733819318, "ppl": 1.2520525784186773, "tokens_per_sec": 7767.5463236047835, "lr": 0.0001}
+{"type": "metrics", "step": 157, "ce_loss": 0.2303597367741453, "ppl": 1.259052856084813, "tokens_per_sec": 7219.400567029896, "lr": 0.0001}
+{"type": "metrics", "step": 158, "ce_loss": 0.23461920548851986, "ppl": 1.264427190113302, "tokens_per_sec": 7713.609606244794, "lr": 0.0001}
+{"type": "metrics", "step": 159, "ce_loss": 0.3024370611744557, "ppl": 1.353152507911367, "tokens_per_sec": 6704.448521233052, "lr": 0.0001}
+{"type": "metrics", "step": 160, "ce_loss": 0.24321026704381754, "ppl": 1.2753367572175065, "tokens_per_sec": 6129.072036951583, "lr": 0.0001}
+{"type": "metrics", "step": 161, "ce_loss": 0.33222631052121937, "ppl": 1.394068305140345, "tokens_per_sec": 5763.039459770873, "lr": 0.0001}
+{"type": "metrics", "step": 162, "ce_loss": 0.32656838789614845, "ppl": 1.3862030460314656, "tokens_per_sec": 6139.018657719127, "lr": 0.0001}
+{"type": "metrics", "step": 163, "ce_loss": 0.2542291288382331, "ppl": 1.2894672245489596, "tokens_per_sec": 5957.679926686256, "lr": 0.0001}
+{"type": "metrics", "step": 164, "ce_loss": 0.26920518898587603, "ppl": 1.3089236902184433, "tokens_per_sec": 6558.251261510896, "lr": 0.0001}
+{"type": "metrics", "step": 165, "ce_loss": 0.28085756728564304, "ppl": 1.324264971847418, "tokens_per_sec": 6332.463590857819, "lr": 0.0001}
+{"type": "metrics", "step": 166, "ce_loss": 0.2649147004169513, "ppl": 1.3033197984013616, "tokens_per_sec": 6958.740434500055, "lr": 0.0001}
+{"type": "metrics", "step": 167, "ce_loss": 0.31010950988957403, "ppl": 1.3635744308415478, "tokens_per_sec": 6796.550852849542, "lr": 0.0001}
+{"type": "metrics", "step": 168, "ce_loss": 0.2534864220036671, "ppl": 1.2885098839840352, "tokens_per_sec": 6810.739094776037, "lr": 0.0001}
+{"type": "metrics", "step": 169, "ce_loss": 0.28800842086482314, "ppl": 1.3337685355606386, "tokens_per_sec": 5039.936706604129, "lr": 0.0001}
+{"type": "metrics", "step": 170, "ce_loss": 0.2962441382086165, "ppl": 1.3447984334384808, "tokens_per_sec": 5285.363478123704, "lr": 0.0001}
+{"type": "metrics", "step": 171, "ce_loss": 0.23192778376188156, "ppl": 1.2610286587941038, "tokens_per_sec": 5455.161929506822, "lr": 0.0001}
+{"type": "metrics", "step": 172, "ce_loss": 0.3033160047657402, "ppl": 1.3543423754728583, "tokens_per_sec": 5782.146793840965, "lr": 0.0001}
+{"type": "metrics", "step": 173, "ce_loss": 0.2082630198896352, "ppl": 1.2315370456919064, "tokens_per_sec": 5705.296633706075, "lr": 0.0001}
+{"type": "metrics", "step": 174, "ce_loss": 0.27076622916579174, "ppl": 1.3109685683445222, "tokens_per_sec": 5768.073138781661, "lr": 0.0001}
+{"type": "metrics", "step": 175, "ce_loss": 0.2674088488633831, "ppl": 1.306574528654705, "tokens_per_sec": 5723.959246515907, "lr": 0.0001}
+{"type": "metrics", "step": 176, "ce_loss": 0.21931912586887795, "ppl": 1.2452285979446842, "tokens_per_sec": 5778.6211316131075, "lr": 0.0001}
+{"type": "metrics", "step": 177, "ce_loss": 0.25497960370211575, "ppl": 1.2904353005016824, "tokens_per_sec": 5205.333972843097, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.25844981363229313, "ppl": 1.2949211608325741, "tokens_per_sec": 5406.834427987279, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.27309865873868633, "ppl": 1.3140298789603182, "tokens_per_sec": 5364.545260757126, "lr": 0.0001}
+{"type": "metrics", "step": 180, "ce_loss": 0.18664461744772107, "ppl": 1.2051989022726575, "tokens_per_sec": 5234.169130235041, "lr": 0.0001}
+{"type": "metrics", "step": 181, "ce_loss": 0.25963307626777093, "ppl": 1.2964542995320658, "tokens_per_sec": 5183.89423832273, "lr": 0.0001}
+{"type": "metrics", "step": 182, "ce_loss": 0.308894831576191, "ppl": 1.361919132082998, "tokens_per_sec": 5260.400857453658, "lr": 0.0001}
+{"type": "metrics", "step": 183, "ce_loss": 0.32484460644230184, "ppl": 1.3838155932440468, "tokens_per_sec": 5446.992909397902, "lr": 0.0001}
+{"type": "metrics", "step": 184, "ce_loss": 0.2673107001631528, "ppl": 1.306446296355983, "tokens_per_sec": 5437.623558085492, "lr": 0.0001}
+{"type": "metrics", "step": 185, "ce_loss": 0.31443396731523326, "ppl": 1.3694839188697239, "tokens_per_sec": 5109.304965279319, "lr": 0.0001}
+{"type": "metrics", "step": 186, "ce_loss": 0.3037021675611834, "ppl": 1.3548654731044796, "tokens_per_sec": 5037.630014143649, "lr": 0.0001}
+{"type": "metrics", "step": 187, "ce_loss": 0.35482099767049163, "ppl": 1.4259253874694224, "tokens_per_sec": 6002.108014815669, "lr": 0.0001}
+{"type": "metrics", "step": 188, "ce_loss": 0.2570239548318246, "ppl": 1.2930761018089063, "tokens_per_sec": 6030.539861645118, "lr": 0.0001}
+{"type": "metrics", "step": 189, "ce_loss": 0.28344329567570936, "ppl": 1.3276935922112907, "tokens_per_sec": 5999.037917787537, "lr": 0.0001}
+{"type": "metrics", "step": 190, "ce_loss": 0.37244601587785753, "ppl": 1.4512801309445411, "tokens_per_sec": 6151.987605364242, "lr": 0.0001}
+{"type": "metrics", "step": 191, "ce_loss": 0.27443079521898595, "ppl": 1.3157815125467498, "tokens_per_sec": 6389.784301508575, "lr": 0.0001}
+{"type": "metrics", "step": 192, "ce_loss": 0.2825686238627359, "ppl": 1.3265328037783848, "tokens_per_sec": 6384.176488983838, "lr": 0.0001}
+{"type": "metrics", "step": 193, "ce_loss": 0.2935007622910459, "ppl": 1.3411142017291333, "tokens_per_sec": 6377.948425725016, "lr": 0.0001}
+{"type": "metrics", "step": 194, "ce_loss": 0.28410896097302485, "ppl": 1.32857768598372, "tokens_per_sec": 6463.053978597297, "lr": 0.0001}
+{"type": "metrics", "step": 195, "ce_loss": 0.2798965782517714, "ppl": 1.3229929790150043, "tokens_per_sec": 6406.254477867553, "lr": 0.0001}
+{"type": "metrics", "step": 196, "ce_loss": 0.22421663753152235, "ppl": 1.2513420777254105, "tokens_per_sec": 6327.428817220024, "lr": 0.0001}
+{"type": "metrics", "step": 197, "ce_loss": 0.28635942706595896, "ppl": 1.3315709718987687, "tokens_per_sec": 6335.592214794183, "lr": 0.0001}
+{"type": "metrics", "step": 198, "ce_loss": 0.2834283928250822, "ppl": 1.3276738059394437, "tokens_per_sec": 6357.687867725054, "lr": 0.0001}
+{"type": "metrics", "step": 199, "ce_loss": 0.2681738544586476, "ppl": 1.3075744479029001, "tokens_per_sec": 6492.826323576247, "lr": 0.0001}
+{"type": "metrics", "step": 200, "ce_loss": 0.27052440918323994, "ppl": 1.3106515882758012, "tokens_per_sec": 6443.8934980699405, "lr": 0.0001}
+{"type": "metrics", "step": 201, "ce_loss": 0.31114087674206, "ppl": 1.3649815017888551, "tokens_per_sec": 6234.332695068626, "lr": 0.0001}
+{"type": "metrics", "step": 202, "ce_loss": 0.1933443178233787, "ppl": 1.2133004825873663, "tokens_per_sec": 6317.6141539972405, "lr": 0.0001}
+{"type": "metrics", "step": 203, "ce_loss": 0.22085240662299838, "ppl": 1.2471393474717916, "tokens_per_sec": 6258.963740877299, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': 'b2a57d5d-17b5-42b5-bfec-2db190b5c94d'} with status 404 for self.request_id='run-66aec88da28841fc972282bf60a72d4f:fut:08cfca9e4fc84ea28cd32a76eefd08fe' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '4f789260-0da3-4c74-9aad-80613e89ee21'} with status 404 for self.request_id='run-66aec88da28841fc972282bf60a72d4f:fut:fca45d5a768c4d668ef8115ac7c2e5a7' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '996a9fc7-9576-481b-b639-644b231e41db'} with status 404 for self.request_id='run-66aec88da28841fc972282bf60a72d4f:fut:1193f26f320e42c3b89723664c0d8e79' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.NotFoundError: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '57618472-7f52-4954-9f2f-66796f2f3929'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 910, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 162, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2191, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 404 - {'error': {'message': 'retrieve_future: session or run not found or not accessible', 'param': None, 'code': 'NOT_FOUND', 'type': 'error'}, 'request_id': '57618472-7f52-4954-9f2f-66796f2f3929'} with status 404 for self.request_id='run-66aec88da28841fc972282bf60a72d4f:fut:66b68c431fb34ff5a7fb2b1eccac3ccf' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== foreman 17:13:15 fork_c epochs=4 rank=128 ref=caeso-malik-cgyu96ql/run-66aec88da28841fc972282bf60a72d4f/step-200 ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+resume from caeso-malik-cgyu96ql/run-66aec88da28841fc972282bf60a72d4f/step-200
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+
+=== foreman 17:13:59 fork_c epochs=4 rank=128 ref=None ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+
+preflight clean
+
+launching…
+pipeline drain: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'e84dfde9-3352-46c2-b223-419f96baf1af'}
+Traceback (most recent call last):
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1860, in _submit_chunk
+    untyped_future = await self._submit_parallel_backward(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 1809, in _submit_parallel_backward
+    return await asyncio.shield(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 677, in execute_with_retries
+    raise e
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/internal_client_holder.py", line 637, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2071, in _send_single_forward_backward_request
+    return await client.training.forward_backward(request=request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/training.py", line 118, in forward_backward
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '910e456c-4cd7-489d-8ece-94f6f66917a2'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1517, in main
+    step = _pipe_submit(batch, step, cursor.value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1386, in _pipe_submit
+    forward_backward = client.submit_forward_backward(batch, loss_fn="cross_entropy")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/client.py", line 264, in submit_forward_backward
+    return self._require_client().forward_backward(data, loss_fn, loss_fn_config=loss_fn_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 68, in admitted
+    marker = self._register_operation()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 140, in _register_operation
+    self._raise_if_sequence_failed()
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/.venv/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 196, in _raise_if_sequence_failed
+    raise RuntimeError(
+RuntimeError: Training request sequence failed; unload this model and reconnect
+Generation evaluation has no usable rows out of 0
+dataloader.json under poc/sft_logs/fork_c holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1, "ce_loss": 0.7906925035474593, "ppl": 2.204922814551233, "tokens_per_sec": 1455.9490125603493, "lr": 8.333333333333334e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.7021917501505214, "ppl": 2.018171190606947, "tokens_per_sec": 3395.3228598513506, "lr": 1.6666666666666667e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.5590324200671579, "ppl": 1.7489794039509514, "tokens_per_sec": 6409.544264939702, "lr": 2.5e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.5148553095566568, "ppl": 1.6733963598189456, "tokens_per_sec": 6480.048928541165, "lr": 3.3333333333333335e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.5429803339203062, "ppl": 1.7211287643418465, "tokens_per_sec": 9223.686840750308, "lr": 4.166666666666667e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.5152325991920443, "ppl": 1.6740278340382488, "tokens_per_sec": 8086.392302874175, "lr": 5e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.4646660792942464, "ppl": 1.5914826711329089, "tokens_per_sec": 7482.255091305065, "lr": 5.833333333333334e-05}
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM
+
+=== foreman 17:15:42 fork_c epochs=4 rank=128 ref=caeso-malik-cgyu96ql/run-66aec88da28841fc972282bf60a72d4f/step-200 ===
+rows 1,202   mean 2286 tok/row   epochs 4   batch 8
+steps ≈ 601   tokens/step ≈ 18,288   train tokens ≈ 10,995,308 (11.00M)
+resume from caeso-malik-cgyu96ql/run-66aec88da28841fc972282bf60a72d4f/step-200
+
+preflight clean
+
+launching…
+Generation evaluation has no usable rows out of 0
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 201, "ce_loss": 0.31114087674206, "ppl": 1.3649815017888551, "tokens_per_sec": 7772.627971094129, "lr": 0.0001}
+{"type": "metrics", "step": 202, "ce_loss": 0.1933443178233787, "ppl": 1.2133004825873663, "tokens_per_sec": 9296.079529858664, "lr": 0.0001}
+{"type": "metrics", "step": 203, "ce_loss": 0.22085240662299838, "ppl": 1.2471393474717916, "tokens_per_sec": 10058.170853738387, "lr": 0.0001}
+{"type": "metrics", "step": 204, "ce_loss": 0.2873149312632846, "ppl": 1.3328439015994435, "tokens_per_sec": 9778.199982991466, "lr": 0.0001}
+{"type": "metrics", "step": 205, "ce_loss": 0.2709348486734714, "ppl": 1.3111896418572297, "tokens_per_sec": 10713.71145183416, "lr": 0.0001}
+{"type": "metrics", "step": 206, "ce_loss": 0.23470122107201377, "ppl": 1.264530897099821, "tokens_per_sec": 9590.479332032175, "lr": 0.0001}
+{"type": "metrics", "step": 207, "ce_loss": 0.27434671680035067, "ppl": 1.3156708883685233, "tokens_per_sec": 10423.28138718151, "lr": 0.0001}
+{"type": "metrics", "step": 208, "ce_loss": 0.27239682207591026, "ppl": 1.31310796816852, "tokens_per_sec": 9783.664210325864, "lr": 0.0001}
+{"type": "metrics", "step": 209, "ce_loss": 0.22559093286952786, "ppl": 1.2530629735477787, "tokens_per_sec": 5906.9710284673265, "lr": 0.0001}
+{"type": "metrics", "step": 210, "ce_loss": 0.20813208113597584, "ppl": 1.2313758003229225, "tokens_per_sec": 6186.82570785786, "lr": 0.0001}
+{"type": "metrics", "step": 211, "ce_loss": 0.33733037879616296, "ppl": 1.4012019146780097, "tokens_per_sec": 6383.614032107199, "lr": 0.0001}
+{"type": "metrics", "step": 212, "ce_loss": 0.32734038725649456, "ppl": 1.387273607079364, "tokens_per_sec": 6419.322615859055, "lr": 0.0001}
+{"type": "metrics", "step": 213, "ce_loss": 0.2914480489120958, "ppl": 1.3383641022132378, "tokens_per_sec": 6649.991931219047, "lr": 0.0001}
+{"type": "metrics", "step": 214, "ce_loss": 0.23172303022306925, "ppl": 1.260770485145558, "tokens_per_sec": 7044.549809466571, "lr": 0.0001}
+{"type": "metrics", "step": 215, "ce_loss": 0.28119416017010407, "ppl": 1.3247107850386477, "tokens_per_sec": 7277.732732655572, "lr": 0.0001}
+{"type": "metrics", "step": 216, "ce_loss": 0.2504179120291823, "ppl": 1.2845621384985901, "tokens_per_sec": 7586.773204261495, "lr": 0.0001}
+{"type": "metrics", "step": 217, "ce_loss": 0.19924268022168665, "ppl": 1.2204781158632712, "tokens_per_sec": 5677.883448456321, "lr": 0.0001}
+{"type": "metrics", "step": 218, "ce_loss": 0.25639195068832704, "ppl": 1.2922591305465103, "tokens_per_sec": 5872.836315850212, "lr": 0.0001}
+{"type": "metrics", "step": 219, "ce_loss": 0.22867476720825536, "ppl": 1.256933176639643, "tokens_per_sec": 5950.208264398601, "lr": 0.0001}
+{"type": "metrics", "step": 220, "ce_loss": 0.25435251447429874, "ppl": 1.2896263360984843, "tokens_per_sec": 5969.241806290595, "lr": 0.0001}
+{"type": "metrics", "step": 221, "ce_loss": 0.2756149135221197, "ppl": 1.3173404763353027, "tokens_per_sec": 6102.7588425810445, "lr": 0.0001}
+{"type": "metrics", "step": 222, "ce_loss": 0.2665322444071917, "ppl": 1.3054296814629267, "tokens_per_sec": 6255.351642224503, "lr": 0.0001}
+{"type": "metrics", "step": 223, "ce_loss": 0.3387232901463301, "ppl": 1.4031550246675912, "tokens_per_sec": 6628.749423277671, "lr": 0.0001}
+{"type": "metrics", "step": 224, "ce_loss": 0.21522484561120822, "ppl": 1.2401407058153975, "tokens_per_sec": 6780.277507791156, "lr": 0.0001}
+{"type": "metrics", "step": 225, "ce_loss": 0.3417918844133607, "ppl": 1.4074673511383486, "tokens_per_sec": 5860.824143355841, "lr": 0.0001}
+{"type": "metrics", "step": 226, "ce_loss": 0.3508337885857858, "ppl": 1.4202512443251527, "tokens_per_sec": 5860.114637765473, "lr": 0.0001}
+{"type": "metrics", "step": 227, "ce_loss": 0.29486520669870997, "ppl": 1.34294532645158, "tokens_per_sec": 6230.330165650085, "lr": 0.0001}
+{"type": "metrics", "step": 228, "ce_loss": 0.2192912237141906, "ppl": 1.2451938538684428, "tokens_per_sec": 6143.56459296417, "lr": 0.0001}
+{"type": "metrics", "step": 229, "ce_loss": 0.2581543263589898, "ppl": 1.2945385846355992, "tokens_per_sec": 6109.226818682217, "lr": 0.0001}
+{"type": "metrics", "step": 230, "ce_loss": 0.2635730001325311, "ppl": 1.3015723064245441, "tokens_per_sec": 6173.120273270064, "lr": 0.0001}
+{"type": "metrics", "step": 231, "ce_loss": 0.26749261361277116, "ppl": 1.3066839781265942, "tokens_per_sec": 6162.73818773456, "lr": 0.0001}
+{"type": "metrics", "step": 232, "ce_loss": 0.35113367184395144, "ppl": 1.4206772177636737, "tokens_per_sec": 6632.734569277735, "lr": 0.0001}
+{"type": "metrics", "step": 233, "ce_loss": 0.27432232300067955, "ppl": 1.3156387945478862, "tokens_per_sec": 6032.683245015681, "lr": 0.0001}
+{"type": "metrics", "step": 234, "ce_loss": 0.2899921006706988, "ppl": 1.336416931186353, "tokens_per_sec": 7589.644764814893, "lr": 0.0001}
+{"type": "metrics", "step": 235, "ce_loss": 0.18776594317145692, "ppl": 1.2065510807785824, "tokens_per_sec": 7586.016987162483, "lr": 0.0001}
+{"type": "metrics", "step": 236, "ce_loss": 0.24780844370418828, "ppl": 1.2812144839855042, "tokens_per_sec": 7716.697981848471, "lr": 0.0001}
+{"type": "metrics", "step": 237, "ce_loss": 0.2240657131150336, "ppl": 1.2511532339034321, "tokens_per_sec": 7761.616311535269, "lr": 0.0001}
+{"type": "metrics", "step": 238, "ce_loss": 0.26125280789478356, "ppl": 1.2985559091262882, "tokens_per_sec": 7769.252959185253, "lr": 0.0001}
+{"type": "metrics", "step": 239, "ce_loss": 0.2574697849658523, "ppl": 1.2936527226286014, "tokens_per_sec": 8005.492007843808, "lr": 0.0001}
+{"type": "metrics", "step": 240, "ce_loss": 0.21816714238486218, "ppl": 1.2437949410990783, "tokens_per_sec": 8161.605156552732, "lr": 0.0001}
+{"type": "metrics", "step": 241, "ce_loss": 0.2596518475996393, "ppl": 1.296478635934387, "tokens_per_sec": 7107.645197936266, "lr": 0.0001}
+{"type": "metrics", "step": 242, "ce_loss": 0.30110631039552727, "ppl": 1.351352996773442, "tokens_per_sec": 7182.312190058102, "lr": 0.0001}
+{"type": "metrics", "step": 243, "ce_loss": 0.23462995244106283, "ppl": 1.2644407789253271, "tokens_per_sec": 7866.508149438496, "lr": 0.0001}
+{"type": "metrics", "step": 244, "ce_loss": 0.2200788245158719, "ppl": 1.2461749558536372, "tokens_per_sec": 7791.192798185698, "lr": 0.0001}
+{"type": "metrics", "step": 245, "ce_loss": 0.2977595640639837, "ppl": 1.346837920710333, "tokens_per_sec": 7842.115851786846, "lr": 0.0001}
+{"type": "metrics", "step": 246, "ce_loss": 0.28020036203172155, "ppl": 1.323394943875128, "tokens_per_sec": 7916.347438019815, "lr": 0.0001}
+{"type": "metrics", "step": 247, "ce_loss": 0.25079164414964444, "ppl": 1.2850423103527102, "tokens_per_sec": 8006.997955701646, "lr": 0.0001}
+{"type": "metrics", "step": 248, "ce_loss": 0.2665236019996426, "ppl": 1.3054183994563449, "tokens_per_sec": 8027.738906956734, "lr": 0.0001}
+{"type": "metrics", "step": 249, "ce_loss": 0.3081079466783871, "ppl": 1.3608478800172434, "tokens_per_sec": 7536.656542815998, "lr": 0.0001}
+{"type": "metrics", "step": 250, "ce_loss": 0.287335506616971, "ppl": 1.332871325616256, "tokens_per_sec": 7712.421727890396, "lr": 0.0001}
+{"type": "metrics", "step": 251, "ce_loss": 0.32086168348555066, "ppl": 1.3783149239924588, "tokens_per_sec": 7649.888289925034, "lr": 0.0001}
+{"type": "metrics", "step": 252, "ce_loss": 0.2941792333120022, "ppl": 1.3420244175934268, "tokens_per_sec": 8013.666814722237, "lr": 0.0001}
+{"type": "metrics", "step": 253, "ce_loss": 0.29765413635371557, "ppl": 1.3466959341570404, "tokens_per_sec": 7908.294373287877, "lr": 0.0001}
+{"type": "metrics", "step": 254, "ce_loss": 0.22129034913595635, "ppl": 1.2476856424257932, "tokens_per_sec": 7857.99901558494, "lr": 0.0001}
+{"type": "metrics", "step": 255, "ce_loss": 0.27818342965468845, "ppl": 1.3207284357524574, "tokens_per_sec": 7911.186761508885, "lr": 0.0001}
+{"type": "metrics", "step": 256, "ce_loss": 0.38089789886292647, "ppl": 1.4635981627440904, "tokens_per_sec": 7950.334528868037, "lr": 0.0001}
+{"type": "metrics", "step": 257, "ce_loss": 0.3041330134587675, "ppl": 1.3554493371040175, "tokens_per_sec": 7671.099949047453, "lr": 0.0001}
+{"type": "metrics", "step": 258, "ce_loss": 0.30524369433096205, "ppl": 1.3569556451148654, "tokens_per_sec": 7652.690476155759, "lr": 0.0001}
+{"type": "metrics", "step": 259, "ce_loss": 0.2815081997974844, "ppl": 1.3251268620488832, "tokens_per_sec": 7533.49625319786, "lr": 0.0001}
+{"type": "metrics", "step": 260, "ce_loss": 0.28052154309607086, "ppl": 1.3238200615379736, "tokens_per_sec": 7578.607485734609, "lr": 0.0001}
+{"type": "metrics", "step": 261, "ce_loss": 0.29379486918954667, "ppl": 1.341508690675656, "tokens_per_sec": 7554.586986574427, "lr": 0.0001}
+{"type": "metrics", "step": 262, "ce_loss": 0.25973270184875863, "ppl": 1.2965834659789148, "tokens_per_sec": 7554.740352901707, "lr": 0.0001}
+{"type": "metrics", "step": 263, "ce_loss": 0.267801999305068, "ppl": 1.307088309997803, "tokens_per_sec": 7538.638836702113, "lr": 0.0001}
+{"type": "metrics", "step": 264, "ce_loss": 0.21510593519717308, "ppl": 1.23999324893786, "tokens_per_sec": 7504.389774993689, "lr": 0.0001}
+{"type": "metrics", "step": 265, "ce_loss": 0.3190760096264768, "ppl": 1.3758558992246475, "tokens_per_sec": 7142.869233613954, "lr": 0.0001}
+{"type": "metrics", "step": 266, "ce_loss": 0.2818368904171595, "ppl": 1.3255624904078738, "tokens_per_sec": 7433.8045371870185, "lr": 0.0001}
+{"type": "metrics", "step": 267, "ce_loss": 0.23294677593900787, "ppl": 1.262314292046416, "tokens_per_sec": 7341.475009804376, "lr": 0.0001}
+{"type": "metrics", "step": 268, "ce_loss": 0.22831256116606563, "ppl": 1.2564779902890353, "tokens_per_sec": 7377.641063341645, "lr": 0.0001}
+{"type": "metrics", "step": 269, "ce_loss": 0.27168975336762236, "ppl": 1.312179838777917, "tokens_per_sec": 7319.205919144486, "lr": 0.0001}
+{"type": "metrics", "step": 270, "ce_loss": 0.2643166318038892, "ppl": 1.30254055678036, "tokens_per_sec": 7267.231050684962, "lr": 0.0001}
+{"type": "metrics", "step": 271, "ce_loss": 0.23603462689612692, "ppl": 1.2662181546122908, "tokens_per_sec": 7234.426146175173, "lr": 0.0001}
+{"type": "metrics", "step": 272, "ce_loss": 0.19830074402329434, "ppl": 1.2193290446074578, "tokens_per_sec": 7237.160888496185, "lr": 0.0001}
+{"type": "metrics", "step": 273, "ce_loss": 0.24999249816544722, "ppl": 1.2840157841776347, "tokens_per_sec": 7026.3964664226705, "lr": 0.0001}
+{"type": "metrics", "step": 274, "ce_loss": 0.2580067365596334, "ppl": 1.2943475380442446, "tokens_per_sec": 7060.972802181031, "lr": 0.0001}
+{"type": "metrics", "step": 275, "ce_loss": 0.25853647453470935, "ppl": 1.2950333847315718, "tokens_per_sec": 7042.321162683099, "lr": 0.0001}
+{"type": "metrics", "step": 276, "ce_loss": 0.2634148064448883, "ppl": 1.30136642218688, "tokens_per_sec": 7040.325772882966, "lr": 0.0001}
+{"type": "metrics", "step": 277, "ce_loss": 0.27083565514251806, "ppl": 1.3110595867773223, "tokens_per_sec": 7036.289167500201, "lr": 0.0001}
+{"type": "metrics", "step": 278, "ce_loss": 0.27087857540753896, "ppl": 1.311115859009846, "tokens_per_sec": 6959.242436923979, "lr": 0.0001}
+{"type": "metrics", "step": 279, "ce_loss": 0.1900857319568162, "ppl": 1.209353273435638, "tokens_per_sec": 6967.106279685411, "lr": 0.0001}
+{"type": "metrics", "step": 280, "ce_loss": 0.34546548970712954, "ppl": 1.412647339441033, "tokens_per_sec": 7226.885037473382, "lr": 0.0001}
+{"type": "metrics", "step": 281, "ce_loss": 0.272583109645466, "ppl": 1.3133526066463206, "tokens_per_sec": 6976.709010549, "lr": 0.0001}
+{"type": "metrics", "step": 282, "ce_loss": 0.3158850025537241, "ppl": 1.3714725307185656, "tokens_per_sec": 7016.487163947899, "lr": 0.0001}
+{"type": "metrics", "step": 283, "ce_loss": 0.31992690181472244, "ppl": 1.3770271024746332, "tokens_per_sec": 5718.428644424669, "lr": 0.0001}
+{"type": "metrics", "step": 284, "ce_loss": 0.29760188084109523, "ppl": 1.3466255637092952, "tokens_per_sec": 5698.96477988392, "lr": 0.0001}
+{"type": "metrics", "step": 285, "ce_loss": 0.28421482046644553, "ppl": 1.328718335988966, "tokens_per_sec": 5704.959103955277, "lr": 0.0001}
+{"type": "metrics", "step": 286, "ce_loss": 0.3069897756140969, "ppl": 1.3593270697164004, "tokens_per_sec": 5731.544442966404, "lr": 0.0001}
+{"type": "metrics", "step": 287, "ce_loss": 0.3647641471085481, "ppl": 1.440174298817507, "tokens_per_sec": 5732.940800917235, "lr": 0.0001}
+{"type": "metrics", "step": 288, "ce_loss": 0.2770761125541458, "ppl": 1.3192667799779436, "tokens_per_sec": 5775.582874075978, "lr": 0.0001}
+{"type": "metrics", "step": 289, "ce_loss": 0.2885440112294948, "ppl": 1.3344830804715908, "tokens_per_sec": 5646.497660039616, "lr": 0.0001}
+{"type": "metrics", "step": 290, "ce_loss": 0.2551340483580144, "ppl": 1.2906346167288947, "tokens_per_sec": 5676.407607883061, "lr": 0.0001}
+{"type": "metrics", "step": 291, "ce_loss": 0.2565420856181869, "ppl": 1.2924531583452463, "tokens_per_sec": 5686.483072050256, "lr": 0.0001}
+{"type": "metrics", "step": 292, "ce_loss": 0.24058948381146272, "ppl": 1.2719987520331852, "tokens_per_sec": 5701.779369438964, "lr": 0.0001}
+{"type": "metrics", "step": 293, "ce_loss": 0.37930599240443114, "ppl": 1.461270104892981, "tokens_per_sec": 5952.73779869562, "lr": 0.0001}
+{"type": "metrics", "step": 294, "ce_loss": 0.2922081566506668, "ppl": 1.3393817898514817, "tokens_per_sec": 5961.004135712521, "lr": 0.0001}
+{"type": "metrics", "step": 295, "ce_loss": 0.3161819777361169, "ppl": 1.3718798845075115, "tokens_per_sec": 5975.531888582865, "lr": 0.0001}
+{"type": "metrics", "step": 296, "ce_loss": 0.31694733895640564, "ppl": 1.3729302700809254, "tokens_per_sec": 5946.636499957595, "lr": 0.0001}
+{"type": "metrics", "step": 297, "ce_loss": 0.27669461366139714, "ppl": 1.3187635771539052, "tokens_per_sec": 5819.828868585555, "lr": 0.0001}
+{"type": "metrics", "step": 298, "ce_loss": 0.3272579032620425, "ppl": 1.3871591839299584, "tokens_per_sec": 5846.313280731126, "lr": 0.0001}
+{"type": "metrics", "step": 299, "ce_loss": 0.3080506097177313, "ppl": 1.3607698553727576, "tokens_per_sec": 5870.361377509115, "lr": 0.0001}
+{"type": "metrics", "step": 300, "ce_loss": 0.25412541022092006, "ppl": 1.289333489726874, "tokens_per_sec": 5906.252108628949, "lr": 0.0001}
+{"type": "metrics", "step": 301, "ce_loss": 0.2512869409912684, "ppl": 1.28567894539903, "tokens_per_sec": 5945.127529818329, "lr": 0.0001}
+{"type": "metrics", "step": 302, "ce_loss": 0.28123629869375066, "ppl": 1.3247666075715194, "tokens_per_sec": 5961.863184846574, "lr": 0.0001}
+{"type": "metrics", "step": 303, "ce_loss": 0.15489497125013715, "ppl": 1.1675353298892173, "tokens_per_sec": 5961.562836070309, "lr": 0.0001}
+Received SIGTERM — raising SystemExit for cleanup
+Terminated by SIGTERM

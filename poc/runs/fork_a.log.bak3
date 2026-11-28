@@ -1,0 +1,50 @@
+
+=== supervisor relaunch 00:37:00 ref=genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20 ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+resume from genlabs/ts-99cfa5a6611a41248bb0b79755b5bf6f/run-ce62065e20834c1ba82c846714588cf1-step-20
+
+preflight clean
+
+launching…
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+
+=== supervisor relaunch 00:37:13 ref=None ===
+rows 844   mean 4390 tok/row   epochs 2   batch 16
+steps ≈ 105   tokens/step ≈ 70,240   train tokens ≈ 7,411,234 (7.41M)
+
+preflight clean
+
+launching…
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/recipes/sft_loop.py", line 1269, in main
+    resume_info = ckpt.resume(
+                  ^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 711, in resume
+    _parse_explicit_checkpoint_ref(
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 439, in _parse_explicit_checkpoint_ref
+    _validate_serverless_cross_run_ref(spec),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/ddab1b7767495b111405433f/cookbook/training/utils/checkpoints.py", line 88, in _validate_serverless_cross_run_ref
+    raise ValueError(
+ValueError: serverless cross-run checkpoints must use '<account>/run-<32 lowercase hex>/<checkpoint>'
+Skipping generation eval row 0: prompt length 38480 leaves no room within max_seq_len 8192
+Skipping generation eval row 1: prompt length 14402 leaves no room within max_seq_len 8192
+Generation evaluation has no usable rows out of 2
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.7864307526817693, "eval_ppl": 2.195545977900641}
+Received SIGTERM — raising SystemExit for cleanup
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '3c442266-80fd-42a6-94ea-bfcffb022ff5'} with status 499 for self.request_id='run-047425a728304544b69b6a1ec5fe648b:fut:9c5a1f4f6bf04dc9b666c689baf28946' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '34003a05-3716-4d71-b2cb-78e39317899e'} with status 499 for self.request_id='run-047425a728304544b69b6a1ec5fe648b:fut:aa3c6fb4f9ec45b2ac0a8cf5b32e2ce8' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '1de1b73e-6d10-47ad-b66a-8d6b18635033'} with status 499 for self.request_id='run-047425a728304544b69b6a1ec5fe648b:fut:8a5be0cedfac487e9a8cbdecfa99d061' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Terminated by SIGTERM

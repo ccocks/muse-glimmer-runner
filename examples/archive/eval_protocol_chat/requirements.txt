@@ -1,0 +1,5 @@
+# Install the cookbook package first, then add the remote server dependencies.
+eval-protocol==0.3.33
+fastapi
+openai
+uvicorn

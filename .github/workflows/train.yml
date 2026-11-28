@@ -1,0 +1,69 @@
+# Always-on driver for the Muse Glimmer LoRA SFT promo.
+#
+# GitHub kills a job at 6 h and a Fireworks session dies at ~54 min, so this runs
+# the queue in a 5 h step and chains itself: cron every 3 h + a one-slot
+# concurrency group means the next scheduled run starts the moment this one ends.
+# Progress is committed back (poc/runs/*.log) so a fresh runner resumes from the
+# right checkpoint instead of restarting a job.
+name: train
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */3 * * *"
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: install
+        run: |
+          python -m pip install -U pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+
+      - name: unzip corpora
+        run: |
+          mkdir -p poc/data/traces/clean
+          for f in data/*.jsonl.gz; do
+            gunzip -c "$f" > "poc/data/traces/clean/$(basename "${f%.gz}")"
+          done
+          ls -lh poc/data/traces/clean
+
+      - name: train
+        timeout-minutes: 295
+        env:
+          FIREWORKS_TOKEN: ${{ secrets.FIREWORKS_TOKEN }}
+          FIREWORKS_TOKEN2: ${{ secrets.FIREWORKS_TOKEN2 }}
+          PY: python
+        run: python -u poc/runs/foreman.py 2>&1 | tee -a poc/runs/foreman.log
+
+      - name: persist progress
+        if: always()
+        run: |
+          {
+            echo "## last steps"
+            for f in poc/runs/fable.log poc/runs/union.log; do
+              [ -f "$f" ] && echo "- $(basename "$f"): $(grep -o '"step": [0-9]*' "$f" | tail -1)"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "training-runner"
+          git config user.email "training-runner@users.noreply.github.com"
+          git add -f poc/runs/*.log poc/runs/foreman_state.json
+          git diff --cached --quiet || git commit -m "progress $(date -u +%FT%TZ)"
+          git push || echo "push failed (non-fatal)"
