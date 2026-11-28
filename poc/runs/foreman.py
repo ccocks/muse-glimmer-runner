@@ -59,17 +59,30 @@ def job(name, src, batch, seq, epochs, rank):
 
 
 # Sized to fill a session, not to finish in half an hour.
+#
+# Naming: <corpus>[_<variant>]_<account>. The corpus is the data, not a codename:
+#   fable   = 739 Fable-5.1-Max reasoning traces        (fork_f_32k.jsonl)
+#   union   = 2,737 deduped public Claude-Code sessions  (fork_e_union_16k.jsonl)
+#   orchard = 1,600 test-verified Orchard SWE runs       (real_orchard_22k.jsonl)
+# and <account> is a=genlabs, b=caeso-malik-cgyu96ql, c=dj49mc6k.
+# Variants: _1ep = one epoch instead of the default, _r64 = LoRA rank 64, not 128.
+#
+# Names must be unique across all accounts. progress() reads poc/runs/<name>.log,
+# so two jobs sharing a name read each other's step counts, and the resume logic
+# then finds no matching checkpoint and restarts the run from zero. Every queued
+# job therefore carries its account tag; the three already-running jobs predate
+# the convention and are unique on their own.
 QUEUES = {
     "genlabs": [
         dict(job("fable", "fork_f_32k.jsonl", 4, 30720, 3, 128), ref="genlabs/run-d0cf92ae3177472b8c07519252328eb4/step-88"),
-        job("union", E, 8, 16384, 2, 128),
-        job("fable_hi", "fork_f_32k.jsonl", 4, 30720, 1, 128),
+        job("union_a", E, 8, 16384, 2, 128),
+        job("fable_1ep_a", "fork_f_32k.jsonl", 4, 30720, 1, 128),
     ],
     "caeso-malik-cgyu96ql": [
         dict(job("union", E, 8, 16384, 2, 128), ref="caeso-malik-cgyu96ql/run-fbd740913ad243799e9814479237f9b9/step-56"),
-        job("fable", "fork_f_32k.jsonl", 4, 30720, 3, 128),
-        job("union_r64", E, 8, 16384, 1, 64),
-        job("orchard_r64", O, 4, 24576, 2, 64),
+        job("fable_b", "fork_f_32k.jsonl", 4, 30720, 3, 128),
+        job("union_r64_b", E, 8, 16384, 1, 64),
+        job("orchard_r64_b", O, 4, 24576, 2, 64),
     ],
     # Third account: its own workflow (train3.yml), so it starts while the other
     # two are mid-session. Job names must be unique across accounts — progress()

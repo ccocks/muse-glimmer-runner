@@ -51,6 +51,9 @@ jobs:
         env:
           FIREWORKS_TOKEN: ${{ secrets.FIREWORKS_TOKEN }}
           FIREWORKS_TOKEN2: ${{ secrets.FIREWORKS_TOKEN2 }}
+          # Account 3 has its own workflow (train3.yml). Pin this driver to the
+          # first two explicitly so the two drivers can never share an account.
+          ACCOUNTS: genlabs,caeso-malik-cgyu96ql
           PY: python
         # pipefail: without it tee swallows the foreman's exit code and a crash
         # shows up as a green step.
