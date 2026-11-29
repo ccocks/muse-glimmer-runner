@@ -560,6 +560,16 @@ def main() -> None:
                 st["attempts"], st["bad_ref"], st["stall"] = 0, False, 0
                 save_state(state)
                 continue
+            # A restart can land on a job whose adapter already published (the
+            # state file is only as fresh as the last commit). Launching it again
+            # retrains an epoch that already exists, so check before burning a slot.
+            if model_exists(acct, TOKENS[acct], j["model"]) is True:
+                log(f"{j['name']}: {j['model']} already exists → skipping, no retrain")
+                st["idx"] += 1
+                st["attempts"], st["bad_ref"], st["stall"] = 0, False, 0
+                save_state(state)
+                continue
+
             # Wave 3+ data is built at run time from HF shards. If that build
             # failed the file is absent: skip the job instead of wedging the
             # queue behind a launch that can never read its corpus.
