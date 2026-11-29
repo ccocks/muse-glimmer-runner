@@ -1,0 +1,384 @@
+
+=== foreman 20:39:57 wa_pro epochs=1 rank=128 ref=None ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30626740663042906, "ppl": 1.358345488577146, "tokens_per_sec": 6214.053656955511, "lr": 5e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.2130058664643469, "ppl": 1.2373919103378332, "tokens_per_sec": 8971.678412672465, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.20538055430086571, "ppl": 1.2279922938034034, "tokens_per_sec": 9967.581268602837, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.13943923796142485, "ppl": 1.1496289497971952, "tokens_per_sec": 9276.475792416444, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.1291743340225328, "ppl": 1.137888479551017, "tokens_per_sec": 9733.472681352641, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.13543832632435093, "ppl": 1.145038574919057, "tokens_per_sec": 9739.473598357847, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.13935281570483235, "ppl": 1.149529600562164, "tokens_per_sec": 9738.287350699375, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.06671826174525863, "ppl": 1.0689942591672277, "tokens_per_sec": 9677.026693614649, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.11933559018048, "ppl": 1.1267479804059375, "tokens_per_sec": 7389.161440135281, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.08936498080239208, "ppl": 1.0934796825953899, "tokens_per_sec": 7536.313346386928, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.14111926724247895, "ppl": 1.151561983417078, "tokens_per_sec": 7785.081367671423, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.11388331363673304, "ppl": 1.1206213560241962, "tokens_per_sec": 7283.744370355291, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.10572645088938692, "ppl": 1.1115177802155836, "tokens_per_sec": 7387.521100317554, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.10226262812508093, "ppl": 1.1076743399662772, "tokens_per_sec": 7088.926428407364, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.1792118366954506, "ppl": 1.1962741320875008, "tokens_per_sec": 6599.611844909366, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.15078783606990487, "ppl": 1.1627499383135973, "tokens_per_sec": 6835.544031432732, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.1633311781109046, "ppl": 1.1774265630310186, "tokens_per_sec": 5912.623944260216, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.11840913898443547, "ppl": 1.1257045867931097, "tokens_per_sec": 6146.039822282352, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.11429586122814532, "ppl": 1.121083761040989, "tokens_per_sec": 6223.412936065535, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.19978610695799168, "ppl": 1.2211415365464484, "tokens_per_sec": 6086.928101758413, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.12277687058135037, "ppl": 1.1306321155135126, "tokens_per_sec": 5850.034535989875, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.12495638018559903, "ppl": 1.1330990264196132, "tokens_per_sec": 6071.316506988006, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.09321930273724027, "ppl": 1.0977024380230647, "tokens_per_sec": 5991.296787642151, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.16420167944527095, "ppl": 1.1784519606655084, "tokens_per_sec": 5838.910425404061, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.16054718038162774, "ppl": 1.174153168828406, "tokens_per_sec": 5328.570876243622, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.07526512719144608, "ppl": 1.078169965169155, "tokens_per_sec": 5398.15511445926, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.09251626078300296, "ppl": 1.096930978371892, "tokens_per_sec": 5557.009217036576, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.10521365020873898, "ppl": 1.1109479392612387, "tokens_per_sec": 5495.998048912548, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.11951503236051474, "ppl": 1.126950184661335, "tokens_per_sec": 5775.028655608959, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.08340639190838503, "ppl": 1.0869834600830808, "tokens_per_sec": 5775.396500907307, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.08668569118979216, "ppl": 1.0905538551600276, "tokens_per_sec": 6055.820401171695, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.09229552173248906, "ppl": 1.096688869591661, "tokens_per_sec": 6070.830912910502, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.12465456810415372, "ppl": 1.1327570950460712, "tokens_per_sec": 5604.147058234728, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.09001609872442991, "ppl": 1.0941918986572707, "tokens_per_sec": 5812.021891559965, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.08257069736116107, "ppl": 1.0860754533935313, "tokens_per_sec": 6062.874215827945, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.09639160383520756, "ppl": 1.1011902098787596, "tokens_per_sec": 6196.354493314357, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.09108938398611731, "ppl": 1.0953669091434808, "tokens_per_sec": 6298.201276643824, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.14624981857647193, "ppl": 1.1574853132681153, "tokens_per_sec": 6150.8027131936315, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.09189803920857718, "ppl": 1.0962530415545817, "tokens_per_sec": 6233.918404091217, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.08131937700142251, "ppl": 1.0847172750018443, "tokens_per_sec": 6309.011585421513, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.05514396296811883, "ppl": 1.0566927283474261, "tokens_per_sec": 6113.669564209932, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.0945578058296328, "ppl": 1.0991726998864018, "tokens_per_sec": 6259.150194504325, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.04704285603841045, "ppl": 1.0481669283992607, "tokens_per_sec": 6255.834857261306, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.042609597225182844, "ppl": 1.0435304181449199, "tokens_per_sec": 6329.564597821665, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.16856441715987114, "ppl": 1.183604468827479, "tokens_per_sec": 6242.696360415978, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.10187179764152096, "ppl": 1.1072415116551197, "tokens_per_sec": 6267.8180854384755, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.04810781402975908, "ppl": 1.0492837767386543, "tokens_per_sec": 6233.613854983853, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.03667275524859997, "ppl": 1.0373534968002829, "tokens_per_sec": 6340.986327799288, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.034345050640253616, "ppl": 1.034941652404943, "tokens_per_sec": 6014.405935049979, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.07185637587988147, "ppl": 1.0745010087189961, "tokens_per_sec": 6053.712091046623, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.06146107663857139, "ppl": 1.0633891050447821, "tokens_per_sec": 6192.708541212191, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.061885946076273936, "ppl": 1.0638410025678269, "tokens_per_sec": 6172.471405781895, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.13027618724580778, "ppl": 1.1391429566378288, "tokens_per_sec": 6153.278138569027, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.06251689883832856, "ppl": 1.0645124477896175, "tokens_per_sec": 6207.854681320195, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.053504216769819334, "ppl": 1.054961440287774, "tokens_per_sec": 6292.359661956302, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.054186201563606894, "ppl": 1.055681153336865, "tokens_per_sec": 6451.441115404789, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.04025787987433912, "ppl": 1.0410792129550372, "tokens_per_sec": 6166.096425960447, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.061122887538371945, "ppl": 1.0630295392442295, "tokens_per_sec": 6121.821627519787, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.0484852412793233, "ppl": 1.0496798797738585, "tokens_per_sec": 6209.896138761456, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.048874439198490875, "ppl": 1.050088492509314, "tokens_per_sec": 6162.414436114379, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.03439547222064764, "ppl": 1.0349938371142797, "tokens_per_sec": 6107.812024089717, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.04216284181815591, "ppl": 1.0430643194120335, "tokens_per_sec": 6103.22960645092, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.059564135924046385, "ppl": 1.0613738309880558, "tokens_per_sec": 6190.7261500236955, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.03380792299546508, "ppl": 1.0343859058994604, "tokens_per_sec": 6271.126357863729, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.19585936658761977, "ppl": 1.2163558330338893, "tokens_per_sec": 5973.502963522012, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.031187753589737938, "ppl": 1.0316791871744373, "tokens_per_sec": 6033.871109346538, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.10932510850877535, "ppl": 1.1155249580504416, "tokens_per_sec": 5993.305921545205, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.04482787164494091, "ppl": 1.0458478243489018, "tokens_per_sec": 5986.0570705806385, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.047625101450034575, "ppl": 1.0487773964878129, "tokens_per_sec": 6031.340616566136, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.1026150264995363, "ppl": 1.1080647513892423, "tokens_per_sec": 6078.858321235078, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.09257524368634298, "ppl": 1.0969956804538994, "tokens_per_sec": 6153.293829729022, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.03488864101866924, "ppl": 1.035504389664835, "tokens_per_sec": 6129.929429222184, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.060860524504089616, "ppl": 1.062750676172062, "tokens_per_sec": 5979.228239179208, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.040676079242376845, "ppl": 1.0415146826742063, "tokens_per_sec": 6006.459286798811, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.04374578394032724, "ppl": 1.0447167373553083, "tokens_per_sec": 5941.647184393231, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.08909801802644497, "ppl": 1.0931878031860847, "tokens_per_sec": 6036.3540643969, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.040747130841905614, "ppl": 1.04158868658736, "tokens_per_sec": 6015.158421275127, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.04739514548263493, "ppl": 1.048536251594433, "tokens_per_sec": 6021.027043434595, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.07066376692107161, "ppl": 1.0732203130261222, "tokens_per_sec": 6060.502125079269, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.056555829354093014, "ppl": 1.058185690974756, "tokens_per_sec": 6099.529414584177, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.060187250728140164, "ppl": 1.062035394828528, "tokens_per_sec": 5914.59310462208, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.045701985721200385, "ppl": 1.0467624143235412, "tokens_per_sec": 5916.863705644801, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.04245580364988769, "ppl": 1.0433699422113842, "tokens_per_sec": 5869.01784012237, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.06890547109533371, "ppl": 1.0713349322439485, "tokens_per_sec": 5891.223726147283, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.050944248703479474, "ppl": 1.0522642265529334, "tokens_per_sec": 5929.126554396873, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.05821740971776362, "ppl": 1.0599454130949966, "tokens_per_sec": 5967.580103379254, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.061376323333773235, "ppl": 1.0632989831229624, "tokens_per_sec": 6040.838470194219, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.09970261079953374, "ppl": 1.1048423010459423, "tokens_per_sec": 6002.524220739472, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.025781982822268738, "ppl": 1.0261172129064506, "tokens_per_sec": 5854.8675553279945, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.05041080521636686, "ppl": 1.051703052745121, "tokens_per_sec": 5866.0077567841, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.04767170745664232, "ppl": 1.0488262769531365, "tokens_per_sec": 5897.780675019045, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.059182637769324746, "ppl": 1.0609689960568636, "tokens_per_sec": 5937.461035802711, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.025780476471793653, "ppl": 1.0261156672154637, "tokens_per_sec": 5974.444142992294, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.04705822526421748, "ppl": 1.0481830380372628, "tokens_per_sec": 5934.231042061289, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.052148561687172336, "ppl": 1.0535322454157787, "tokens_per_sec": 5957.680656465958, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.02555800233922771, "ppl": 1.0258874084142684, "tokens_per_sec": 5982.834131575566, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.05346224772917752, "ppl": 1.0549171654973029, "tokens_per_sec": 5815.2342839352405, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.0886495253200191, "ppl": 1.0926976263581845, "tokens_per_sec": 5831.224048081479, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.21392850098004307, "ppl": 1.2385340976534502, "tokens_per_sec": 5870.001662246027, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.05532809672745794, "ppl": 1.0568873190667736, "tokens_per_sec": 5937.647425248255, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.1004925430670907, "ppl": 1.1057153964278073, "tokens_per_sec": 5987.583867481168, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.06398545549422757, "ppl": 1.0660768930872189, "tokens_per_sec": 6003.614194375892, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.08020354675733339, "ppl": 1.0835075896873538, "tokens_per_sec": 5970.561476201832, "lr": 7.642977396044842e-05}
+{"type": "metrics", "step": 104, "ce_loss": 0.08816003701565592, "ppl": 1.0921628945330406, "tokens_per_sec": 5988.396418223189, "lr": 6.666666666666668e-05}
+{"type": "metrics", "step": 105, "ce_loss": 0.07363207862673182, "ppl": 1.0764106981302486, "tokens_per_sec": 5898.456966456223, "lr": 5.91751709536137e-05}
+{"type": "metrics", "step": 106, "ce_loss": 0.08536197461601347, "ppl": 1.0891112259740867, "tokens_per_sec": 5972.481237073502, "lr": 5.2859547920896835e-05}
+{"type": "metrics", "step": 107, "ce_loss": 0.0735229773913598, "ppl": 1.076293266799383, "tokens_per_sec": 6015.563994499619, "lr": 4.729537233052701e-05}
+{"type": "metrics", "step": 108, "ce_loss": 0.03923333737243415, "ppl": 1.0400131292707921, "tokens_per_sec": 6027.9728711756225, "lr": 4.2264973081037426e-05}
+{"type": "metrics", "step": 109, "ce_loss": 0.03553162820723088, "ppl": 1.0361704198225716, "tokens_per_sec": 5993.591940986237, "lr": 3.763904355376765e-05}
+{"type": "metrics", "step": 110, "ce_loss": 0.06853306959275646, "ppl": 1.070936039784103, "tokens_per_sec": 6021.6805634806515, "lr": 3.333333333333334e-05}
+{"type": "metrics", "step": 111, "ce_loss": 0.06348064182307694, "ppl": 1.0655388587120707, "tokens_per_sec": 5988.020485685119, "lr": 2.9289321881345244e-05}
+{"type": "metrics", "step": 111, "eval_loss": 0.38221473750469576, "eval_ppl": 1.465526754904463}
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
+Generation evaluation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/sft_generation_eval.py", line 251, in run_generation_eval
+    response = future.result(timeout=remaining)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+=== foreman 21:31:25 wa_pro epochs=1 rank=128 ref=dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111 ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+resume from dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Output model trace-wa-pro already exists; keeping the promoted weights
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
+Generation evaluation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/sft_generation_eval.py", line 251, in run_generation_eval
+    response = future.result(timeout=remaining)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+=== foreman 21:43:02 wa_pro epochs=1 rank=128 ref=dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111 ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+resume from dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Output model trace-wa-pro already exists; keeping the promoted weights
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
+Generation evaluation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/sft_generation_eval.py", line 251, in run_generation_eval
+    response = future.result(timeout=remaining)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+=== foreman 21:54:18 wa_pro epochs=1 rank=128 ref=dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111 ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+resume from dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Output model trace-wa-pro already exists; keeping the promoted weights
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
+Generation evaluation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/sft_generation_eval.py", line 251, in run_generation_eval
+    response = future.result(timeout=remaining)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+=== foreman 22:05:35 wa_pro epochs=1 rank=128 ref=dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111 ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+resume from dj49mc6k/run-49f534ded9584d3abc364b01de9a6163/step-111
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Output model trace-wa-pro already exists; keeping the promoted weights
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
+Generation evaluation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/sft_generation_eval.py", line 251, in run_generation_eval
+    response = future.result(timeout=remaining)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+=== foreman 22:16:53 wa_pro epochs=1 rank=128 ref=None ===
+rows 957   mean 11219 tok/row   epochs 1   batch 8
+steps ≈ 119   tokens/step ≈ 89,752   train tokens ≈ 10,737,324 (10.74M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+dataloader.json under poc/sft_logs/wa_pro holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30626740663042906, "ppl": 1.358345488577146, "tokens_per_sec": 11313.56927347551, "lr": 5e-05}
+{"type": "metrics", "step": 2, "ce_loss": 0.21255790776519423, "ppl": 1.2368377340006589, "tokens_per_sec": 15370.511847842972, "lr": 0.0001}
+{"type": "metrics", "step": 3, "ce_loss": 0.20582720915502328, "ppl": 1.2285409050331126, "tokens_per_sec": 13267.678551092558, "lr": 0.0001}
+{"type": "metrics", "step": 4, "ce_loss": 0.13771969052916164, "ppl": 1.1476538069511029, "tokens_per_sec": 12110.764264592215, "lr": 0.0001}
+{"type": "metrics", "step": 5, "ce_loss": 0.13414627226710513, "ppl": 1.1435600785369384, "tokens_per_sec": 11702.279863182763, "lr": 0.0001}
+{"type": "metrics", "step": 6, "ce_loss": 0.1381136758542361, "ppl": 1.148106054792964, "tokens_per_sec": 12334.131053401821, "lr": 0.0001}
+{"type": "metrics", "step": 7, "ce_loss": 0.14285390684590063, "ppl": 1.1535612619518556, "tokens_per_sec": 12752.31456063816, "lr": 0.0001}
+{"type": "metrics", "step": 8, "ce_loss": 0.06655395222857084, "ppl": 1.0688186276665206, "tokens_per_sec": 12596.629165868233, "lr": 0.0001}
+{"type": "metrics", "step": 9, "ce_loss": 0.11866668636631225, "ppl": 1.125994546399771, "tokens_per_sec": 8647.748962296459, "lr": 0.0001}
+{"type": "metrics", "step": 10, "ce_loss": 0.08676196955622086, "ppl": 1.0906370439993158, "tokens_per_sec": 9436.54010502481, "lr": 0.0001}
+{"type": "metrics", "step": 11, "ce_loss": 0.14311179588951023, "ppl": 1.1538587911255536, "tokens_per_sec": 9487.879179787808, "lr": 0.0001}
+{"type": "metrics", "step": 12, "ce_loss": 0.11985914400090877, "ppl": 1.1273380480683504, "tokens_per_sec": 9065.920636654695, "lr": 0.0001}
+{"type": "metrics", "step": 13, "ce_loss": 0.10888442604772568, "ppl": 1.115033474068705, "tokens_per_sec": 9363.187012415865, "lr": 0.0001}
+{"type": "metrics", "step": 14, "ce_loss": 0.10122222531718178, "ppl": 1.1065225117592872, "tokens_per_sec": 9090.397340923493, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.1864043588488482, "ppl": 1.2049093776548165, "tokens_per_sec": 8602.798692836383, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.11532468774957665, "ppl": 1.1222377552752405, "tokens_per_sec": 8853.834854099508, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.14811041706338535, "ppl": 1.1596409334405569, "tokens_per_sec": 7517.942560053251, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.08686563152752515, "ppl": 1.090750107445363, "tokens_per_sec": 8066.297342447011, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.09017841276059373, "ppl": 1.0943695157751652, "tokens_per_sec": 7795.3469167049725, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.17784459424791588, "ppl": 1.1946396529344798, "tokens_per_sec": 7696.71485740197, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.09321989373415107, "ppl": 1.0977030867620061, "tokens_per_sec": 7755.072142823407, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.1100494003570754, "ppl": 1.1163332163562496, "tokens_per_sec": 7918.001906492913, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.09440699231770026, "ppl": 1.0990069422908681, "tokens_per_sec": 7868.543702942088, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.13083476035314698, "ppl": 1.1397794290004457, "tokens_per_sec": 7760.881669386455, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.15142102938509958, "ppl": 1.1634864169438468, "tokens_per_sec": 7001.616696429241, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.0720874107965005, "ppl": 1.0747492846490527, "tokens_per_sec": 7148.345518907612, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.10199692534708764, "ppl": 1.1073800669133513, "tokens_per_sec": 7280.068048990397, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.10936969577602931, "ppl": 1.1155746973687366, "tokens_per_sec": 7256.941969757091, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.13765483039102408, "ppl": 1.1475793723805945, "tokens_per_sec": 7467.080067643653, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.10812382884092485, "ppl": 1.1141857051690374, "tokens_per_sec": 7509.9339541252375, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.11184389297155704, "ppl": 1.1183382665541315, "tokens_per_sec": 7712.832996692367, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.13062532839863325, "ppl": 1.1395407477615274, "tokens_per_sec": 7769.49954148967, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.13645678317386706, "ppl": 1.1462053413484217, "tokens_per_sec": 7111.562858296418, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.11328385657069143, "ppl": 1.1199497929406987, "tokens_per_sec": 7352.117900863416, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.09048453924439208, "ppl": 1.094704582550796, "tokens_per_sec": 7531.605938176821, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.09788296512596245, "ppl": 1.1028337075513197, "tokens_per_sec": 7520.29456167504, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.10126570354310196, "ppl": 1.1065706224409153, "tokens_per_sec": 7554.332217443464, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.1524148312528099, "ppl": 1.164643266662554, "tokens_per_sec": 7513.558066364753, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.10347174214791333, "ppl": 1.1090144545558673, "tokens_per_sec": 7498.577544254532, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.10824689851172357, "ppl": 1.1143228360751358, "tokens_per_sec": 7721.932648395483, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.06326508003839845, "ppl": 1.0653091940083985, "tokens_per_sec": 7328.885530401659, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.10859175868263195, "ppl": 1.1147071879088422, "tokens_per_sec": 7488.8682321651795, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.05309876792729765, "ppl": 1.0545337940930901, "tokens_per_sec": 7430.093177375593, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.04906189084644474, "ppl": 1.050285351777953, "tokens_per_sec": 7430.104952994915, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.16547354006126316, "ppl": 1.179951740855622, "tokens_per_sec": 7377.415587941499, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.11243316232641984, "ppl": 1.1189974632261062, "tokens_per_sec": 7427.124121746359, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.04221691748761312, "ppl": 1.043120725338473, "tokens_per_sec": 7492.256403209007, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.04382115242399049, "ppl": 1.0447954790389438, "tokens_per_sec": 7576.63456346061, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.03980803431078076, "ppl": 1.040610993410915, "tokens_per_sec": 6930.914188963945, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.0803730433020147, "ppl": 1.0836912560449086, "tokens_per_sec": 7001.449106323883, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.07017552536981773, "ppl": 1.072696450171866, "tokens_per_sec": 7166.9977476592985, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.06188712978726841, "ppl": 1.0638422618488634, "tokens_per_sec": 7171.303731296043, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.1419510085322263, "ppl": 1.1525201834984353, "tokens_per_sec": 7154.396901882472, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.07021246690349477, "ppl": 1.0727360779558563, "tokens_per_sec": 7127.715322572394, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.06361897864839192, "ppl": 1.0656862721711546, "tokens_per_sec": 7238.359374094284, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.061200573127131945, "ppl": 1.0631121245276565, "tokens_per_sec": 7397.8640095343, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.044822533476655706, "ppl": 1.045842241452116, "tokens_per_sec": 7178.876473540715, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.06788492922330171, "ppl": 1.0702421477976103, "tokens_per_sec": 7207.89333231716, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.04932492219290844, "ppl": 1.0505616460836407, "tokens_per_sec": 7307.352596511764, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.06018599565947786, "ppl": 1.062034061902022, "tokens_per_sec": 7329.182660160817, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.043989558333275704, "ppl": 1.0449714435879274, "tokens_per_sec": 7363.108714914638, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.04209099447258883, "ppl": 1.042989380701534, "tokens_per_sec": 7433.144897861357, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.06505077606779938, "ppl": 1.0672132118988702, "tokens_per_sec": 7597.922984908128, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.03602675338873927, "ppl": 1.0366835809187671, "tokens_per_sec": 7575.911394001809, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.18353997886442372, "ppl": 1.2014629975778406, "tokens_per_sec": 7201.065415788333, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.032515277335454486, "ppl": 1.0330496752698481, "tokens_per_sec": 7201.761787903125, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.11019500104206527, "ppl": 1.1164957670706885, "tokens_per_sec": 7110.861917957796, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.047047139945855986, "ppl": 1.0481714186589874, "tokens_per_sec": 7175.140870225198, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.04742682194141645, "ppl": 1.0485694660358427, "tokens_per_sec": 7223.283530734963, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.09818160136730401, "ppl": 1.1031631028468059, "tokens_per_sec": 7349.080856210881, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.09128909559253373, "ppl": 1.0955856884741797, "tokens_per_sec": 7484.086759014502, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.03332629014242006, "ppl": 1.0338878316185494, "tokens_per_sec": 7509.542322550919, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.0562415817954461, "ppl": 1.0578532109480265, "tokens_per_sec": 7212.492095567026, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.04005324796423798, "ppl": 1.0408661967228263, "tokens_per_sec": 7245.55022173351, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.03956561424571083, "ppl": 1.040358759000756, "tokens_per_sec": 7258.470554326136, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.07495511819470137, "ppl": 1.077835774583653, "tokens_per_sec": 7366.409947198839, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.03601867876217478, "ppl": 1.0366752101197811, "tokens_per_sec": 7383.018880281054, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.03669266073821787, "ppl": 1.0373741460350594, "tokens_per_sec": 7421.933719755815, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.05471225361156435, "ppl": 1.0562366426649072, "tokens_per_sec": 7515.8765761093255, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.03581299095726015, "ppl": 1.036462000599453, "tokens_per_sec": 7597.555134277634, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.06360580338451202, "ppl": 1.0656722315658, "tokens_per_sec": 7379.485669642574, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.04706719004924195, "ppl": 1.0481924348149851, "tokens_per_sec": 7343.744618843755, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.04190774522699923, "ppl": 1.0427982711952337, "tokens_per_sec": 7259.3045593127545, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.06580697950693153, "ppl": 1.0680205474164706, "tokens_per_sec": 7352.634635583548, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.05321104405825626, "ppl": 1.054652199714394, "tokens_per_sec": 7416.80546506664, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.06578912647417454, "ppl": 1.0680014801808568, "tokens_per_sec": 7462.53215731863, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.04988380735566252, "ppl": 1.0511489535036096, "tokens_per_sec": 7584.261158344696, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.11039612357433139, "ppl": 1.1167203421094196, "tokens_per_sec": 7526.799935339199, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.03492784656348002, "ppl": 1.03554498797442, "tokens_per_sec": 7317.821062686634, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.07296485751199189, "ppl": 1.0756927337314628, "tokens_per_sec": 7373.8243171384165, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.06475621104228022, "ppl": 1.0668988945076008, "tokens_per_sec": 7444.977446926271, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.07677986582033916, "ppl": 1.0798043483831046, "tokens_per_sec": 7530.846800434474, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.031653983324557676, "ppl": 1.0321602988338585, "tokens_per_sec": 7566.906147067886, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.05657163332835361, "ppl": 1.058202414646329, "tokens_per_sec": 7566.118182369296, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.06517834000404661, "ppl": 1.0673493585005087, "tokens_per_sec": 7629.974795951057, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.032031132431757, "ppl": 1.0325496505862681, "tokens_per_sec": 7713.961375954213, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.044263086744125366, "ppl": 1.0452573120610675, "tokens_per_sec": 7486.6731836679855, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.09402616602805591, "ppl": 1.0985884912383803, "tokens_per_sec": 7519.370987333796, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.2329122410790843, "ppl": 1.262270698951906, "tokens_per_sec": 7598.346941009492, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.06764946215499822, "ppl": 1.069990170684014, "tokens_per_sec": 7675.867941438496, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.09948887163432092, "ppl": 1.104606178210073, "tokens_per_sec": 7735.712258265805, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.03038335389319809, "ppl": 1.030849638438454, "tokens_per_sec": 7771.479499309532, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.09085321441699204, "ppl": 1.0951082473577378, "tokens_per_sec": 7767.937282056482, "lr": 7.642977396044842e-05}
+{"type": "metrics", "step": 104, "ce_loss": 0.041789545630934254, "ppl": 1.0426750201450568, "tokens_per_sec": 7852.918986615283, "lr": 6.666666666666668e-05}
+{"type": "metrics", "step": 105, "ce_loss": 0.04208908065605956, "ppl": 1.0429873846131275, "tokens_per_sec": 7702.460724308442, "lr": 5.91751709536137e-05}
+{"type": "metrics", "step": 106, "ce_loss": 0.05582883633502489, "ppl": 1.0574166769323297, "tokens_per_sec": 7791.421924840997, "lr": 5.2859547920896835e-05}
+{"type": "metrics", "step": 107, "ce_loss": 0.06564509287385399, "ppl": 1.0678476631601943, "tokens_per_sec": 7827.195452749994, "lr": 4.729537233052701e-05}
+{"type": "metrics", "step": 108, "ce_loss": 0.03593060122481193, "ppl": 1.0365839063411937, "tokens_per_sec": 7805.111949897163, "lr": 4.2264973081037426e-05}
+{"type": "metrics", "step": 109, "ce_loss": 0.03302658536575403, "ppl": 1.033578016925667, "tokens_per_sec": 7831.7812047425605, "lr": 3.763904355376765e-05}
+{"type": "metrics", "step": 110, "ce_loss": 0.054000867639931976, "ppl": 1.0554855179360658, "tokens_per_sec": 7852.0279592380075, "lr": 3.333333333333334e-05}
+{"type": "metrics", "step": 111, "ce_loss": 0.06869200997576407, "ppl": 1.071106268296177, "tokens_per_sec": 7853.834142138731, "lr": 2.9289321881345244e-05}
+{"type": "metrics", "step": 111, "eval_loss": 0.3903366215228511, "eval_ppl": 1.4774780610974292}
+Output model trace-wa-pro already exists; keeping the promoted weights
+base_model is ignored for serverless base-only sampling; the rollout host serves the training session's base weights.
