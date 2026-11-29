@@ -36,6 +36,12 @@ from pathlib import Path
 PY = os.environ.get("PY", ".venv/bin/python")
 DRY = "--dry-run" in sys.argv
 ROOT = Path(__file__).resolve().parents[2]
+# `python poc/runs/foreman.py` puts poc/runs on sys.path, not the repo root, so
+# `import poc.wave_data` raised ModuleNotFoundError and every shard job was
+# skipped as "data missing" — dj49 idled from 22:55 with its whole queue marked
+# done and nothing trained. Works identically under `python -m poc.runs.foreman`.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 RUNS = ROOT / "poc/runs"
 STATE = Path(os.environ.get("FOREMAN_STATE") or str(RUNS / "foreman_state.json"))
 MORE = RUNS / "queue_more.json"
