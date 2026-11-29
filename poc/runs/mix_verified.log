@@ -2927,3 +2927,193 @@ Intermediate checkpoints are resumable only; set sampler_save_interval for infer
 {"type": "metrics", "step": 740, "ce_loss": 0.2858406269678099, "ppl": 1.3308803319153915, "tokens_per_sec": 6459.301877189631, "lr": 5.4587227855201205e-06}
 {"type": "metrics", "step": 741, "ce_loss": 0.1499272436942861, "ppl": 1.1617497150359288, "tokens_per_sec": 6458.901265275633, "lr": 4.991849441395968e-06}
 {"type": "metrics", "step": 741, "eval_loss": 0.16946123112091813, "eval_ppl": 1.1846664179537072}
+
+=== foreman 14:41:07 mix_verified epochs=1 rank=128 ref=dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741 ===
+rows 6,011   mean 5479 tok/row   epochs 1   batch 8
+steps ≈ 751   tokens/step ≈ 43,832   train tokens ≈ 32,939,949 (32.94M)
+resume from dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1616, in main
+    ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/checkpoints.py", line 923, in promote_latest
+    return self._fw_client.promote_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/serverless.py", line 68, in promote_checkpoint
+    return self._fw.promote_session_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/fireworks_client.py", line 643, in promote_session_checkpoint
+    raise RuntimeError(
+RuntimeError: ERROR: Failed to promote session checkpoint 'run-0e19f4b5427e40c29369e7d9089581f7-step-741-bb2854cf' (HTTP 409)
+  Cause: model accounts/dj49mc6k/models/trace-mix-verified already exists
+  Solution: Use a checkpoint name returned by list_training_session_checkpoints, ensure the row is promotable, and pass the base_model that matches the trainer.
+  Console: https://app.fireworks.ai/account/home
+  Agent debug: First search the Fireworks training cookbook skill for this error. If the cookbook is not available locally, clone https://github.com/fw-ai/cookbook and search cookbook/skills.
+  Docs: https://docs.fireworks.ai/fine-tuning/training-sdk/introduction
+
+=== foreman 14:42:49 mix_verified epochs=1 rank=128 ref=dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741 ===
+rows 6,011   mean 5479 tok/row   epochs 1   batch 8
+steps ≈ 751   tokens/step ≈ 43,832   train tokens ≈ 32,939,949 (32.94M)
+resume from dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1616, in main
+    ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/checkpoints.py", line 923, in promote_latest
+    return self._fw_client.promote_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/serverless.py", line 68, in promote_checkpoint
+    return self._fw.promote_session_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/fireworks_client.py", line 643, in promote_session_checkpoint
+    raise RuntimeError(
+RuntimeError: ERROR: Failed to promote session checkpoint 'run-53d93798458f4db285ca2b55630bb00e-step-741-55ae0532' (HTTP 409)
+  Cause: model accounts/dj49mc6k/models/trace-mix-verified already exists
+  Solution: Use a checkpoint name returned by list_training_session_checkpoints, ensure the row is promotable, and pass the base_model that matches the trainer.
+  Console: https://app.fireworks.ai/account/home
+  Agent debug: First search the Fireworks training cookbook skill for this error. If the cookbook is not available locally, clone https://github.com/fw-ai/cookbook and search cookbook/skills.
+  Docs: https://docs.fireworks.ai/fine-tuning/training-sdk/introduction
+
+=== foreman 14:44:28 mix_verified epochs=1 rank=128 ref=dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741 ===
+rows 6,011   mean 5479 tok/row   epochs 1   batch 8
+steps ≈ 751   tokens/step ≈ 43,832   train tokens ≈ 32,939,949 (32.94M)
+resume from dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1616, in main
+    ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/checkpoints.py", line 923, in promote_latest
+    return self._fw_client.promote_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/serverless.py", line 68, in promote_checkpoint
+    return self._fw.promote_session_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/fireworks_client.py", line 643, in promote_session_checkpoint
+    raise RuntimeError(
+RuntimeError: ERROR: Failed to promote session checkpoint 'run-a37fd6621d9d4246ac9475800f34915f-step-741-afdfb523' (HTTP 409)
+  Cause: model accounts/dj49mc6k/models/trace-mix-verified already exists
+  Solution: Use a checkpoint name returned by list_training_session_checkpoints, ensure the row is promotable, and pass the base_model that matches the trainer.
+  Console: https://app.fireworks.ai/account/home
+  Agent debug: First search the Fireworks training cookbook skill for this error. If the cookbook is not available locally, clone https://github.com/fw-ai/cookbook and search cookbook/skills.
+  Docs: https://docs.fireworks.ai/fine-tuning/training-sdk/introduction
+
+=== foreman 14:45:57 mix_verified epochs=1 rank=128 ref=dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741 ===
+rows 6,011   mean 5479 tok/row   epochs 1   batch 8
+steps ≈ 751   tokens/step ≈ 43,832   train tokens ≈ 32,939,949 (32.94M)
+resume from dj49mc6k/run-0c4a415f7640495d85e06f53baeb4b8c/step-741
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1616, in main
+    ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/checkpoints.py", line 923, in promote_latest
+    return self._fw_client.promote_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/serverless.py", line 68, in promote_checkpoint
+    return self._fw.promote_session_checkpoint(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/fireworks_client.py", line 643, in promote_session_checkpoint
+    raise RuntimeError(
+RuntimeError: ERROR: Failed to promote session checkpoint 'run-8c333244c75347ec95b94b01a5287bb2-step-741-485d7e53' (HTTP 409)
+  Cause: model accounts/dj49mc6k/models/trace-mix-verified already exists
+  Solution: Use a checkpoint name returned by list_training_session_checkpoints, ensure the row is promotable, and pass the base_model that matches the trainer.
+  Console: https://app.fireworks.ai/account/home
+  Agent debug: First search the Fireworks training cookbook skill for this error. If the cookbook is not available locally, clone https://github.com/fw-ai/cookbook and search cookbook/skills.
+  Docs: https://docs.fireworks.ai/fine-tuning/training-sdk/introduction
+
+=== foreman 14:47:36 mix_verified epochs=1 rank=128 ref=None ===
+rows 6,011   mean 5479 tok/row   epochs 1   batch 8
+steps ≈ 751   tokens/step ≈ 43,832   train tokens ≈ 32,939,949 (32.94M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+dataloader.json under poc/sft_logs/mix_verified holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
