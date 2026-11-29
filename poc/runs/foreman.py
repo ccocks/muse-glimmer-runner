@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -40,6 +41,7 @@ STATE = Path(os.environ.get("FOREMAN_STATE") or str(RUNS / "foreman_state.json")
 MORE = RUNS / "queue_more.json"
 SAVE_EVERY = 8
 MAX_ATTEMPTS = 12  # 60 relaunches of a wedged job is 90+ minutes of nothing
+MAX_STALL = 2      # back-to-back launches that end on the same step: it cannot finish
 POLL = 10
 # 300 held-out greghavens 'val' rows: a split training never touches. The old
 # 11-row eval could not distinguish two adapters; every run now scores on this.
@@ -233,6 +235,140 @@ def job_checkpoint(acct: str, token: str, j) -> str | None:
     return best
 
 
+PENDING = RUNS / "pending_models.json"
+BASE_MODEL = "accounts/fireworks/models/muse-glimmer-30b"
+
+
+def checkpoint_step(ck) -> int:
+    """Step from a checkpoint name. Promotable ones end in `-step-717-00f2cfb9`,
+    so the old `split('-step-')[-1].isdigit()` test silently ignored every one."""
+    m = re.search(r"-step-(\d+)(?:-[0-9a-f]+)?$",
+                  ck.get("checkpointName") or ck.get("name", ""))
+    return int(m.group(1)) if m else -1
+
+
+def model_exists(acct: str, token: str, model_id: str) -> bool | None:
+    """Is the adapter actually published? The step count only says the job ran.
+
+    None = could not tell (API blip), which callers treat as not-yet: tracking a
+    model that already exists is harmless, forgetting one is not.
+    """
+    d = api(f"/v1/accounts/{acct}/models?pageSize=200", token)
+    if not d:
+        return None
+    return any((m.get("name") or "").split("/")[-1] == model_id
+               for m in d.get("models") or [])
+
+
+def promotable_checkpoint(acct: str, token: str, j) -> str | None:
+    """Newest promotable checkpoint from this job's own run.
+
+    The trainer writes a promotable (inference) checkpoint at finalisation, so
+    one existing means the weights were exportable even if the promote call
+    itself never landed. Training-only checkpoints cannot be promoted.
+    """
+    steps, _ = progress(j)
+    best, best_step = None, -1
+    sess = api(f"/v1/accounts/{acct}/trainingSessions?pageSize=6", token)
+    for s in (sess.get("trainingSessions") or [])[:4]:
+        sid = (s.get("name") or "").split("/")[-1]
+        if not sid:
+            continue
+        for c in (api(f"/v1/accounts/{acct}/trainingSessions/{sid}/checkpoints?pageSize=200",
+                      token).get("trainingSessionCheckpoints") or []):
+            if not c.get("promotable"):
+                continue
+            n = checkpoint_step(c)
+            if n < 0 or (steps and not (n <= steps and steps - n <= 40)):
+                continue
+            if n > best_step:
+                best, best_step = c.get("name", ""), n
+    return best
+
+
+def promote_checkpoint(acct: str, token: str, checkpoint: str, model_id: str) -> bool:
+    """Publish an existing checkpoint under the job's model name.
+
+    Same call the recipe makes at the end of a run, so the weights are the ones
+    already trained; this only avoids retraining a finished job to get them.
+    """
+    try:
+        from fireworks.training.sdk import FireworksClient
+        fw = FireworksClient(api_key=token, base_url="https://api.fireworks.ai")
+        fw.promote_session_checkpoint(name=checkpoint, output_model_id=model_id,
+                                      base_model=BASE_MODEL)
+        return True
+    except Exception as e:  # noqa: BLE001 - a failed salvage must not kill the queue
+        msg = str(e)
+        if "already exists" in msg:
+            return True  # an earlier or concurrent promotion owns the name
+        log(f"promote {model_id} failed: {msg[:200]}")
+        return False
+
+
+def load_pending() -> list[dict]:
+    try:
+        return json.loads(PENDING.read_text())
+    except Exception:
+        return []
+
+
+def save_pending(items: list[dict]) -> None:
+    try:
+        PENDING.write_text(json.dumps(items, indent=1))
+    except Exception as e:
+        log(f"pending_models.json unwritable: {e}")
+
+
+def remember_missing(pending: list[dict], acct: str, j, checkpoint: str | None) -> None:
+    """Record an adapter that finished training but did not publish."""
+    if any(p["acct"] == acct and p["model"] == j["model"] for p in pending):
+        return
+    pending.append({"acct": acct, "model": j["model"], "job": j["name"],
+                    "checkpoint": checkpoint, "first": time.time(),
+                    "tries": 1, "last_try": time.time()})
+    save_pending(pending)
+
+
+def recheck_pending(pending: list[dict]) -> None:
+    """Promotions land minutes to hours after a run ends.
+
+    Nothing else ever looks again, so a late adapter was silently lost. Keeps
+    asking, re-promotes from the checkpoint when it can, and gives up loudly.
+    """
+    keep = []
+    changed = False
+    for p in pending:
+        tok = TOKENS.get(p["acct"], "")
+        if not tok:
+            continue
+        if model_exists(p["acct"], tok, p["model"]) is True:
+            log(f"{p['model']}: late promotion landed → adapter present")
+            changed = True
+            continue
+        age = time.time() - p.get("first", time.time())
+        tries = p.get("tries", 0)
+        if age > 3 * 3600 or tries >= 8:
+            log(f"{p['model']}: ADAPTER MISSING after {age / 3600:.1f}h, {tries} attempts")
+            changed = True
+            continue
+        if time.time() - p.get("last_try", 0) > 600:
+            cp = p.get("checkpoint")
+            if not cp:
+                cp = promotable_checkpoint(p["acct"], tok,
+                                           {"name": p["job"], "model": p["model"]})
+                p["checkpoint"] = cp
+            if cp:
+                log(f"{p['model']}: retry promote from {cp.split('/')[-1]}")
+                promote_checkpoint(p["acct"], tok, cp, p["model"])
+            p["tries"], p["last_try"] = tries + 1, time.time()
+            changed = True
+        keep.append(p)
+    if changed:
+        pending[:] = keep
+        save_pending(pending)
+
+
 def log_path(j) -> Path:
     return RUNS / f"{j['name']}.log"
 
@@ -335,10 +471,13 @@ def absorb_more(state) -> None:
 def main() -> None:
     (RUNS / "foreman.pid").write_text(str(os.getpid()))
     state = load_state()
+    pending = load_pending()
     log("foreman up", json.dumps({a: len(q) for a, q in QUEUES.items()}),
-        "resume_idx", json.dumps({a: s["idx"] for a, s in state.items()}))
+        "resume_idx", json.dumps({a: s["idx"] for a, s in state.items()}),
+        "pending_models", len(pending))
     while True:
         absorb_more(state)
+        recheck_pending(pending)
         for acct, q in QUEUES.items():
             st = state[acct]
             if st["done"] or st["idx"] >= len(q):
@@ -355,7 +494,22 @@ def main() -> None:
                 # 95%, not exact: the last partial batch is dropped, so a
                 # finished epoch lands a few steps below the banner estimate.
                 if planned and steps >= max(1, int(planned * 0.95)):
-                    log(f"{j['name']}: reached {steps}/{planned} planned steps → done")
+                    # 95% of the steps is a proxy; the model is the fact. A run
+                    # killed after its last step but before promotion leaves
+                    # nothing behind, and the old code advanced anyway. Check,
+                    # re-promote from the checkpoint, and never forget it.
+                    if model_exists(acct, TOKENS[acct], j["model"]) is True:
+                        log(f"{j['name']}: reached {steps}/{planned}, "
+                            f"{j['model']} present → done")
+                    else:
+                        cp = promotable_checkpoint(acct, TOKENS[acct], j)
+                        if cp:
+                            promote_checkpoint(acct, TOKENS[acct], cp, j["model"])
+                        remember_missing(pending, acct, j, cp)
+                        log(f"{j['name']}: reached {steps}/{planned} but "
+                            f"{j['model']} is absent — "
+                            f"{'re-promoted from ' + cp.split('/')[-1] if cp else 'no promotable checkpoint'}; "
+                            f"tracked in pending_models.json")
                     done = True
                 if "already exists" in t:
                     log(f"{j['name']}: output model already promoted → done")
@@ -363,11 +517,20 @@ def main() -> None:
                 st["proc"] = None
                 if steps > st.get("last_steps", 0):
                     log(f"{j['name']}: progress {st.get('last_steps', 0)}→{steps}, attempt budget reset")
-                    st["attempts"] = 0
+                    st["attempts"], st["stall"] = 0, 0
+                elif not done:
+                    # A job that dies on the same step every launch will never
+                    # finish, yet it got the full 12-attempt budget: dj49 spent
+                    # 21:31→22:50 re-launching one and never trained.
+                    st["stall"] = st.get("stall", 0) + 1
+                    if st["stall"] >= MAX_STALL:
+                        log(f"{j['name']}: no progress past step {steps} on {st['stall']} "
+                            f"launches → giving up on it")
+                        st["attempts"] = MAX_ATTEMPTS
                 if done:
                     log(f"{j['name']}: DONE ({j['model']}) → next")
                     st["idx"] += 1
-                    st["attempts"], st["bad_ref"] = 0, False
+                    st["attempts"], st["bad_ref"], st["stall"] = 0, False, 0
                     save_state(state)
                     if st["idx"] >= len(q):
                         st["done"] = True
@@ -394,7 +557,7 @@ def main() -> None:
             if st["attempts"] >= MAX_ATTEMPTS:
                 log(f"{j['name']}: {MAX_ATTEMPTS} failed launches → skipping")
                 st["idx"] += 1
-                st["attempts"], st["bad_ref"] = 0, False
+                st["attempts"], st["bad_ref"], st["stall"] = 0, False, 0
                 save_state(state)
                 continue
             # Wave 3+ data is built at run time from HF shards. If that build
@@ -425,7 +588,11 @@ def main() -> None:
         if DRY:
             return
         if all(s["done"] or s["idx"] >= len(QUEUES[a]) for a, s in state.items()):
-            log("queues finished — waiting for queue_more.json (never exits)")
+            log(f"queues finished — {len(pending)} adapter(s) still unverified "
+                f"in pending_models.json; waiting for queue_more.json")
+        elif pending:
+            log(f"{len(pending)} adapter(s) pending verification: "
+                f"{', '.join(p['model'] for p in pending)}")
         time.sleep(POLL)
 
 
