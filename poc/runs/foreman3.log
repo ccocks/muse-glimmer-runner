@@ -1,2 +1,17 @@
 22:22:56 foreman up {"dj49mc6k": 2} resume_idx {"dj49mc6k": 0}
 22:22:57 dj49mc6k/orchard_c: launch #1 pid=2400 ref=None
+23:21:27 foreman up {"dj49mc6k": 2} resume_idx {"dj49mc6k": 0}
+23:21:28 dj49mc6k: closed stale session ts-671838794d6b44628b7021ec7cf30e8e (READY)
+23:21:28 dj49mc6k/mix_verified: launch #1 pid=2423 ref=None
+01:26:18 dj49mc6k/mix_verified exited after 7490s at step 741
+01:26:18 mix_verified: progress 0→741, attempt budget reset
+01:26:18 mix_verified: slot busy, backing off 60s
+01:27:24 dj49mc6k/mix_verified: launch #1 pid=4804 ref=dj49mc6k/run-2422c819ba444319af6c67dd3c38ed5c/step-741
+01:28:44 dj49mc6k/mix_verified exited after 80s at step 741
+01:28:51 dj49mc6k/mix_verified: launch #2 pid=4829 ref=dj49mc6k/run-2422c819ba444319af6c67dd3c38ed5c/step-741
+01:30:11 dj49mc6k/mix_verified exited after 80s at step 741
+01:30:24 dj49mc6k/mix_verified: launch #3 pid=4865 ref=dj49mc6k/run-2422c819ba444319af6c67dd3c38ed5c/step-741
+01:32:44 dj49mc6k/mix_verified exited after 140s at step 741
+01:32:55 dj49mc6k/mix_verified: launch #4 pid=4894 ref=dj49mc6k/run-2422c819ba444319af6c67dd3c38ed5c/step-741
+01:35:55 dj49mc6k/mix_verified exited after 180s at step 741
+01:36:05 dj49mc6k/mix_verified: launch #5 pid=4929 ref=None
