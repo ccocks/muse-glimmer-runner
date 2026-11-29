@@ -1,0 +1,1126 @@
+
+=== foreman 06:12:05 mix_ultra epochs=1 rank=128 ref=None ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30395701405317926, "ppl": 1.3552107998182084, "tokens_per_sec": 9091.222690148463, "lr": 7.142857142857143e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.4927866516259187, "ppl": 1.6368712603113857, "tokens_per_sec": 2451.422038867631, "lr": 1.4285714285714285e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.2947728631876758, "ppl": 1.3428213198906975, "tokens_per_sec": 2836.5984627172948, "lr": 2.1428571428571428e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.31848841848493953, "ppl": 1.3750476959560256, "tokens_per_sec": 3690.80992501144, "lr": 2.857142857142857e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.2241059189671881, "ppl": 1.251203538596642, "tokens_per_sec": 3157.843620235393, "lr": 3.571428571428572e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.34871901588015164, "ppl": 1.417250909389916, "tokens_per_sec": 2923.041353697873, "lr": 4.2857142857142856e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.3562449686200336, "ppl": 1.4279573101534873, "tokens_per_sec": 2680.9686447045865, "lr": 5e-05}
+{"type": "metrics", "step": 8, "ce_loss": 0.37052591134237206, "ppl": 1.448496194962226, "tokens_per_sec": 3036.155876248731, "lr": 5.714285714285714e-05}
+{"type": "metrics", "step": 9, "ce_loss": 0.3696534750119158, "ppl": 1.4472330253548629, "tokens_per_sec": 2136.275242733274, "lr": 6.428571428571429e-05}
+{"type": "metrics", "step": 10, "ce_loss": 0.28989257568519583, "ppl": 1.336283930929185, "tokens_per_sec": 2397.0799447521845, "lr": 7.142857142857143e-05}
+{"type": "metrics", "step": 11, "ce_loss": 0.3011097474633019, "ppl": 1.3513576414732613, "tokens_per_sec": 2459.0547354169476, "lr": 7.857142857142858e-05}
+{"type": "metrics", "step": 12, "ce_loss": 0.39368079965808034, "ppl": 1.4824272818500677, "tokens_per_sec": 2870.147072024553, "lr": 8.571428571428571e-05}
+{"type": "metrics", "step": 13, "ce_loss": 0.27825622557120955, "ppl": 1.3208245828889305, "tokens_per_sec": 3023.8018841410653, "lr": 9.285714285714286e-05}
+{"type": "metrics", "step": 14, "ce_loss": 0.3763080808695685, "ppl": 1.4568959063961195, "tokens_per_sec": 3045.2941153215793, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.27507898953863646, "ppl": 1.3166346711254844, "tokens_per_sec": 3058.2516393787137, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.419359092334037, "ppl": 1.5209864313060393, "tokens_per_sec": 3125.3896833502968, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.18690878390470234, "ppl": 1.205517317452082, "tokens_per_sec": 2765.5803666275056, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.47242829222854915, "ppl": 1.60388416776849, "tokens_per_sec": 2696.2608500487127, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.4068455325468958, "ppl": 1.5020720664946718, "tokens_per_sec": 2664.7800593956076, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.3273222991587526, "ppl": 1.3872485141657067, "tokens_per_sec": 2717.456197153334, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.40012602404398706, "ppl": 1.492012715269709, "tokens_per_sec": 2645.4216900461347, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.38607387832564505, "ppl": 1.4711933561017991, "tokens_per_sec": 2517.3050778194856, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.39321677669842614, "ppl": 1.4817395611267141, "tokens_per_sec": 2598.1586168555687, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.2804111428995245, "ppl": 1.323673919610185, "tokens_per_sec": 2628.425716840699, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.3954800385771321, "ppl": 1.4850969236517575, "tokens_per_sec": 2344.570393280193, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.49815403099206307, "ppl": 1.6456805896965896, "tokens_per_sec": 2335.472888596821, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.4325920919188046, "ppl": 1.5412474051881893, "tokens_per_sec": 2381.7681677193405, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.35304944388955994, "ppl": 1.4234015202013013, "tokens_per_sec": 2439.183447262697, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.23095408472685847, "ppl": 1.2598013939961372, "tokens_per_sec": 2393.7005298280374, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.4824561569850475, "ppl": 1.6200486132694063, "tokens_per_sec": 2374.287238978469, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.1813870722263749, "ppl": 1.1988791423125769, "tokens_per_sec": 2357.748505817693, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.16031256549302608, "ppl": 1.173877727326102, "tokens_per_sec": 2269.745069513724, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.27455454509056704, "ppl": 1.315944350415331, "tokens_per_sec": 2283.521617802612, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.18724685644581304, "ppl": 1.2059249386538313, "tokens_per_sec": 2248.9213240642252, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.1486285532631346, "ppl": 1.1602419410753435, "tokens_per_sec": 2213.903623355592, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.16079182036924355, "ppl": 1.1744404487837368, "tokens_per_sec": 2214.45764339851, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.21585548889409464, "ppl": 1.240923038881972, "tokens_per_sec": 2237.661879786378, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.4861021365287985, "ppl": 1.6259660582598314, "tokens_per_sec": 2276.7406873514237, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.21616342089283247, "ppl": 1.2413052176331283, "tokens_per_sec": 2244.9665720175135, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.21647210655780924, "ppl": 1.2416884499057839, "tokens_per_sec": 2294.8485046250053, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.45653973897403716, "ppl": 1.5786021479738648, "tokens_per_sec": 2186.007088644984, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.43820245218621706, "ppl": 1.5499186600796728, "tokens_per_sec": 2175.9522635286885, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.36179547587248057, "ppl": 1.4359052346609416, "tokens_per_sec": 2252.1866698118033, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.5959077832138936, "ppl": 1.814677531276895, "tokens_per_sec": 2231.9811946446816, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.3585033036680702, "ppl": 1.4311857602830342, "tokens_per_sec": 2288.825988211571, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.29213535064958307, "ppl": 1.3392842783691918, "tokens_per_sec": 2308.650266021419, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.313021806332916, "ppl": 1.3675513519825222, "tokens_per_sec": 2391.98686864513, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.138326761354395, "ppl": 1.1483507256128613, "tokens_per_sec": 2339.9914555667006, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.38543932976681866, "ppl": 1.4702601086046714, "tokens_per_sec": 2296.9837648467187, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.25942691171657817, "ppl": 1.2961870441634988, "tokens_per_sec": 2342.2218218754206, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.25378008125976176, "ppl": 1.288888322401289, "tokens_per_sec": 2285.2139808193883, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.2955384424472894, "ppl": 1.3438497496645938, "tokens_per_sec": 2336.215570335194, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.3661435217239178, "ppl": 1.4421622094085116, "tokens_per_sec": 2332.3119226858994, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.15564269445733891, "ppl": 1.168408649610626, "tokens_per_sec": 2302.6777124108394, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.23469747523158246, "ppl": 1.2645261603777316, "tokens_per_sec": 2250.6435549057014, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.11315432403392442, "ppl": 1.1198047323982003, "tokens_per_sec": 2214.5525404425, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.2599501172375651, "ppl": 1.2968653938239063, "tokens_per_sec": 2127.060858832684, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3802401467787236, "ppl": 1.4626357945366535, "tokens_per_sec": 2135.3459825995783, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.33458305139577327, "ppl": 1.3973576374264387, "tokens_per_sec": 2123.7253628250364, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.2753615488433934, "ppl": 1.3170067510676258, "tokens_per_sec": 2156.437578328739, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.44587926135554945, "ppl": 1.5618628779423074, "tokens_per_sec": 2143.6578333379725, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.050105872015707195, "ppl": 1.0513824024580478, "tokens_per_sec": 2125.5378381000196, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.1156565283481894, "ppl": 1.1226102211199633, "tokens_per_sec": 2125.855581488802, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.22274958980964457, "ppl": 1.2495076451100982, "tokens_per_sec": 2071.7081089465764, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.1535906389905805, "ppl": 1.1660134686164065, "tokens_per_sec": 2014.6999176695542, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.48296110772533074, "ppl": 1.6208668645868896, "tokens_per_sec": 2039.6269232057498, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.14995342386155353, "ppl": 1.1617801302359272, "tokens_per_sec": 2060.488979832295, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.16830548175239862, "ppl": 1.1832980313975194, "tokens_per_sec": 2043.8754585770541, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.3125227946391914, "ppl": 1.3668690981066027, "tokens_per_sec": 2067.2064828164775, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.3382151309160522, "ppl": 1.4024421796250293, "tokens_per_sec": 2024.174697742853, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.14175004958446258, "ppl": 1.152288597525499, "tokens_per_sec": 2027.2430563494845, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.5224185631423709, "ppl": 1.6861006632116706, "tokens_per_sec": 2036.2225693619787, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.07250592258863675, "ppl": 1.075199174033708, "tokens_per_sec": 1980.5598211695121, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.27732236493323154, "ppl": 1.3195916925647688, "tokens_per_sec": 2032.8004655676832, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.17297957446921772, "ppl": 1.188841822110804, "tokens_per_sec": 2019.555823850743, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.424050858997439, "ppl": 1.5281393114410464, "tokens_per_sec": 2037.5307056178838, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.283482664360079, "ppl": 1.3277458627901673, "tokens_per_sec": 2075.056660830672, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.30998899988629786, "ppl": 1.3634101163833865, "tokens_per_sec": 2059.190536916732, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.16881653781224484, "ppl": 1.1839029175792783, "tokens_per_sec": 2026.2388158269387, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.2219924505455411, "ppl": 1.2485619518671083, "tokens_per_sec": 2062.877383779435, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.15465466283851173, "ppl": 1.1672547950373673, "tokens_per_sec": 2025.592851278907, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.3033608915193324, "ppl": 1.3544031688697444, "tokens_per_sec": 1986.5795750600155, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.3516725020494523, "ppl": 1.4214429278362033, "tokens_per_sec": 2021.393865703045, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.3963258669229392, "ppl": 1.4863535921140354, "tokens_per_sec": 2024.9005330237956, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.23169727981293978, "ppl": 1.2607380202064808, "tokens_per_sec": 2065.3559837024864, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.2923910550488407, "ppl": 1.3396267830391366, "tokens_per_sec": 2105.092496764817, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.36911958185321025, "ppl": 1.4464605637679002, "tokens_per_sec": 2114.7231980055926, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.17419768417393378, "ppl": 1.1902908442264697, "tokens_per_sec": 2101.232199903232, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.20301857626710915, "ppl": 1.2250952257322714, "tokens_per_sec": 2060.5519140484453, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.2743562930708419, "ppl": 1.3156834876491548, "tokens_per_sec": 2046.1622502519479, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.28174009648832704, "ppl": 1.3254341902159543, "tokens_per_sec": 2040.1818766135332, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.37002261373485634, "ppl": 1.4477673537202176, "tokens_per_sec": 2082.8413089574483, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.25116507179974806, "ppl": 1.2855222702925277, "tokens_per_sec": 2119.1243529057406, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.2384271839314573, "ppl": 1.2692512807831668, "tokens_per_sec": 2130.1950925403053, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.2202781387578849, "ppl": 1.2464233610249007, "tokens_per_sec": 2139.8318134876126, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.21121933065852036, "ppl": 1.235183238906925, "tokens_per_sec": 2140.068920395242, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.2545709848036843, "ppl": 1.2899081119676288, "tokens_per_sec": 2080.4831771963695, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.19462595212997916, "ppl": 1.2148564870114014, "tokens_per_sec": 2066.5202635040305, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.23671470535718972, "ppl": 1.2670795751898385, "tokens_per_sec": 2054.2184964560133, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.13937110890628412, "ppl": 1.1495506293310631, "tokens_per_sec": 2045.0641808228465, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.2646621029481882, "ppl": 1.3029906246952692, "tokens_per_sec": 2063.1577364599393, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.3505747485797621, "ppl": 1.4198833900808074, "tokens_per_sec": 2055.426655078568, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.19114131539551502, "ppl": 1.2106305207245571, "tokens_per_sec": 2070.678354824616, "lr": 0.0001}
+{"type": "metrics", "step": 104, "ce_loss": 0.28969839670088043, "ppl": 1.3360244778637016, "tokens_per_sec": 2105.279948020092, "lr": 0.0001}
+{"type": "metrics", "step": 105, "ce_loss": 0.2920656628789816, "ppl": 1.3391909498855956, "tokens_per_sec": 2090.568778927693, "lr": 0.0001}
+{"type": "metrics", "step": 106, "ce_loss": 0.37225581880524705, "ppl": 1.4510041279604096, "tokens_per_sec": 2082.748135388935, "lr": 0.0001}
+{"type": "metrics", "step": 107, "ce_loss": 0.3325223706407628, "ppl": 1.3944810942716013, "tokens_per_sec": 2081.985656531333, "lr": 0.0001}
+{"type": "metrics", "step": 108, "ce_loss": 0.3248601712290312, "ppl": 1.3838371322062528, "tokens_per_sec": 2128.741429052629, "lr": 0.0001}
+{"type": "metrics", "step": 109, "ce_loss": 0.21215549593223815, "ppl": 1.236340115991453, "tokens_per_sec": 2145.022003241229, "lr": 0.0001}
+{"type": "metrics", "step": 110, "ce_loss": 0.24815967346151488, "ppl": 1.2816645636738608, "tokens_per_sec": 2137.1467186785294, "lr": 0.0001}
+{"type": "metrics", "step": 111, "ce_loss": 0.15895850894619068, "ppl": 1.1722893061529696, "tokens_per_sec": 2146.6227508176935, "lr": 0.0001}
+{"type": "metrics", "step": 112, "ce_loss": 0.14490503396958304, "ppl": 1.1559297909917619, "tokens_per_sec": 2123.323116413444, "lr": 0.0001}
+{"type": "metrics", "step": 113, "ce_loss": 0.24579561727503355, "ppl": 1.2786382152714069, "tokens_per_sec": 2108.3913430658613, "lr": 0.0001}
+{"type": "metrics", "step": 114, "ce_loss": 0.28276902297455464, "ppl": 1.3267986664124884, "tokens_per_sec": 2105.6161029457694, "lr": 0.0001}
+{"type": "metrics", "step": 115, "ce_loss": 0.17714967565617673, "ppl": 1.1938097640152432, "tokens_per_sec": 2106.4336548284773, "lr": 0.0001}
+{"type": "metrics", "step": 116, "ce_loss": 0.31318623513217936, "ppl": 1.3677762352974, "tokens_per_sec": 2085.0848025147725, "lr": 0.0001}
+{"type": "metrics", "step": 117, "ce_loss": 0.3628758059816474, "ppl": 1.4374573245536222, "tokens_per_sec": 2112.014971160979, "lr": 0.0001}
+{"type": "metrics", "step": 118, "ce_loss": 0.34699136005856374, "ppl": 1.4148045014895854, "tokens_per_sec": 2115.1785740578175, "lr": 0.0001}
+{"type": "metrics", "step": 119, "ce_loss": 0.4427685999463761, "ppl": 1.557011999992402, "tokens_per_sec": 2095.714381774159, "lr": 0.0001}
+{"type": "metrics", "step": 120, "ce_loss": 0.5108838229915053, "ppl": 1.6667636681985372, "tokens_per_sec": 2077.8847360215477, "lr": 0.0001}
+{"type": "metrics", "step": 121, "ce_loss": 0.23828687123375064, "ppl": 1.2690732012055976, "tokens_per_sec": 2072.5806923104724, "lr": 0.0001}
+{"type": "metrics", "step": 122, "ce_loss": 0.13412852069409933, "ppl": 1.1435397787268953, "tokens_per_sec": 2054.8102236916293, "lr": 0.0001}
+{"type": "metrics", "step": 123, "ce_loss": 0.29322293058699767, "ppl": 1.3407416494409587, "tokens_per_sec": 2044.6960345369102, "lr": 0.0001}
+{"type": "metrics", "step": 124, "ce_loss": 0.13513344114748654, "ppl": 1.1446895228437322, "tokens_per_sec": 2037.8039091964938, "lr": 0.0001}
+{"type": "metrics", "step": 125, "ce_loss": 0.20908298867812602, "ppl": 1.232547281755662, "tokens_per_sec": 2020.393920379437, "lr": 0.0001}
+{"type": "metrics", "step": 126, "ce_loss": 0.24027006390079433, "ppl": 1.2715925151889629, "tokens_per_sec": 2034.0070640036201, "lr": 0.0001}
+{"type": "metrics", "step": 127, "ce_loss": 0.08149954084065536, "ppl": 1.0849127194360721, "tokens_per_sec": 2035.269863106382, "lr": 0.0001}
+{"type": "metrics", "step": 128, "ce_loss": 0.25704702416415576, "ppl": 1.2931059325553147, "tokens_per_sec": 2064.4524060277768, "lr": 0.0001}
+{"type": "metrics", "step": 129, "ce_loss": 0.27856405616586744, "ppl": 1.321231235692596, "tokens_per_sec": 2056.7151844917794, "lr": 0.0001}
+{"type": "metrics", "step": 130, "ce_loss": 0.23827112797233793, "ppl": 1.2690532220117083, "tokens_per_sec": 2041.5125099276497, "lr": 0.0001}
+{"type": "metrics", "step": 131, "ce_loss": 0.23036594971915897, "ppl": 1.2590606785352774, "tokens_per_sec": 2031.2224618290209, "lr": 0.0001}
+{"type": "metrics", "step": 132, "ce_loss": 0.24133971218662795, "ppl": 1.272953399647223, "tokens_per_sec": 2031.7013191091482, "lr": 0.0001}
+{"type": "metrics", "step": 133, "ce_loss": 0.3177772006133078, "ppl": 1.3740700851486631, "tokens_per_sec": 2036.1112037420373, "lr": 0.0001}
+{"type": "metrics", "step": 134, "ce_loss": 0.38020813409790843, "ppl": 1.4625889723932692, "tokens_per_sec": 2034.494309032462, "lr": 0.0001}
+{"type": "metrics", "step": 135, "ce_loss": 0.20932211191639982, "ppl": 1.2328420476942894, "tokens_per_sec": 2022.900056219091, "lr": 0.0001}
+{"type": "metrics", "step": 136, "ce_loss": 0.5106626480340072, "ppl": 1.6663950625797328, "tokens_per_sec": 2013.5222914412789, "lr": 0.0001}
+{"type": "metrics", "step": 137, "ce_loss": 0.304697478381511, "ppl": 1.3562146566870779, "tokens_per_sec": 1971.2530166505928, "lr": 0.0001}
+{"type": "metrics", "step": 138, "ce_loss": 0.5309228281887938, "ppl": 1.700500854881834, "tokens_per_sec": 1961.7657225351616, "lr": 0.0001}
+{"type": "metrics", "step": 139, "ce_loss": 0.47578759936446313, "ppl": 1.6092811673125924, "tokens_per_sec": 1984.6980465807108, "lr": 0.0001}
+{"type": "metrics", "step": 140, "ce_loss": 0.4815571996079225, "ppl": 1.6185929130214773, "tokens_per_sec": 1968.536160296875, "lr": 0.0001}
+{"type": "metrics", "step": 141, "ce_loss": 0.33120577181706323, "ppl": 1.3926463301923628, "tokens_per_sec": 1981.2061273825282, "lr": 0.0001}
+{"type": "metrics", "step": 142, "ce_loss": 0.4572140170910943, "ppl": 1.579666923794959, "tokens_per_sec": 1972.0677354132065, "lr": 0.0001}
+{"type": "metrics", "step": 143, "ce_loss": 0.21876503104329803, "ppl": 1.2445388143423095, "tokens_per_sec": 1988.580147391245, "lr": 0.0001}
+{"type": "metrics", "step": 144, "ce_loss": 0.11564749497269082, "ppl": 1.1226000802061007, "tokens_per_sec": 1976.0302633872209, "lr": 0.0001}
+{"type": "metrics", "step": 145, "ce_loss": 0.3734763352294214, "ppl": 1.4527761835216084, "tokens_per_sec": 1954.3569159507858, "lr": 0.0001}
+{"type": "metrics", "step": 146, "ce_loss": 0.3683787947613578, "ppl": 1.4453894412392418, "tokens_per_sec": 1949.037859362837, "lr": 0.0001}
+{"type": "metrics", "step": 147, "ce_loss": 0.31493766833548625, "ppl": 1.3701739030751645, "tokens_per_sec": 1970.772301212019, "lr": 0.0001}
+{"type": "metrics", "step": 148, "ce_loss": 0.06281994579297263, "ppl": 1.0648350939310969, "tokens_per_sec": 1953.801708925543, "lr": 0.0001}
+{"type": "metrics", "step": 149, "ce_loss": 0.40525617336372805, "ppl": 1.499686630621361, "tokens_per_sec": 1945.8520930418122, "lr": 0.0001}
+{"type": "metrics", "step": 150, "ce_loss": 0.3237398531720501, "ppl": 1.382287662590579, "tokens_per_sec": 1943.775199188229, "lr": 0.0001}
+{"type": "metrics", "step": 151, "ce_loss": 0.11522298102859722, "ppl": 1.1221236219571533, "tokens_per_sec": 1939.4513248012856, "lr": 0.0001}
+{"type": "metrics", "step": 152, "ce_loss": 0.2276220584230818, "ppl": 1.2556106882619165, "tokens_per_sec": 1952.8424165159572, "lr": 0.0001}
+{"type": "metrics", "step": 153, "ce_loss": 0.17051052118331356, "ppl": 1.185910129046053, "tokens_per_sec": 1927.6454642647154, "lr": 0.0001}
+{"type": "metrics", "step": 154, "ce_loss": 0.2107703670778666, "ppl": 1.2346288110854848, "tokens_per_sec": 1926.7991095717437, "lr": 0.0001}
+{"type": "metrics", "step": 155, "ce_loss": 0.32031840848987136, "ppl": 1.3775663233245066, "tokens_per_sec": 1955.0399765272932, "lr": 0.0001}
+{"type": "metrics", "step": 156, "ce_loss": 0.27429476219661253, "ppl": 1.3156025349845202, "tokens_per_sec": 1974.9952946478943, "lr": 0.0001}
+{"type": "metrics", "step": 157, "ce_loss": 0.23657842331470877, "ppl": 1.266906906763416, "tokens_per_sec": 1966.0421445341158, "lr": 0.0001}
+{"type": "metrics", "step": 158, "ce_loss": 0.2264534978004029, "ppl": 1.254144288009863, "tokens_per_sec": 1959.9879551215358, "lr": 0.0001}
+{"type": "metrics", "step": 159, "ce_loss": 0.08867766869144476, "ppl": 1.0927283789860782, "tokens_per_sec": 1960.9382575247896, "lr": 0.0001}
+{"type": "metrics", "step": 160, "ce_loss": 0.19663864369010123, "ppl": 1.2173040807089057, "tokens_per_sec": 1947.8677257241075, "lr": 0.0001}
+{"type": "metrics", "step": 161, "ce_loss": 0.11016200820130857, "ppl": 1.1164589313113016, "tokens_per_sec": 1925.121182811534, "lr": 0.0001}
+{"type": "metrics", "step": 162, "ce_loss": 0.10564160461666523, "ppl": 1.1114234760756023, "tokens_per_sec": 1919.2864153813414, "lr": 0.0001}
+{"type": "metrics", "step": 163, "ce_loss": 0.4320010197689664, "ppl": 1.5403366859478762, "tokens_per_sec": 1917.8413754335174, "lr": 0.0001}
+{"type": "metrics", "step": 164, "ce_loss": 0.44322889112154423, "ppl": 1.5577288438414219, "tokens_per_sec": 1921.5385450745762, "lr": 0.0001}
+{"type": "metrics", "step": 165, "ce_loss": 0.1294640398647428, "ppl": 1.1382181802471294, "tokens_per_sec": 1922.8704076463755, "lr": 0.0001}
+{"type": "metrics", "step": 166, "ce_loss": 0.23209432879646907, "ppl": 1.261238694345402, "tokens_per_sec": 1909.9029323176967, "lr": 0.0001}
+{"type": "metrics", "step": 167, "ce_loss": 0.3089476404092579, "ppl": 1.3619910553421697, "tokens_per_sec": 1908.4840920477516, "lr": 0.0001}
+{"type": "metrics", "step": 168, "ce_loss": 0.47385756681020563, "ppl": 1.6061781976501772, "tokens_per_sec": 1907.6660111921778, "lr": 0.0001}
+{"type": "metrics", "step": 169, "ce_loss": 0.34961937112742353, "ppl": 1.4185275132951596, "tokens_per_sec": 1886.1494661331226, "lr": 0.0001}
+{"type": "metrics", "step": 170, "ce_loss": 0.3557633460549566, "ppl": 1.4272697392790656, "tokens_per_sec": 1893.793060068201, "lr": 0.0001}
+{"type": "metrics", "step": 171, "ce_loss": 0.11204310389581047, "ppl": 1.1185610739459362, "tokens_per_sec": 1882.2319737927032, "lr": 0.0001}
+{"type": "metrics", "step": 172, "ce_loss": 0.20051200313843975, "ppl": 1.222028280326638, "tokens_per_sec": 1875.7236651886267, "lr": 0.0001}
+{"type": "metrics", "step": 173, "ce_loss": 0.361801731061987, "ppl": 1.4359142165483891, "tokens_per_sec": 1872.145624459437, "lr": 0.0001}
+{"type": "metrics", "step": 174, "ce_loss": 0.3815958227608123, "ppl": 1.4646199994194111, "tokens_per_sec": 1877.5428660067175, "lr": 0.0001}
+{"type": "metrics", "step": 175, "ce_loss": 0.2999313633643372, "ppl": 1.3497661609883427, "tokens_per_sec": 1878.7283548540297, "lr": 0.0001}
+{"type": "metrics", "step": 176, "ce_loss": 0.3268132289020696, "ppl": 1.386542486932497, "tokens_per_sec": 1870.2023470817173, "lr": 0.0001}
+{"type": "metrics", "step": 177, "ce_loss": 0.021530094611651972, "ppl": 1.0217635394516082, "tokens_per_sec": 1850.5879645865405, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.1725456517465659, "ppl": 1.1883260685372412, "tokens_per_sec": 1844.1295730183733, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.463908081502398, "ppl": 1.5902767878685886, "tokens_per_sec": 1846.409968081684, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 08:05:22 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.021530094611651972, "ppl": 1.0217635394516082, "tokens_per_sec": 94.30162000392065, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.1725456517465659, "ppl": 1.1883260685372412, "tokens_per_sec": 224.60379353203226, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.463908081502398, "ppl": 1.5902767878685886, "tokens_per_sec": 719.214635864953, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 08:08:11 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.021530094611651972, "ppl": 1.0217635394516082, "tokens_per_sec": 94.7188855038909, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.1725456517465659, "ppl": 1.1883260685372412, "tokens_per_sec": 140.29549575561254, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.463908081502398, "ppl": 1.5902767878685886, "tokens_per_sec": 510.9632254810984, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 08:11:41 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.021530094611651972, "ppl": 1.0217635394516082, "tokens_per_sec": 108.72163995916087, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.1725456517465659, "ppl": 1.1883260685372412, "tokens_per_sec": 187.32481804173966, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.463908081502398, "ppl": 1.5902767878685886, "tokens_per_sec": 662.7085231894935, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 08:14:31 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.021530094611651972, "ppl": 1.0217635394516082, "tokens_per_sec": 98.36389987595699, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.1725456517465659, "ppl": 1.1883260685372412, "tokens_per_sec": 223.41521812638797, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.463908081502398, "ppl": 1.5902767878685886, "tokens_per_sec": 685.6055010274711, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 08:17:29 mix_ultra epochs=1 rank=128 ref=None ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+dataloader.json under poc/sft_logs/mix_ultra holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30395701405317926, "ppl": 1.3552107998182084, "tokens_per_sec": 4925.050179694668, "lr": 7.142857142857143e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.4932168630427455, "ppl": 1.6375756125147634, "tokens_per_sec": 2229.7643871967275, "lr": 1.4285714285714285e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.294324897023929, "ppl": 1.3422199160897625, "tokens_per_sec": 2397.952972037377, "lr": 2.1428571428571428e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.31850633713103343, "ppl": 1.3750723351698015, "tokens_per_sec": 3887.023012911205, "lr": 2.857142857142857e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.2238268164948236, "ppl": 1.2508543733243005, "tokens_per_sec": 4494.125828139305, "lr": 3.571428571428572e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.34982371511621235, "ppl": 1.4188174104837983, "tokens_per_sec": 3865.425175734479, "lr": 4.2857142857142856e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.35694893672478367, "ppl": 1.4289629004650044, "tokens_per_sec": 3697.5200641017127, "lr": 5e-05}
+{"type": "metrics", "step": 8, "ce_loss": 0.3711692025964771, "ppl": 1.4494282996713093, "tokens_per_sec": 3556.0467142018792, "lr": 5.714285714285714e-05}
+{"type": "metrics", "step": 9, "ce_loss": 0.3703428573695311, "ppl": 1.4482310662462659, "tokens_per_sec": 2913.266626319121, "lr": 6.428571428571429e-05}
+{"type": "metrics", "step": 10, "ce_loss": 0.2887111296732314, "ppl": 1.334706115843335, "tokens_per_sec": 3340.0576857446636, "lr": 7.142857142857143e-05}
+{"type": "metrics", "step": 11, "ce_loss": 0.29906991093016844, "ppl": 1.3486039023305516, "tokens_per_sec": 3358.930396880831, "lr": 7.857142857142858e-05}
+{"type": "metrics", "step": 12, "ce_loss": 0.3910865373217246, "ppl": 1.4785864607892107, "tokens_per_sec": 3642.3914800229445, "lr": 8.571428571428571e-05}
+{"type": "metrics", "step": 13, "ce_loss": 0.2773592576141671, "ppl": 1.319640376738087, "tokens_per_sec": 3845.72058624009, "lr": 9.285714285714286e-05}
+{"type": "metrics", "step": 14, "ce_loss": 0.3761894567883892, "ppl": 1.4567230937079252, "tokens_per_sec": 4008.748340840182, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.29305155560257357, "ppl": 1.3405118995489234, "tokens_per_sec": 3792.180105832848, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.42247363863157855, "ppl": 1.5257309987163559, "tokens_per_sec": 3807.9201664590846, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.2319689152783164, "ppl": 1.2610805278818276, "tokens_per_sec": 3230.9899608634482, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.4737679587744861, "ppl": 1.606034277625162, "tokens_per_sec": 3240.1180802816602, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.40869371002719496, "ppl": 1.504850729201737, "tokens_per_sec": 3124.318642548589, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.3322040619775895, "ppl": 1.3940372894958628, "tokens_per_sec": 3203.150763344501, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.40758842280545154, "ppl": 1.5031883557894021, "tokens_per_sec": 3167.076043361989, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.3924891061391007, "ppl": 1.4806617350701987, "tokens_per_sec": 3016.0045838790134, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.39663421395511095, "ppl": 1.4868119754998679, "tokens_per_sec": 3169.6058598710733, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.28122910860490863, "ppl": 1.3247570824161594, "tokens_per_sec": 3230.527862618088, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.398881953825314, "ppl": 1.490157700808136, "tokens_per_sec": 3045.5597044922874, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.49371186078063195, "ppl": 1.6383864093933314, "tokens_per_sec": 3056.381902486539, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.43380832468975106, "ppl": 1.543123061176446, "tokens_per_sec": 3099.542199157587, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.3540203532611329, "ppl": 1.4247841851893575, "tokens_per_sec": 3179.709861787495, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.23056173156438067, "ppl": 1.2593072038899742, "tokens_per_sec": 3115.3370032967437, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.48125803976095766, "ppl": 1.6181087674353898, "tokens_per_sec": 3200.0872851983827, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.17973507731593313, "ppl": 1.1969002350936195, "tokens_per_sec": 3235.2007600814345, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.16338280371284297, "ppl": 1.1774873499551406, "tokens_per_sec": 3129.663985102473, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.2739330772668999, "ppl": 1.3151267874146741, "tokens_per_sec": 3132.7142159046866, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.19411434326465768, "ppl": 1.214235114625917, "tokens_per_sec": 3113.0883675993937, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.15514915983559685, "ppl": 1.1678321417646933, "tokens_per_sec": 3112.4604469137207, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.1655379761410024, "ppl": 1.1800277747697216, "tokens_per_sec": 3073.481092191179, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.21763927711649372, "ppl": 1.2431385582048073, "tokens_per_sec": 3176.0606074484936, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.4921337689837095, "ppl": 1.6358029242649763, "tokens_per_sec": 3138.949434082068, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.21601432616158656, "ppl": 1.2411201593612606, "tokens_per_sec": 3110.935356744996, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.21417834475261108, "ppl": 1.238843576343914, "tokens_per_sec": 3050.371772291505, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.43395459684007126, "ppl": 1.5433487936135948, "tokens_per_sec": 2899.2924704737784, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.4205855567500398, "ppl": 1.5228530114543466, "tokens_per_sec": 2926.2130706704434, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.3628038990275144, "ppl": 1.437353965091894, "tokens_per_sec": 2916.407253660796, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.5817250473957551, "ppl": 1.7891220906588117, "tokens_per_sec": 2942.621182971922, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.3546798378784776, "ppl": 1.425724118344188, "tokens_per_sec": 3057.6635994730527, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.28720221435671817, "ppl": 1.3326936760245593, "tokens_per_sec": 3126.0037491969815, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.3053854828234258, "ppl": 1.3571480594508734, "tokens_per_sec": 3252.9324696157355, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.1426103646076258, "ppl": 1.1532803552678423, "tokens_per_sec": 3216.0659789984793, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.37328286461473215, "ppl": 1.4524951412079679, "tokens_per_sec": 3205.992719102584, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.2526722041380425, "ppl": 1.287461183209851, "tokens_per_sec": 3306.6527645067717, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.2527386446790685, "ppl": 1.2875467256691255, "tokens_per_sec": 3263.704177663232, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.29115428248484493, "ppl": 1.3379709935164654, "tokens_per_sec": 3348.4059569531687, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.3575176379137461, "ppl": 1.4297757844876284, "tokens_per_sec": 3333.520785838973, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.14927205625930723, "ppl": 1.1609888005180826, "tokens_per_sec": 3318.7732971399305, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.22385722471673142, "ppl": 1.250892410159972, "tokens_per_sec": 3321.3851032955577, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.11775388355374355, "ppl": 1.1249672043625634, "tokens_per_sec": 3323.3552528657833, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.25386448484614926, "ppl": 1.2889971137892797, "tokens_per_sec": 3222.490184372491, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3690225109537974, "ppl": 1.4463201613546146, "tokens_per_sec": 3228.7741477625946, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.33631985836137934, "ppl": 1.3997866866888014, "tokens_per_sec": 3189.3278268906697, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.27022851602643383, "ppl": 1.3102638328097969, "tokens_per_sec": 3234.8681058561497, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.4382644948711525, "ppl": 1.5500148241778844, "tokens_per_sec": 3236.3840464269056, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.06713753120147996, "ppl": 1.069442549779686, "tokens_per_sec": 3202.5376298723017, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.12501630708703776, "ppl": 1.133166931567942, "tokens_per_sec": 3199.4426155290284, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.22438828915216125, "ppl": 1.2515568910570265, "tokens_per_sec": 3182.4304752286525, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.14582656567715735, "ppl": 1.1569955079164402, "tokens_per_sec": 3078.4564084765475, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.45814588629678865, "ppl": 1.5811396528453485, "tokens_per_sec": 3124.062358121575, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.13937687415087086, "ppl": 1.1495572567907104, "tokens_per_sec": 3124.547777263588, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.16805084400810702, "ppl": 1.1829967574154712, "tokens_per_sec": 3109.8566744955356, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.29884682183789857, "ppl": 1.3483030770668143, "tokens_per_sec": 3110.669897397947, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.32851852757205235, "ppl": 1.3889089732007935, "tokens_per_sec": 3106.576748185851, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.1494890744146639, "ppl": 1.1612407835074134, "tokens_per_sec": 3059.419996317191, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.5102859648964765, "ppl": 1.6657674778669047, "tokens_per_sec": 3063.1034702633738, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.07058776614037986, "ppl": 1.0731387505439234, "tokens_per_sec": 2938.849431202132, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.27316379726866225, "ppl": 1.3141154757227715, "tokens_per_sec": 3012.3391873876294, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.17038262806671708, "ppl": 1.1857584690019907, "tokens_per_sec": 3003.309288601475, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.4251371735202053, "ppl": 1.5298002533572004, "tokens_per_sec": 3045.14758687823, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.289656558191757, "ppl": 1.3359685817607085, "tokens_per_sec": 3094.3257328163045, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.2691490435549224, "ppl": 1.3088502021967983, "tokens_per_sec": 3078.8456845330998, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.171992214785363, "ppl": 1.187668586923047, "tokens_per_sec": 3066.4067690429774, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.22342926147858874, "ppl": 1.2503571887292693, "tokens_per_sec": 3096.307884380577, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.15800441398716455, "ppl": 1.1711713642316295, "tokens_per_sec": 3026.940101423373, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.3054620444233892, "ppl": 1.3572519688553766, "tokens_per_sec": 3025.6980411782492, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.3629270424784262, "ppl": 1.4375309767180247, "tokens_per_sec": 3088.8014932636597, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.40623367869241855, "ppl": 1.501153299015459, "tokens_per_sec": 3105.722058025559, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.23703092194583728, "ppl": 1.2674803101268282, "tokens_per_sec": 3185.353781547404, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.3002001992866805, "ppl": 1.3501290753992092, "tokens_per_sec": 3253.068968508077, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.37217493082314956, "ppl": 1.4508867639112184, "tokens_per_sec": 3272.3183498242643, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.18420302901901128, "ppl": 1.202259891965394, "tokens_per_sec": 3236.522757263665, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.2064952313361508, "ppl": 1.229361871789569, "tokens_per_sec": 3218.46930165642, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.2719229095585504, "ppl": 1.3124858172999463, "tokens_per_sec": 3222.9900402844555, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.29762246934480335, "ppl": 1.3466532890001173, "tokens_per_sec": 3218.176449809912, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.3804131536690718, "ppl": 1.4628888624977976, "tokens_per_sec": 3329.630804223957, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.2552068143080059, "ppl": 1.2907285343998358, "tokens_per_sec": 3398.0141424103476, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.23864876419786085, "ppl": 1.2695325529811292, "tokens_per_sec": 3435.747602377649, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.23047079312106383, "ppl": 1.2591926896601466, "tokens_per_sec": 3464.092237883554, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.22295463325785034, "ppl": 1.2497638747344162, "tokens_per_sec": 3458.395981389616, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.2664303956643429, "ppl": 1.305296731861482, "tokens_per_sec": 3403.973821315305, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.19811704466735988, "ppl": 1.2191050752194372, "tokens_per_sec": 3404.192092196927, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.23925899420389504, "ppl": 1.270307496261369, "tokens_per_sec": 3414.940946858888, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.13860094240701534, "ppl": 1.1486656247913085, "tokens_per_sec": 3413.83651343955, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.2659206337302765, "ppl": 1.3046315108414999, "tokens_per_sec": 3456.0025696829466, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.3223370860076041, "ppl": 1.3803499942122046, "tokens_per_sec": 3465.780939266927, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.19104981108873928, "ppl": 1.2105197478861698, "tokens_per_sec": 3527.084439036615, "lr": 0.0001}
+{"type": "metrics", "step": 104, "ce_loss": 0.28977348737667424, "ppl": 1.336124804611376, "tokens_per_sec": 3568.53718068711, "lr": 0.0001}
+{"type": "metrics", "step": 105, "ce_loss": 0.2924925380936825, "ppl": 1.3397627393425442, "tokens_per_sec": 3542.0543724867907, "lr": 0.0001}
+{"type": "metrics", "step": 106, "ce_loss": 0.37816806737661507, "ppl": 1.4596082347893418, "tokens_per_sec": 3541.1123626038957, "lr": 0.0001}
+{"type": "metrics", "step": 107, "ce_loss": 0.33267836683336793, "ppl": 1.3946986449810674, "tokens_per_sec": 3553.0070668954754, "lr": 0.0001}
+{"type": "metrics", "step": 108, "ce_loss": 0.32747684494299767, "ppl": 1.3874629241429235, "tokens_per_sec": 3579.04453546393, "lr": 0.0001}
+{"type": "metrics", "step": 109, "ce_loss": 0.20991807619164152, "ppl": 1.2335769964915917, "tokens_per_sec": 3607.7922675915297, "lr": 0.0001}
+{"type": "metrics", "step": 110, "ce_loss": 0.2511904305301855, "ppl": 1.2855548699185921, "tokens_per_sec": 3601.003344818259, "lr": 0.0001}
+{"type": "metrics", "step": 111, "ce_loss": 0.15836376635932337, "ppl": 1.1715923030677255, "tokens_per_sec": 3623.6218505954075, "lr": 0.0001}
+{"type": "metrics", "step": 112, "ce_loss": 0.14865479838863035, "ppl": 1.160272392170287, "tokens_per_sec": 3599.752757786462, "lr": 0.0001}
+{"type": "metrics", "step": 113, "ce_loss": 0.2611126266274466, "ppl": 1.2983738886714662, "tokens_per_sec": 3570.14216571858, "lr": 0.0001}
+{"type": "metrics", "step": 114, "ce_loss": 0.2755008651381898, "ppl": 1.3171902443499115, "tokens_per_sec": 3583.6098401424974, "lr": 0.0001}
+{"type": "metrics", "step": 115, "ce_loss": 0.17264364456083464, "ppl": 1.1884425216586574, "tokens_per_sec": 3574.2882586808164, "lr": 0.0001}
+{"type": "metrics", "step": 116, "ce_loss": 0.3181589016641843, "ppl": 1.3745946692549256, "tokens_per_sec": 3537.389644985737, "lr": 0.0001}
+{"type": "metrics", "step": 117, "ce_loss": 0.36785747280802383, "ppl": 1.4446361243697787, "tokens_per_sec": 3583.459930358937, "lr": 0.0001}
+{"type": "metrics", "step": 118, "ce_loss": 0.34464820456545414, "ppl": 1.411493275424006, "tokens_per_sec": 3587.0173388039225, "lr": 0.0001}
+{"type": "metrics", "step": 119, "ce_loss": 0.4533594207216537, "ppl": 1.573589665618837, "tokens_per_sec": 3544.3581537274927, "lr": 0.0001}
+{"type": "metrics", "step": 120, "ce_loss": 0.5173750843721043, "ppl": 1.6776182587060944, "tokens_per_sec": 3555.929867954036, "lr": 0.0001}
+{"type": "metrics", "step": 121, "ce_loss": 0.24437891878589613, "ppl": 1.2768280529735296, "tokens_per_sec": 3524.8916217700616, "lr": 0.0001}
+{"type": "metrics", "step": 122, "ce_loss": 0.14114695243175246, "ppl": 1.1515938650698718, "tokens_per_sec": 3526.3492046743104, "lr": 0.0001}
+{"type": "metrics", "step": 123, "ce_loss": 0.3116159709203393, "ppl": 1.3656301506262565, "tokens_per_sec": 3510.632253332261, "lr": 0.0001}
+{"type": "metrics", "step": 124, "ce_loss": 0.14270471921339672, "ppl": 1.1533891777149758, "tokens_per_sec": 3494.7455461123122, "lr": 0.0001}
+{"type": "metrics", "step": 125, "ce_loss": 0.19066382658665876, "ppl": 1.2100525961864812, "tokens_per_sec": 3484.5665486959556, "lr": 0.0001}
+{"type": "metrics", "step": 126, "ce_loss": 0.2456827989597117, "ppl": 1.2784939695989836, "tokens_per_sec": 3507.2504366979592, "lr": 0.0001}
+{"type": "metrics", "step": 127, "ce_loss": 0.08265118976052942, "ppl": 1.08616287773112, "tokens_per_sec": 3498.3585170949013, "lr": 0.0001}
+{"type": "metrics", "step": 128, "ce_loss": 0.25826953530518787, "ppl": 1.2946877356533488, "tokens_per_sec": 3505.0350306357554, "lr": 0.0001}
+{"type": "metrics", "step": 129, "ce_loss": 0.2822526278327963, "ppl": 1.3261136909012963, "tokens_per_sec": 3447.751855836345, "lr": 0.0001}
+{"type": "metrics", "step": 130, "ce_loss": 0.25010860794120365, "ppl": 1.2841648796179548, "tokens_per_sec": 3435.767010745832, "lr": 0.0001}
+{"type": "metrics", "step": 131, "ce_loss": 0.23072338387132704, "ppl": 1.259510790259297, "tokens_per_sec": 3399.7210731125256, "lr": 0.0001}
+{"type": "metrics", "step": 132, "ce_loss": 0.24521000566625048, "ppl": 1.2778896490950244, "tokens_per_sec": 3371.4309010934094, "lr": 0.0001}
+{"type": "metrics", "step": 133, "ce_loss": 0.3293907736408969, "ppl": 1.3901209720964447, "tokens_per_sec": 3379.0121945312308, "lr": 0.0001}
+{"type": "metrics", "step": 134, "ce_loss": 0.38065818322510475, "ppl": 1.4632473574254337, "tokens_per_sec": 3356.175528155432, "lr": 0.0001}
+{"type": "metrics", "step": 135, "ce_loss": 0.21399141353681936, "ppl": 1.2386120194512922, "tokens_per_sec": 3357.414385416, "lr": 0.0001}
+{"type": "metrics", "step": 136, "ce_loss": 0.45835061338326816, "ppl": 1.5814633880973497, "tokens_per_sec": 3344.559008145459, "lr": 0.0001}
+{"type": "metrics", "step": 137, "ce_loss": 0.29609673313113893, "ppl": 1.3446002179305532, "tokens_per_sec": 3293.645742629905, "lr": 0.0001}
+{"type": "metrics", "step": 138, "ce_loss": 0.5413824374807468, "ppl": 1.7183807749032485, "tokens_per_sec": 3293.214522848597, "lr": 0.0001}
+{"type": "metrics", "step": 139, "ce_loss": 0.46101979145290556, "ppl": 1.585690234083581, "tokens_per_sec": 3320.766432894291, "lr": 0.0001}
+{"type": "metrics", "step": 140, "ce_loss": 0.4786077120084587, "ppl": 1.613825926835119, "tokens_per_sec": 3332.7272459262263, "lr": 0.0001}
+{"type": "metrics", "step": 141, "ce_loss": 0.3291317864884737, "ppl": 1.3897609952410601, "tokens_per_sec": 3339.711016735419, "lr": 0.0001}
+{"type": "metrics", "step": 142, "ce_loss": 0.4549223547275399, "ppl": 1.576051005373306, "tokens_per_sec": 3341.984321123227, "lr": 0.0001}
+{"type": "metrics", "step": 143, "ce_loss": 0.21568330889160775, "ppl": 1.240709395143169, "tokens_per_sec": 3336.1454766540473, "lr": 0.0001}
+{"type": "metrics", "step": 144, "ce_loss": 0.11042613934221823, "ppl": 1.1167538618310604, "tokens_per_sec": 3328.5909320048245, "lr": 0.0001}
+{"type": "metrics", "step": 145, "ce_loss": 0.35854089644457454, "ppl": 1.4312395635407573, "tokens_per_sec": 3284.067909011408, "lr": 0.0001}
+{"type": "metrics", "step": 146, "ce_loss": 0.3783804243273126, "ppl": 1.4599182256564875, "tokens_per_sec": 3288.780487103245, "lr": 0.0001}
+{"type": "metrics", "step": 147, "ce_loss": 0.31293666805941656, "ppl": 1.3674349259777174, "tokens_per_sec": 3322.1927381309406, "lr": 0.0001}
+{"type": "metrics", "step": 148, "ce_loss": 0.06398976354674578, "ppl": 1.0660814858123557, "tokens_per_sec": 3297.5014033804587, "lr": 0.0001}
+{"type": "metrics", "step": 149, "ce_loss": 0.4007147763125487, "ppl": 1.4928913997789144, "tokens_per_sec": 3282.683479082955, "lr": 0.0001}
+{"type": "metrics", "step": 150, "ce_loss": 0.3162656394098796, "ppl": 1.3719946630760673, "tokens_per_sec": 3286.035770226376, "lr": 0.0001}
+{"type": "metrics", "step": 151, "ce_loss": 0.12242289986916678, "ppl": 1.1302319756814352, "tokens_per_sec": 3263.581336530792, "lr": 0.0001}
+{"type": "metrics", "step": 152, "ce_loss": 0.22440763208185985, "ppl": 1.2515811000681198, "tokens_per_sec": 3292.7547081585644, "lr": 0.0001}
+{"type": "metrics", "step": 153, "ce_loss": 0.16273913615254654, "ppl": 1.176729683414161, "tokens_per_sec": 3207.3002589640173, "lr": 0.0001}
+{"type": "metrics", "step": 154, "ce_loss": 0.20846186053487134, "ppl": 1.2317819496603286, "tokens_per_sec": 3212.900990396157, "lr": 0.0001}
+{"type": "metrics", "step": 155, "ce_loss": 0.3140774445505228, "ppl": 1.3689957537029103, "tokens_per_sec": 3245.7334301074357, "lr": 0.0001}
+{"type": "metrics", "step": 156, "ce_loss": 0.2707249336050614, "ppl": 1.31091443228019, "tokens_per_sec": 3264.3778097823297, "lr": 0.0001}
+{"type": "metrics", "step": 157, "ce_loss": 0.2405687655656582, "ppl": 1.2719723987233758, "tokens_per_sec": 3266.7425981008932, "lr": 0.0001}
+{"type": "metrics", "step": 158, "ce_loss": 0.22858454015622579, "ppl": 1.2568197723806596, "tokens_per_sec": 3260.2093798294827, "lr": 0.0001}
+{"type": "metrics", "step": 159, "ce_loss": 0.09523798225702454, "ppl": 1.0999205855647678, "tokens_per_sec": 3230.3449213776908, "lr": 0.0001}
+{"type": "metrics", "step": 160, "ce_loss": 0.20103007363477748, "ppl": 1.2226615411470756, "tokens_per_sec": 3231.0281767761844, "lr": 0.0001}
+{"type": "metrics", "step": 161, "ce_loss": 0.10861969326704034, "ppl": 1.1147383272258033, "tokens_per_sec": 3179.9091977384337, "lr": 0.0001}
+{"type": "metrics", "step": 162, "ce_loss": 0.10415865593971622, "ppl": 1.1097765135844742, "tokens_per_sec": 3183.281628200404, "lr": 0.0001}
+{"type": "metrics", "step": 163, "ce_loss": 0.4404475526679546, "ppl": 1.553402292298995, "tokens_per_sec": 3192.9346022010936, "lr": 0.0001}
+{"type": "metrics", "step": 164, "ce_loss": 0.4434391081883402, "ppl": 1.558056339451215, "tokens_per_sec": 3189.3080845285444, "lr": 0.0001}
+{"type": "metrics", "step": 165, "ce_loss": 0.12272009461997631, "ppl": 1.1305679246104612, "tokens_per_sec": 3184.7377437288346, "lr": 0.0001}
+{"type": "metrics", "step": 166, "ce_loss": 0.22583383223371725, "ppl": 1.2533673787157569, "tokens_per_sec": 3162.7127141195033, "lr": 0.0001}
+{"type": "metrics", "step": 167, "ce_loss": 0.30119175886756006, "ppl": 1.351468472755746, "tokens_per_sec": 3155.2648565408363, "lr": 0.0001}
+{"type": "metrics", "step": 168, "ce_loss": 0.4691770632974535, "ppl": 1.5986780409012016, "tokens_per_sec": 3150.181700618741, "lr": 0.0001}
+{"type": "metrics", "step": 169, "ce_loss": 0.34955823379185647, "ppl": 1.4184407909535817, "tokens_per_sec": 3125.556060258802, "lr": 0.0001}
+{"type": "metrics", "step": 170, "ce_loss": 0.35303059894871464, "ppl": 1.4233746965365999, "tokens_per_sec": 3149.6595198049718, "lr": 0.0001}
+{"type": "metrics", "step": 171, "ce_loss": 0.12290784499642629, "ppl": 1.130780209091531, "tokens_per_sec": 3149.219543503937, "lr": 0.0001}
+{"type": "metrics", "step": 172, "ce_loss": 0.19588853228937658, "ppl": 1.2163913094226901, "tokens_per_sec": 3148.96773026753, "lr": 0.0001}
+{"type": "metrics", "step": 173, "ce_loss": 0.3670093563412408, "ppl": 1.4434114241018339, "tokens_per_sec": 3146.990174797598, "lr": 0.0001}
+{"type": "metrics", "step": 174, "ce_loss": 0.3632409761062622, "ppl": 1.4379823368775317, "tokens_per_sec": 3150.3465281358963, "lr": 0.0001}
+{"type": "metrics", "step": 175, "ce_loss": 0.29319680668064313, "ppl": 1.3407066244891592, "tokens_per_sec": 3140.170879179134, "lr": 0.0001}
+{"type": "metrics", "step": 176, "ce_loss": 0.3235857412963296, "ppl": 1.3820746520602596, "tokens_per_sec": 3134.281639189292, "lr": 0.0001}
+{"type": "metrics", "step": 177, "ce_loss": 0.02201120130301528, "ppl": 1.0222552349969538, "tokens_per_sec": 3077.2036736974055, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17387196933622076, "ppl": 1.189903211969527, "tokens_per_sec": 3070.920188394742, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.48702186856529095, "ppl": 1.6274621992527971, "tokens_per_sec": 3076.2655636461313, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 09:34:41 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.02201120130301528, "ppl": 1.0222552349969538, "tokens_per_sec": 81.81331776671641, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17387196933622076, "ppl": 1.189903211969527, "tokens_per_sec": 187.56275130926176, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.48702186856529095, "ppl": 1.6274621992527971, "tokens_per_sec": 765.6896579030023, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 09:36:59 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.02201120130301528, "ppl": 1.0222552349969538, "tokens_per_sec": 118.10298384629857, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17387196933622076, "ppl": 1.189903211969527, "tokens_per_sec": 279.43585383062674, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.48702186856529095, "ppl": 1.6274621992527971, "tokens_per_sec": 1068.2093289476022, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 09:38:59 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.02201120130301528, "ppl": 1.0222552349969538, "tokens_per_sec": 130.0800352940953, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17387196933622076, "ppl": 1.189903211969527, "tokens_per_sec": 297.82260840874625, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.48702186856529095, "ppl": 1.6274621992527971, "tokens_per_sec": 1247.061702999144, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 09:40:48 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.02201120130301528, "ppl": 1.0222552349969538, "tokens_per_sec": 93.79061483327605, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17387196933622076, "ppl": 1.189903211969527, "tokens_per_sec": 197.0777795104015, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.48702186856529095, "ppl": 1.6274621992527971, "tokens_per_sec": 833.7836818737628, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 09:43:27 mix_ultra epochs=1 rank=128 ref=None ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+dataloader.json under poc/sft_logs/mix_ultra holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30395701405317926, "ppl": 1.3552107998182084, "tokens_per_sec": 4171.160258594495, "lr": 7.142857142857143e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.49153426865551164, "ppl": 1.6348225537705912, "tokens_per_sec": 4269.219775228317, "lr": 1.4285714285714285e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.29445399696076596, "ppl": 1.3423932077818836, "tokens_per_sec": 5757.7264094045495, "lr": 2.1428571428571428e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.31887429149942953, "ppl": 1.3755783921396147, "tokens_per_sec": 5269.4891350701755, "lr": 2.857142857142857e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.22447659652498475, "ppl": 1.251667417638099, "tokens_per_sec": 5884.386833201935, "lr": 3.571428571428572e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.3489271784784001, "ppl": 1.4175459587296377, "tokens_per_sec": 5555.074447724279, "lr": 4.2857142857142856e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.360370381156293, "ppl": 1.4338603910920347, "tokens_per_sec": 4912.976688330082, "lr": 5e-05}
+{"type": "metrics", "step": 8, "ce_loss": 0.37108403839663745, "ppl": 1.4493048655261025, "tokens_per_sec": 5142.765538616218, "lr": 5.714285714285714e-05}
+{"type": "metrics", "step": 9, "ce_loss": 0.3702585167967828, "ppl": 1.4481089267593963, "tokens_per_sec": 3559.3820523026566, "lr": 6.428571428571429e-05}
+{"type": "metrics", "step": 10, "ce_loss": 0.2898017195804043, "ppl": 1.3361625268915576, "tokens_per_sec": 4173.746528056399, "lr": 7.142857142857143e-05}
+{"type": "metrics", "step": 11, "ce_loss": 0.2979433566416597, "ppl": 1.3470854822727842, "tokens_per_sec": 4543.543841540377, "lr": 7.857142857142858e-05}
+{"type": "metrics", "step": 12, "ce_loss": 0.3914807102843804, "ppl": 1.4791693944758042, "tokens_per_sec": 4811.47512749788, "lr": 8.571428571428571e-05}
+{"type": "metrics", "step": 13, "ce_loss": 0.2788200464012455, "ppl": 1.3215695012821063, "tokens_per_sec": 5226.944785061133, "lr": 9.285714285714286e-05}
+{"type": "metrics", "step": 14, "ce_loss": 0.37668909543617746, "ppl": 1.4574511107222405, "tokens_per_sec": 5189.578811851055, "lr": 0.0001}
+{"type": "metrics", "step": 15, "ce_loss": 0.27298086694140555, "ppl": 1.3138751061348586, "tokens_per_sec": 5083.291516105063, "lr": 0.0001}
+{"type": "metrics", "step": 16, "ce_loss": 0.41962708474751165, "ppl": 1.5213940987540788, "tokens_per_sec": 4800.331968346197, "lr": 0.0001}
+{"type": "metrics", "step": 17, "ce_loss": 0.19429327407314173, "ppl": 1.214452398135444, "tokens_per_sec": 4187.341974164869, "lr": 0.0001}
+{"type": "metrics", "step": 18, "ce_loss": 0.47343642283894904, "ppl": 1.6055019078031647, "tokens_per_sec": 4226.78704061199, "lr": 0.0001}
+{"type": "metrics", "step": 19, "ce_loss": 0.4034817389932281, "ppl": 1.4970278946928257, "tokens_per_sec": 4302.931734758445, "lr": 0.0001}
+{"type": "metrics", "step": 20, "ce_loss": 0.3249388584146362, "ppl": 1.3839460267397676, "tokens_per_sec": 4304.694826239814, "lr": 0.0001}
+{"type": "metrics", "step": 21, "ce_loss": 0.39687082238223514, "ppl": 1.4871638093646076, "tokens_per_sec": 4284.358527924189, "lr": 0.0001}
+{"type": "metrics", "step": 22, "ce_loss": 0.3754191235222905, "ppl": 1.4556013635578438, "tokens_per_sec": 4096.562031836094, "lr": 0.0001}
+{"type": "metrics", "step": 23, "ce_loss": 0.3931122251850044, "ppl": 1.481584651111281, "tokens_per_sec": 4283.746592133476, "lr": 0.0001}
+{"type": "metrics", "step": 24, "ce_loss": 0.2776271142867472, "ppl": 1.3199938985628787, "tokens_per_sec": 4359.633232238053, "lr": 0.0001}
+{"type": "metrics", "step": 25, "ce_loss": 0.4012135732975489, "ppl": 1.4936362352534585, "tokens_per_sec": 4009.288721796785, "lr": 0.0001}
+{"type": "metrics", "step": 26, "ce_loss": 0.4974585565542131, "ppl": 1.6445364588165965, "tokens_per_sec": 4045.2421954037195, "lr": 0.0001}
+{"type": "metrics", "step": 27, "ce_loss": 0.43067643440748105, "ppl": 1.5382977292061542, "tokens_per_sec": 4192.107128511177, "lr": 0.0001}
+{"type": "metrics", "step": 28, "ce_loss": 0.35123255461916675, "ppl": 1.4208177052154314, "tokens_per_sec": 4173.007608333302, "lr": 0.0001}
+{"type": "metrics", "step": 29, "ce_loss": 0.23192781041906133, "ppl": 1.2610286924095717, "tokens_per_sec": 4155.247355321423, "lr": 0.0001}
+{"type": "metrics", "step": 30, "ce_loss": 0.48489260753861874, "ppl": 1.6240005940578999, "tokens_per_sec": 4071.6078512750346, "lr": 0.0001}
+{"type": "metrics", "step": 31, "ce_loss": 0.17961085875070718, "ppl": 1.1967515670975513, "tokens_per_sec": 4125.028027400315, "lr": 0.0001}
+{"type": "metrics", "step": 32, "ce_loss": 0.16079655818681737, "ppl": 1.1744460130815155, "tokens_per_sec": 4000.186711869981, "lr": 0.0001}
+{"type": "metrics", "step": 33, "ce_loss": 0.27213958345438627, "ppl": 1.3127702295264498, "tokens_per_sec": 3962.8633747637587, "lr": 0.0001}
+{"type": "metrics", "step": 34, "ce_loss": 0.1777432234241739, "ppl": 1.1945185574666644, "tokens_per_sec": 3941.1174927540274, "lr": 0.0001}
+{"type": "metrics", "step": 35, "ce_loss": 0.15028314653587987, "ppl": 1.162163258647039, "tokens_per_sec": 3930.899467796854, "lr": 0.0001}
+{"type": "metrics", "step": 36, "ce_loss": 0.16054999128899225, "ppl": 1.1741564692688338, "tokens_per_sec": 3827.377101371839, "lr": 0.0001}
+{"type": "metrics", "step": 37, "ce_loss": 0.21472847680859827, "ppl": 1.239525291407076, "tokens_per_sec": 3927.0328212968293, "lr": 0.0001}
+{"type": "metrics", "step": 38, "ce_loss": 0.4913064763781201, "ppl": 1.634450196229633, "tokens_per_sec": 3973.146457878404, "lr": 0.0001}
+{"type": "metrics", "step": 39, "ce_loss": 0.20239782072950094, "ppl": 1.2243349770754952, "tokens_per_sec": 3830.9077539896266, "lr": 0.0001}
+{"type": "metrics", "step": 40, "ce_loss": 0.2209142358140599, "ppl": 1.2472164594726485, "tokens_per_sec": 3905.021684302202, "lr": 0.0001}
+{"type": "metrics", "step": 41, "ce_loss": 0.43338935453081695, "ppl": 1.5424766740801574, "tokens_per_sec": 3648.5899470376794, "lr": 0.0001}
+{"type": "metrics", "step": 42, "ce_loss": 0.4332251617654836, "ppl": 1.5422234313604581, "tokens_per_sec": 3681.9434669943494, "lr": 0.0001}
+{"type": "metrics", "step": 43, "ce_loss": 0.3596420475076848, "ppl": 1.4328164425393737, "tokens_per_sec": 3718.1273055203924, "lr": 0.0001}
+{"type": "metrics", "step": 44, "ce_loss": 0.5841445331485163, "ppl": 1.793456086974044, "tokens_per_sec": 3780.9199662152882, "lr": 0.0001}
+{"type": "metrics", "step": 45, "ce_loss": 0.3551853382505183, "ppl": 1.4264450046052242, "tokens_per_sec": 3914.2324448566987, "lr": 0.0001}
+{"type": "metrics", "step": 46, "ce_loss": 0.2882748148597432, "ppl": 1.3341238908192772, "tokens_per_sec": 4025.7582831193017, "lr": 0.0001}
+{"type": "metrics", "step": 47, "ce_loss": 0.30562320849661057, "ppl": 1.3574707267385473, "tokens_per_sec": 4097.067761455153, "lr": 0.0001}
+{"type": "metrics", "step": 48, "ce_loss": 0.13566021161442313, "ppl": 1.1452926703243707, "tokens_per_sec": 4092.192113101699, "lr": 0.0001}
+{"type": "metrics", "step": 49, "ce_loss": 0.376751258873735, "ppl": 1.4575417137094224, "tokens_per_sec": 3891.4258368873884, "lr": 0.0001}
+{"type": "metrics", "step": 50, "ce_loss": 0.256741556680713, "ppl": 1.292710991064235, "tokens_per_sec": 4006.5027166650366, "lr": 0.0001}
+{"type": "metrics", "step": 51, "ce_loss": 0.2535704144686087, "ppl": 1.2886181136504673, "tokens_per_sec": 3994.6305640252513, "lr": 0.0001}
+{"type": "metrics", "step": 52, "ce_loss": 0.29348410134706904, "ppl": 1.3410918576866888, "tokens_per_sec": 3998.556091014911, "lr": 0.0001}
+{"type": "metrics", "step": 53, "ce_loss": 0.3710438893632148, "ppl": 1.4492466785047011, "tokens_per_sec": 3954.59360874577, "lr": 0.0001}
+{"type": "metrics", "step": 54, "ce_loss": 0.15335710298491748, "ppl": 1.1657411942825642, "tokens_per_sec": 3963.9513408768303, "lr": 0.0001}
+{"type": "metrics", "step": 55, "ce_loss": 0.22777111005842257, "ppl": 1.2557978530366147, "tokens_per_sec": 3945.0082289818756, "lr": 0.0001}
+{"type": "metrics", "step": 56, "ce_loss": 0.11204366385564063, "ppl": 1.1185617002953805, "tokens_per_sec": 3873.279764711844, "lr": 0.0001}
+{"type": "metrics", "step": 57, "ce_loss": 0.25395169575500376, "ppl": 1.2891095333011169, "tokens_per_sec": 3661.158331670684, "lr": 0.0001}
+{"type": "metrics", "step": 58, "ce_loss": 0.3714338347298946, "ppl": 1.4498119157308162, "tokens_per_sec": 3652.564460224702, "lr": 0.0001}
+{"type": "metrics", "step": 59, "ce_loss": 0.3295649150823274, "ppl": 1.3903630708453891, "tokens_per_sec": 3582.6382366215953, "lr": 0.0001}
+{"type": "metrics", "step": 60, "ce_loss": 0.2728552397490885, "ppl": 1.3137100580616996, "tokens_per_sec": 3611.2260147086467, "lr": 0.0001}
+{"type": "metrics", "step": 61, "ce_loss": 0.44295783409414696, "ppl": 1.5573066677110077, "tokens_per_sec": 3617.8183490871415, "lr": 0.0001}
+{"type": "metrics", "step": 62, "ce_loss": 0.07232645121418331, "ppl": 1.0750062238751659, "tokens_per_sec": 3619.9139097287234, "lr": 0.0001}
+{"type": "metrics", "step": 63, "ce_loss": 0.13147736855698464, "ppl": 1.1405120959957853, "tokens_per_sec": 3543.855403544445, "lr": 0.0001}
+{"type": "metrics", "step": 64, "ce_loss": 0.22578810425143506, "ppl": 1.253310066064876, "tokens_per_sec": 3546.2787539443993, "lr": 0.0001}
+{"type": "metrics", "step": 65, "ce_loss": 0.14036037505569898, "ppl": 1.150688403543666, "tokens_per_sec": 3443.150969636051, "lr": 0.0001}
+{"type": "metrics", "step": 66, "ce_loss": 0.4648863635927549, "ppl": 1.5918332883930286, "tokens_per_sec": 3507.0601634333666, "lr": 0.0001}
+{"type": "metrics", "step": 67, "ce_loss": 0.14241986257051634, "ppl": 1.1530606739363405, "tokens_per_sec": 3556.607405070123, "lr": 0.0001}
+{"type": "metrics", "step": 68, "ce_loss": 0.1983887434892507, "ppl": 1.2194363496335316, "tokens_per_sec": 3490.2498587456835, "lr": 0.0001}
+{"type": "metrics", "step": 69, "ce_loss": 0.30056343933045626, "ppl": 1.3506195854247085, "tokens_per_sec": 3556.0295252132564, "lr": 0.0001}
+{"type": "metrics", "step": 70, "ce_loss": 0.3329645872771046, "ppl": 1.395097893379914, "tokens_per_sec": 3552.6427972045003, "lr": 0.0001}
+{"type": "metrics", "step": 71, "ce_loss": 0.1468064506603098, "ppl": 1.1581297860805335, "tokens_per_sec": 3487.4057024755107, "lr": 0.0001}
+{"type": "metrics", "step": 72, "ce_loss": 0.5099939749883599, "ppl": 1.6652811615772782, "tokens_per_sec": 3503.63800129807, "lr": 0.0001}
+{"type": "metrics", "step": 73, "ce_loss": 0.08362720533630688, "ppl": 1.0872235071288263, "tokens_per_sec": 3335.733143479227, "lr": 0.0001}
+{"type": "metrics", "step": 74, "ce_loss": 0.2733017820222252, "ppl": 1.3142968161336608, "tokens_per_sec": 3401.6801843009757, "lr": 0.0001}
+{"type": "metrics", "step": 75, "ce_loss": 0.17385562490132336, "ppl": 1.1898837638328796, "tokens_per_sec": 3380.7323365726065, "lr": 0.0001}
+{"type": "metrics", "step": 76, "ce_loss": 0.4228979263498128, "ppl": 1.5263784849909643, "tokens_per_sec": 3385.8937463418815, "lr": 0.0001}
+{"type": "metrics", "step": 77, "ce_loss": 0.2819625857253186, "ppl": 1.3257291178655153, "tokens_per_sec": 3438.383381616628, "lr": 0.0001}
+{"type": "metrics", "step": 78, "ce_loss": 0.2910359774340016, "ppl": 1.3378127141528593, "tokens_per_sec": 3396.3163189431707, "lr": 0.0001}
+{"type": "metrics", "step": 79, "ce_loss": 0.17401857525875372, "ppl": 1.1900776716157389, "tokens_per_sec": 3397.9539815946755, "lr": 0.0001}
+{"type": "metrics", "step": 80, "ce_loss": 0.220806847111886, "ppl": 1.2470825297071362, "tokens_per_sec": 3446.8441212539506, "lr": 0.0001}
+{"type": "metrics", "step": 81, "ce_loss": 0.1547768970606685, "ppl": 1.1673974822397495, "tokens_per_sec": 3334.0605139097524, "lr": 0.0001}
+{"type": "metrics", "step": 82, "ce_loss": 0.31714238094764924, "ppl": 1.3731980752504185, "tokens_per_sec": 3326.6995657195466, "lr": 0.0001}
+{"type": "metrics", "step": 83, "ce_loss": 0.3577657145411541, "ppl": 1.4301305224414722, "tokens_per_sec": 3405.656610988157, "lr": 0.0001}
+{"type": "metrics", "step": 84, "ce_loss": 0.39555969392639034, "ppl": 1.4852152242774697, "tokens_per_sec": 3406.632410906053, "lr": 0.0001}
+{"type": "metrics", "step": 85, "ce_loss": 0.23301448284993614, "ppl": 1.2623997623411833, "tokens_per_sec": 3479.109797600679, "lr": 0.0001}
+{"type": "metrics", "step": 86, "ce_loss": 0.2956462047623284, "ppl": 1.3439945738278358, "tokens_per_sec": 3526.412135685841, "lr": 0.0001}
+{"type": "metrics", "step": 87, "ce_loss": 0.3705311539415896, "ppl": 1.4485037888671501, "tokens_per_sec": 3569.5045255962673, "lr": 0.0001}
+{"type": "metrics", "step": 88, "ce_loss": 0.18184990576569188, "ppl": 1.1994341522179184, "tokens_per_sec": 3529.3505492853124, "lr": 0.0001}
+{"type": "metrics", "step": 89, "ce_loss": 0.20326864010068613, "ppl": 1.2254016160478867, "tokens_per_sec": 3477.3927919373623, "lr": 0.0001}
+{"type": "metrics", "step": 90, "ce_loss": 0.25649941393515346, "ppl": 1.2923980083704174, "tokens_per_sec": 3467.8708213647806, "lr": 0.0001}
+{"type": "metrics", "step": 91, "ce_loss": 0.2974607836179406, "ppl": 1.3464355719855943, "tokens_per_sec": 3451.2076536569443, "lr": 0.0001}
+{"type": "metrics", "step": 92, "ce_loss": 0.37540482373565803, "ppl": 1.4555805489177458, "tokens_per_sec": 3568.6993898565543, "lr": 0.0001}
+{"type": "metrics", "step": 93, "ce_loss": 0.251187740191073, "ppl": 1.2855514113446966, "tokens_per_sec": 3637.384544054079, "lr": 0.0001}
+{"type": "metrics", "step": 94, "ce_loss": 0.24081262141410337, "ppl": 1.2722826144542883, "tokens_per_sec": 3659.1803887569527, "lr": 0.0001}
+{"type": "metrics", "step": 95, "ce_loss": 0.22041120341822137, "ppl": 1.2465892269612735, "tokens_per_sec": 3688.4041950401497, "lr": 0.0001}
+{"type": "metrics", "step": 96, "ce_loss": 0.21355448594242385, "ppl": 1.238070953893088, "tokens_per_sec": 3665.271188356159, "lr": 0.0001}
+{"type": "metrics", "step": 97, "ce_loss": 0.25869566193604626, "ppl": 1.2952395541400825, "tokens_per_sec": 3574.457250363042, "lr": 0.0001}
+{"type": "metrics", "step": 98, "ce_loss": 0.19570652289231122, "ppl": 1.2161699349205974, "tokens_per_sec": 3575.014546819044, "lr": 0.0001}
+{"type": "metrics", "step": 99, "ce_loss": 0.2358383647516122, "ppl": 1.2659696683068682, "tokens_per_sec": 3584.9584879565364, "lr": 0.0001}
+{"type": "metrics", "step": 100, "ce_loss": 0.1419898240154066, "ppl": 1.1525649199944616, "tokens_per_sec": 3559.697149295069, "lr": 0.0001}
+{"type": "metrics", "step": 101, "ce_loss": 0.26811354820754635, "ppl": 1.3074955953675858, "tokens_per_sec": 3616.619383599996, "lr": 0.0001}
+{"type": "metrics", "step": 102, "ce_loss": 0.3260172664323982, "ppl": 1.3854392902601127, "tokens_per_sec": 3585.1065786848503, "lr": 0.0001}
+{"type": "metrics", "step": 103, "ce_loss": 0.19538144273029837, "ppl": 1.2157746464548187, "tokens_per_sec": 3641.434694439279, "lr": 0.0001}
+{"type": "metrics", "step": 104, "ce_loss": 0.2969915352808505, "ppl": 1.3458039075477752, "tokens_per_sec": 3714.7189699087953, "lr": 0.0001}
+{"type": "metrics", "step": 105, "ce_loss": 0.30467008143864943, "ppl": 1.356177501060598, "tokens_per_sec": 3690.4860053448856, "lr": 0.0001}
+{"type": "metrics", "step": 106, "ce_loss": 0.3848353833297539, "ppl": 1.469372418336191, "tokens_per_sec": 3657.867889243914, "lr": 0.0001}
+{"type": "metrics", "step": 107, "ce_loss": 0.3502730998570785, "ppl": 1.4194551486623155, "tokens_per_sec": 3670.8847830276572, "lr": 0.0001}
+{"type": "metrics", "step": 108, "ce_loss": 0.33823033499843874, "ppl": 1.4024635026335686, "tokens_per_sec": 3738.4091797456686, "lr": 0.0001}
+{"type": "metrics", "step": 109, "ce_loss": 0.2296213075607321, "ppl": 1.2581234778568964, "tokens_per_sec": 3751.7719215297516, "lr": 0.0001}
+{"type": "metrics", "step": 110, "ce_loss": 0.273037251147912, "ppl": 1.3139491900287277, "tokens_per_sec": 3772.8848646288807, "lr": 0.0001}
+{"type": "metrics", "step": 111, "ce_loss": 0.1739572445720966, "ppl": 1.1900046855731283, "tokens_per_sec": 3770.090733499316, "lr": 0.0001}
+{"type": "metrics", "step": 112, "ce_loss": 0.14941144756315786, "ppl": 1.1611506435402357, "tokens_per_sec": 3764.161570514517, "lr": 0.0001}
+{"type": "metrics", "step": 113, "ce_loss": 0.2753977386884574, "ppl": 1.3170544142003506, "tokens_per_sec": 3730.4795779268716, "lr": 0.0001}
+{"type": "metrics", "step": 114, "ce_loss": 0.3016319720575953, "ppl": 1.3520635379715384, "tokens_per_sec": 3725.933006120427, "lr": 0.0001}
+{"type": "metrics", "step": 115, "ce_loss": 0.17612508484098444, "ppl": 1.1925872239045812, "tokens_per_sec": 3728.5059765202495, "lr": 0.0001}
+{"type": "metrics", "step": 116, "ce_loss": 0.3194940804845859, "ppl": 1.3764312247361061, "tokens_per_sec": 3709.1147685925393, "lr": 0.0001}
+{"type": "metrics", "step": 117, "ce_loss": 0.3840800690514941, "ppl": 1.468262999401265, "tokens_per_sec": 3767.1812948019974, "lr": 0.0001}
+{"type": "metrics", "step": 118, "ce_loss": 0.37165805364062804, "ppl": 1.450137027426063, "tokens_per_sec": 3774.0147443736814, "lr": 0.0001}
+{"type": "metrics", "step": 119, "ce_loss": 0.4568443931148958, "ppl": 1.5790831489207582, "tokens_per_sec": 3739.8386980148216, "lr": 0.0001}
+{"type": "metrics", "step": 120, "ce_loss": 0.5171556901927961, "ppl": 1.6772502393971562, "tokens_per_sec": 3751.091493776795, "lr": 0.0001}
+{"type": "metrics", "step": 121, "ce_loss": 0.2496224346344076, "ppl": 1.2835407046728526, "tokens_per_sec": 3685.1166100744776, "lr": 0.0001}
+{"type": "metrics", "step": 122, "ce_loss": 0.13180835962154458, "ppl": 1.1408896577899255, "tokens_per_sec": 3686.7401740743767, "lr": 0.0001}
+{"type": "metrics", "step": 123, "ce_loss": 0.30088787832897945, "ppl": 1.3510578501816346, "tokens_per_sec": 3675.9446964965628, "lr": 0.0001}
+{"type": "metrics", "step": 124, "ce_loss": 0.14753323369743399, "ppl": 1.1589718011079009, "tokens_per_sec": 3638.112303574521, "lr": 0.0001}
+{"type": "metrics", "step": 125, "ce_loss": 0.19926519388751027, "ppl": 1.2205055936090279, "tokens_per_sec": 3626.9821292991373, "lr": 0.0001}
+{"type": "metrics", "step": 126, "ce_loss": 0.2468065961110765, "ppl": 1.2799315451003876, "tokens_per_sec": 3622.574353872739, "lr": 0.0001}
+{"type": "metrics", "step": 127, "ce_loss": 0.09257895215530762, "ppl": 1.096999748635878, "tokens_per_sec": 3618.0789463447095, "lr": 0.0001}
+{"type": "metrics", "step": 128, "ce_loss": 0.26430234496213983, "ppl": 1.3025219477224859, "tokens_per_sec": 3634.039506239059, "lr": 0.0001}
+{"type": "metrics", "step": 129, "ce_loss": 0.2928714591431585, "ppl": 1.3402704998402797, "tokens_per_sec": 3588.182406563174, "lr": 0.0001}
+{"type": "metrics", "step": 130, "ce_loss": 0.24650843938191733, "ppl": 1.2795499817830147, "tokens_per_sec": 3593.588117137932, "lr": 0.0001}
+{"type": "metrics", "step": 131, "ce_loss": 0.22762429998291644, "ppl": 1.2556135027915578, "tokens_per_sec": 3587.6044086145644, "lr": 0.0001}
+{"type": "metrics", "step": 132, "ce_loss": 0.25740371149482943, "ppl": 1.2935672493267092, "tokens_per_sec": 3563.480740139657, "lr": 0.0001}
+{"type": "metrics", "step": 133, "ce_loss": 0.3182404731301816, "ppl": 1.3747068015305837, "tokens_per_sec": 3573.6257900940886, "lr": 0.0001}
+{"type": "metrics", "step": 134, "ce_loss": 0.3925577396402401, "ppl": 1.4807633615565305, "tokens_per_sec": 3590.063275228541, "lr": 0.0001}
+{"type": "metrics", "step": 135, "ce_loss": 0.2244261224329538, "ppl": 1.2516042424560374, "tokens_per_sec": 3590.598036216994, "lr": 0.0001}
+{"type": "metrics", "step": 136, "ce_loss": 0.4437448045093793, "ppl": 1.5585327043499457, "tokens_per_sec": 3558.8309728794557, "lr": 0.0001}
+{"type": "metrics", "step": 137, "ce_loss": 0.29891670893649835, "ppl": 1.3483973093496757, "tokens_per_sec": 3506.1047401860155, "lr": 0.0001}
+{"type": "metrics", "step": 138, "ce_loss": 0.5460764969549641, "ppl": 1.7264659176847377, "tokens_per_sec": 3505.8183210647057, "lr": 0.0001}
+{"type": "metrics", "step": 139, "ce_loss": 0.46042429197191953, "ppl": 1.5847462374748216, "tokens_per_sec": 3549.1425233300433, "lr": 0.0001}
+{"type": "metrics", "step": 140, "ce_loss": 0.4743564135522137, "ppl": 1.6069796342915685, "tokens_per_sec": 3558.7411690132394, "lr": 0.0001}
+{"type": "metrics", "step": 141, "ce_loss": 0.3315142854569894, "ppl": 1.3930760468641392, "tokens_per_sec": 3574.1705598575486, "lr": 0.0001}
+{"type": "metrics", "step": 142, "ce_loss": 0.44436767061632393, "ppl": 1.5595037639367078, "tokens_per_sec": 3559.1283126276567, "lr": 0.0001}
+{"type": "metrics", "step": 143, "ce_loss": 0.21826191755541532, "ppl": 1.2439128275630207, "tokens_per_sec": 3575.712311244649, "lr": 0.0001}
+{"type": "metrics", "step": 144, "ce_loss": 0.1120962586705535, "ppl": 1.1186205323880942, "tokens_per_sec": 3554.616038304348, "lr": 0.0001}
+{"type": "metrics", "step": 145, "ce_loss": 0.36073258902842037, "ppl": 1.4343798406819062, "tokens_per_sec": 3522.11667951192, "lr": 0.0001}
+{"type": "metrics", "step": 146, "ce_loss": 0.38788967482517145, "ppl": 1.4738671706648407, "tokens_per_sec": 3529.0779896308386, "lr": 0.0001}
+{"type": "metrics", "step": 147, "ce_loss": 0.31793729333204224, "ppl": 1.3742900813737533, "tokens_per_sec": 3544.6058794909422, "lr": 0.0001}
+{"type": "metrics", "step": 148, "ce_loss": 0.06767205095278932, "ppl": 1.0700143407486034, "tokens_per_sec": 3536.558265549296, "lr": 0.0001}
+{"type": "metrics", "step": 149, "ce_loss": 0.39415059213645615, "ppl": 1.4831238786519771, "tokens_per_sec": 3525.5792281544673, "lr": 0.0001}
+{"type": "metrics", "step": 150, "ce_loss": 0.32524391303764644, "ppl": 1.384368270273618, "tokens_per_sec": 3529.1009615453877, "lr": 0.0001}
+{"type": "metrics", "step": 151, "ce_loss": 0.11422126909527913, "ppl": 1.121000140130901, "tokens_per_sec": 3512.9313773605127, "lr": 0.0001}
+{"type": "metrics", "step": 152, "ce_loss": 0.2278001571018119, "ppl": 1.2558343307811228, "tokens_per_sec": 3543.5556583370058, "lr": 0.0001}
+{"type": "metrics", "step": 153, "ce_loss": 0.16539910150303883, "ppl": 1.179863910218292, "tokens_per_sec": 3466.6944347980234, "lr": 0.0001}
+{"type": "metrics", "step": 154, "ce_loss": 0.2128851808750369, "ppl": 1.237242583976878, "tokens_per_sec": 3496.533509646306, "lr": 0.0001}
+{"type": "metrics", "step": 155, "ce_loss": 0.32201101648966757, "ppl": 1.379899977527357, "tokens_per_sec": 3536.845907939481, "lr": 0.0001}
+{"type": "metrics", "step": 156, "ce_loss": 0.2769220199711058, "ppl": 1.3190635064139746, "tokens_per_sec": 3550.978038105454, "lr": 0.0001}
+{"type": "metrics", "step": 157, "ce_loss": 0.24617124293490744, "ppl": 1.2791185948105506, "tokens_per_sec": 3545.3832634321902, "lr": 0.0001}
+{"type": "metrics", "step": 158, "ce_loss": 0.23027798011646522, "ppl": 1.2589499243391922, "tokens_per_sec": 3519.6574938520926, "lr": 0.0001}
+{"type": "metrics", "step": 159, "ce_loss": 0.09321282130302198, "ppl": 1.097695323359978, "tokens_per_sec": 3520.488133286511, "lr": 0.0001}
+{"type": "metrics", "step": 160, "ce_loss": 0.20251012029409785, "ppl": 1.2244724770807924, "tokens_per_sec": 3513.654528961022, "lr": 0.0001}
+{"type": "metrics", "step": 161, "ce_loss": 0.10816626581919006, "ppl": 1.1142329888468723, "tokens_per_sec": 3441.929492511151, "lr": 0.0001}
+{"type": "metrics", "step": 162, "ce_loss": 0.10644629713219092, "ppl": 1.112318190164966, "tokens_per_sec": 3444.8341957721964, "lr": 0.0001}
+{"type": "metrics", "step": 163, "ce_loss": 0.4435930548141245, "ppl": 1.5582962154310305, "tokens_per_sec": 3457.8953162364796, "lr": 0.0001}
+{"type": "metrics", "step": 164, "ce_loss": 0.43905125266643613, "ppl": 1.551234790269599, "tokens_per_sec": 3462.8761479048076, "lr": 0.0001}
+{"type": "metrics", "step": 165, "ce_loss": 0.121106761714836, "ppl": 1.1287454127306933, "tokens_per_sec": 3458.2782132301923, "lr": 0.0001}
+{"type": "metrics", "step": 166, "ce_loss": 0.2327562849426744, "ppl": 1.2620738554404696, "tokens_per_sec": 3429.2534099702125, "lr": 0.0001}
+{"type": "metrics", "step": 167, "ce_loss": 0.2933318225173292, "ppl": 1.340887653336421, "tokens_per_sec": 3423.0929583652746, "lr": 0.0001}
+{"type": "metrics", "step": 168, "ce_loss": 0.4726152326139532, "ppl": 1.6041840265199383, "tokens_per_sec": 3407.1624060755153, "lr": 0.0001}
+{"type": "metrics", "step": 169, "ce_loss": 0.353981107045096, "ppl": 1.4247282688986782, "tokens_per_sec": 3317.0646578489286, "lr": 0.0001}
+{"type": "metrics", "step": 170, "ce_loss": 0.3438006376633059, "ppl": 1.4102974472849148, "tokens_per_sec": 3310.2641479823915, "lr": 0.0001}
+{"type": "metrics", "step": 171, "ce_loss": 0.11798460695762551, "ppl": 1.1252267905703646, "tokens_per_sec": 3303.021472560358, "lr": 0.0001}
+{"type": "metrics", "step": 172, "ce_loss": 0.2008715169369484, "ppl": 1.2224676953387306, "tokens_per_sec": 3283.07632248201, "lr": 0.0001}
+{"type": "metrics", "step": 173, "ce_loss": 0.367244545431271, "ppl": 1.4437509386447007, "tokens_per_sec": 3278.780343751053, "lr": 0.0001}
+{"type": "metrics", "step": 174, "ce_loss": 0.36558313403608556, "ppl": 1.441354265864453, "tokens_per_sec": 3282.890640475285, "lr": 0.0001}
+{"type": "metrics", "step": 175, "ce_loss": 0.29895147292935703, "ppl": 1.348444185838911, "tokens_per_sec": 3289.590099225733, "lr": 0.0001}
+{"type": "metrics", "step": 176, "ce_loss": 0.3231831321272346, "ppl": 1.3815183281310386, "tokens_per_sec": 3291.0679890434453, "lr": 0.0001}
+{"type": "metrics", "step": 177, "ce_loss": 0.022452286967769068, "ppl": 1.022706236584686, "tokens_per_sec": 3233.294663843275, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17051986702711827, "ppl": 1.1859212124286773, "tokens_per_sec": 3210.4040568851287, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4799585393794947, "ppl": 1.6160074001343787, "tokens_per_sec": 3216.1114877257182, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 29, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 10:48:06 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.022452286967769068, "ppl": 1.022706236584686, "tokens_per_sec": 51.63220288507848, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17051986702711827, "ppl": 1.1859212124286773, "tokens_per_sec": 104.89829360597382, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4799585393794947, "ppl": 1.6160074001343787, "tokens_per_sec": 279.15235240334863, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 10:53:04 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.022452286967769068, "ppl": 1.022706236584686, "tokens_per_sec": 118.04395659425067, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17051986702711827, "ppl": 1.1859212124286773, "tokens_per_sec": 272.9037235048028, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4799585393794947, "ppl": 1.6160074001343787, "tokens_per_sec": 1141.5593218799697, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 10:56:02 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.022452286967769068, "ppl": 1.022706236584686, "tokens_per_sec": 98.2487532794831, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17051986702711827, "ppl": 1.1859212124286773, "tokens_per_sec": 232.31384768083805, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4799585393794947, "ppl": 1.6160074001343787, "tokens_per_sec": 906.7996417560045, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 10:58:40 mix_ultra epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176 ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+resume from caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 177, "ce_loss": 0.022452286967769068, "ppl": 1.022706236584686, "tokens_per_sec": 100.57297907965653, "lr": 0.0001}
+{"type": "metrics", "step": 178, "ce_loss": 0.17051986702711827, "ppl": 1.1859212124286773, "tokens_per_sec": 237.38125670124478, "lr": 0.0001}
+{"type": "metrics", "step": 179, "ce_loss": 0.4799585393794947, "ppl": 1.6160074001343787, "tokens_per_sec": 920.7426337535762, "lr": 0.0001}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 196, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 191, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1513, in main
+    batch = _flatten_rendered_batch(batch)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 622, in _flatten_rendered_batch
+    raise_rendered_dataset_errors(batch)
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/utils/streaming.py", line 808, in raise_rendered_dataset_errors
+    raise item
+training.utils.errors.DatasetError: row 856: tool_calls[0].function.arguments must be valid JSON: Expecting ',' delimiter at line 1 column 4549.
+
+=== foreman 11:00:43 mix_ultra epochs=1 rank=128 ref=None ===
+rows 5,474   mean 6306 tok/row   epochs 1   batch 8
+steps ≈ 684   tokens/step ≈ 50,448   train tokens ≈ 34,520,563 (34.52M)
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+dataloader.json under poc/sft_logs/mix_ultra holds recovery state from an earlier run, but this trainer has no resumable checkpoint; starting fresh. Use a new log_path to keep runs apart, or strict_resume=True to fail instead.
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 0, "eval_loss": 0.5228193162876524, "eval_ppl": 1.6867765087702853}
+{"type": "metrics", "step": 1, "ce_loss": 0.30395701405317926, "ppl": 1.3552107998182084, "tokens_per_sec": 11219.723525934187, "lr": 7.142857142857143e-06}
+{"type": "metrics", "step": 2, "ce_loss": 0.4919338805383959, "ppl": 1.6354759788390005, "tokens_per_sec": 11530.139200324697, "lr": 1.4285714285714285e-05}
+{"type": "metrics", "step": 3, "ce_loss": 0.29462815428430167, "ppl": 1.3426270157491773, "tokens_per_sec": 11042.238672050225, "lr": 2.1428571428571428e-05}
+{"type": "metrics", "step": 4, "ce_loss": 0.3187080876750057, "ppl": 1.3753497847482838, "tokens_per_sec": 16222.58211542101, "lr": 2.857142857142857e-05}
+{"type": "metrics", "step": 5, "ce_loss": 0.22381146084832818, "ppl": 1.2508351657941987, "tokens_per_sec": 14043.7442913622, "lr": 3.571428571428572e-05}
+{"type": "metrics", "step": 6, "ce_loss": 0.34797757052738093, "ppl": 1.416200484753793, "tokens_per_sec": 13412.550423134426, "lr": 4.2857142857142856e-05}
+{"type": "metrics", "step": 7, "ce_loss": 0.3558016590763745, "ppl": 1.427324423342705, "tokens_per_sec": 11900.9640298051, "lr": 5e-05}

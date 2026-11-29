@@ -184,3 +184,74 @@
 21:28:26 caeso-malik-cgyu96ql/union exited after 41s at step 256
 21:28:42 caeso-malik-cgyu96ql/union: launch #6 pid=2485 ref=caeso-malik-cgyu96ql/run-daf8c19f0b1d4c8e9f6a3f9c94af7f76/step-256
 21:28:52 genlabs/fable exited after 26s at step 312
+06:12:05 foreman up {"genlabs": 7, "caeso-malik-cgyu96ql": 7} resume_idx {"genlabs": 0, "caeso-malik-cgyu96ql": 0}
+06:12:05 genlabs/mix_teacher: launch #1 pid=2645 ref=None
+06:12:05 caeso-malik-cgyu96ql/mix_ultra: launch #1 pid=2646 ref=None
+07:01:55 genlabs/mix_teacher exited after 2990s at step 311
+07:01:55 mix_teacher: progress 0→311, attempt budget reset
+07:02:05 genlabs/mix_teacher: launch #1 pid=3420 ref=genlabs/run-c653c1ba5ef2440bacbab0d4abd330e3/step-304
+07:04:55 genlabs/mix_teacher exited after 170s at step 311
+07:05:04 genlabs/mix_teacher: launch #2 pid=3463 ref=genlabs/run-c653c1ba5ef2440bacbab0d4abd330e3/step-304
+07:08:04 genlabs/mix_teacher exited after 180s at step 311
+07:08:11 genlabs/mix_teacher: launch #3 pid=3507 ref=genlabs/run-c653c1ba5ef2440bacbab0d4abd330e3/step-304
+07:11:11 genlabs/mix_teacher exited after 180s at step 311
+07:11:21 genlabs/mix_teacher: launch #4 pid=3640 ref=genlabs/run-c653c1ba5ef2440bacbab0d4abd330e3/step-304
+07:14:11 genlabs/mix_teacher exited after 170s at step 311
+07:14:21 genlabs/mix_teacher: launch #5 pid=3678 ref=None
+08:05:11 caeso-malik-cgyu96ql/mix_ultra exited after 6785s at step 179
+08:05:11 mix_ultra: progress 0→179, attempt budget reset
+08:05:22 caeso-malik-cgyu96ql/mix_ultra: launch #1 pid=4203 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+08:08:02 caeso-malik-cgyu96ql/mix_ultra exited after 160s at step 179
+08:08:11 caeso-malik-cgyu96ql/mix_ultra: launch #2 pid=4243 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+08:11:31 caeso-malik-cgyu96ql/mix_ultra exited after 200s at step 179
+08:11:41 caeso-malik-cgyu96ql/mix_ultra: launch #3 pid=4372 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+08:14:21 caeso-malik-cgyu96ql/mix_ultra exited after 160s at step 179
+08:14:31 caeso-malik-cgyu96ql/mix_ultra: launch #4 pid=4411 ref=caeso-malik-cgyu96ql/run-39b68a2220304141999a240f5818cd4f/step-176
+08:17:21 caeso-malik-cgyu96ql/mix_ultra exited after 170s at step 179
+08:17:29 caeso-malik-cgyu96ql/mix_ultra: launch #5 pid=4477 ref=None
+08:29:49 genlabs/mix_teacher exited after 4528s at step 311
+08:29:58 genlabs/mix_teacher: launch #6 pid=4612 ref=genlabs/run-244e469807d741928316e4f1d4a2cf4a/step-304
+08:32:38 genlabs/mix_teacher exited after 160s at step 311
+08:32:47 genlabs/mix_teacher: launch #7 pid=4668 ref=genlabs/run-244e469807d741928316e4f1d4a2cf4a/step-304
+08:35:27 genlabs/mix_teacher exited after 160s at step 311
+08:35:34 genlabs/mix_teacher: launch #8 pid=4718 ref=genlabs/run-244e469807d741928316e4f1d4a2cf4a/step-304
+08:38:14 genlabs/mix_teacher exited after 160s at step 311
+08:38:23 genlabs/mix_teacher: launch #9 pid=4761 ref=genlabs/run-244e469807d741928316e4f1d4a2cf4a/step-304
+08:41:43 genlabs/mix_teacher exited after 200s at step 311
+08:41:52 genlabs/mix_teacher: launch #10 pid=4889 ref=None
+09:34:32 caeso-malik-cgyu96ql/mix_ultra exited after 4623s at step 179
+09:34:41 caeso-malik-cgyu96ql/mix_ultra: launch #6 pid=5415 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+09:36:51 caeso-malik-cgyu96ql/mix_ultra exited after 130s at step 179
+09:36:59 caeso-malik-cgyu96ql/mix_ultra: launch #7 pid=5454 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+09:38:49 caeso-malik-cgyu96ql/mix_ultra exited after 110s at step 179
+09:38:59 caeso-malik-cgyu96ql/mix_ultra: launch #8 pid=5489 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+09:40:39 caeso-malik-cgyu96ql/mix_ultra exited after 100s at step 179
+09:40:48 caeso-malik-cgyu96ql/mix_ultra: launch #9 pid=5611 ref=caeso-malik-cgyu96ql/run-e394321c9ad54ba19d20101c74e3ba42/step-176
+09:43:18 caeso-malik-cgyu96ql/mix_ultra exited after 150s at step 179
+09:43:27 caeso-malik-cgyu96ql/mix_ultra: launch #10 pid=5647 ref=None
+09:49:17 genlabs/mix_teacher exited after 4045s at step 311
+09:49:26 genlabs/mix_teacher: launch #11 pid=5714 ref=genlabs/run-80951d7b284b4a9383cae4944d19fe3f/step-304
+09:51:56 genlabs/mix_teacher exited after 150s at step 311
+09:52:03 genlabs/mix_teacher: launch #12 pid=5770 ref=genlabs/run-80951d7b284b4a9383cae4944d19fe3f/step-304
+09:54:33 genlabs/mix_teacher exited after 150s at step 311
+09:54:41 genlabs/mix_teacher: launch #13 pid=5808 ref=genlabs/run-80951d7b284b4a9383cae4944d19fe3f/step-304
+09:57:21 genlabs/mix_teacher exited after 160s at step 311
+09:57:29 genlabs/mix_teacher: launch #14 pid=5849 ref=genlabs/run-80951d7b284b4a9383cae4944d19fe3f/step-304
+09:59:59 genlabs/mix_teacher exited after 150s at step 311
+10:00:06 genlabs/mix_teacher: launch #15 pid=5893 ref=None
+10:47:57 caeso-malik-cgyu96ql/mix_ultra exited after 3869s at step 179
+10:48:06 caeso-malik-cgyu96ql/mix_ultra: launch #11 pid=6486 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+10:52:56 caeso-malik-cgyu96ql/mix_ultra exited after 290s at step 179
+10:53:04 caeso-malik-cgyu96ql/mix_ultra: launch #12 pid=6551 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+10:55:54 caeso-malik-cgyu96ql/mix_ultra exited after 170s at step 179
+10:56:02 caeso-malik-cgyu96ql/mix_ultra: launch #13 pid=6596 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+10:58:32 caeso-malik-cgyu96ql/mix_ultra exited after 150s at step 179
+10:58:40 caeso-malik-cgyu96ql/mix_ultra: launch #14 pid=6632 ref=caeso-malik-cgyu96ql/run-13d48f984b0c485f83d93a33379a586a/step-176
+11:00:10 genlabs/mix_teacher exited after 3603s at step 311
+11:00:17 genlabs/mix_teacher: launch #16 pid=6666 ref=genlabs/run-6686f6dbc7ef4d26b690ac10be68e4a4/step-304
+11:00:37 caeso-malik-cgyu96ql/mix_ultra exited after 117s at step 179
+11:00:43 caeso-malik-cgyu96ql/mix_ultra: launch #15 pid=6692 ref=None
+11:03:03 genlabs/mix_teacher exited after 166s at step 311
+11:03:11 genlabs/mix_teacher: launch #17 pid=6729 ref=genlabs/run-6686f6dbc7ef4d26b690ac10be68e4a4/step-304
+11:05:51 genlabs/mix_teacher exited after 160s at step 311
+11:06:01 genlabs/mix_teacher: launch #18 pid=6775 ref=genlabs/run-6686f6dbc7ef4d26b690ac10be68e4a4/step-304
