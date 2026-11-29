@@ -24,6 +24,7 @@ a step) and then either a ready-to-paste Config or launches it.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -45,6 +46,30 @@ def preflight(args: argparse.Namespace) -> tuple[dict, list[str]]:
         rows = []
     else:
         rows = read_rows(data)
+
+    # The trainer dies on the first row whose tool-call arguments are not valid
+    # JSON, and a dead session takes its checkpoint with it, so one bad row can
+    # wedge a job in a crash/restart loop forever. Refuse to launch instead.
+    bad = []
+    for i, r in enumerate(rows):
+        for m in r.get("messages") or []:
+            for tc in (m.get("tool_calls") or []):
+                a = (tc.get("function") or {}).get("arguments")
+                if isinstance(a, str):
+                    try:
+                        json.loads(a)
+                    except Exception:
+                        bad.append(i)
+                        break
+            if bad and bad[-1] == i:
+                break
+        if len(bad) >= 5:
+            break
+    if bad:
+        raise SystemExit(
+            f"DATASET_INVALID: {data} has rows with unparseable tool-call arguments "
+            f"(first: {bad[:5]} of {len(rows)}). Strip them before training."
+        )
 
     lengths = [est_tokens(row_text(r)) for r in rows] or [0]
     mean_tok = sum(lengths) // max(1, len(lengths))

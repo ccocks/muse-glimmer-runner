@@ -343,6 +343,15 @@ def main() -> None:
                         st["done"] = True
                         log(f"{acct}: queue finished")
                     continue
+                # A corpus the preflight rejects can never train: one bad row
+                # used to crash every launch, and because a dead session takes
+                # its checkpoint with it, the job restarted from step 0 forever.
+                if "DATASET_INVALID" in t:
+                    log(f"{j['name']}: corpus rejected by preflight → skipping")
+                    st["idx"] += 1
+                    st["attempts"], st["bad_ref"] = 0, False
+                    save_state(state)
+                    continue
                 if alive_for < 150 and ("no committed client recovery state" in t
                                         or "NOT_FOUND" in t or "not accessible" in t):
                     st["bad_ref"] = True

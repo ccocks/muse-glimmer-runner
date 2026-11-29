@@ -11,7 +11,8 @@ name: train3
 on:
   workflow_dispatch:
   schedule:
-    - cron: "10 */3 * * *"
+    # Hourly: the self-dispatch below is the primary chain, cron is the backstop.
+    - cron: "10 * * * *"
 
 concurrency:
   group: train3
@@ -23,8 +24,12 @@ jobs:
     timeout-minutes: 355
     permissions:
       contents: write
+      actions: write  # lets the final step dispatch the next run
     steps:
       - uses: actions/checkout@v4
+
+      - name: mark start
+        run: echo "RUN_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
         with:
@@ -79,3 +84,23 @@ jobs:
           [ -f poc/runs/foreman_state3.json ] && git add -f poc/runs/foreman_state3.json || true
           git diff --cached --quiet || git commit -m "progress a3 $(date -u +%FT%TZ)"
           git push || { git pull --rebase --autostash && git push; }
+
+      # Chain the next run immediately; 50-minute floor so a fail-fast run cannot
+      # become a dispatch loop.
+      - name: chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "${RUN_STARTED_AT:-}" ] || exit 0
+          elapsed=$(( $(date +%s) - RUN_STARTED_AT ))
+          if [ "$elapsed" -lt 3000 ]; then
+            echo "run only ${elapsed}s old; leaving the chain to cron"
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/train3.yml/dispatches" \
+            -d '{"ref":"main"}') || code=failed
+          echo "next run dispatch → $code"

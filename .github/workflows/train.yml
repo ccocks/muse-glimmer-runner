@@ -10,7 +10,10 @@ name: train
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 */3 * * *"
+    # Hourly, not 3-hourly: a run that ends at the 295-minute step cap is
+    # normally replaced by the self-dispatch below, but if that API call is
+    # unavailable a pending scheduled run must be no more than an hour away.
+    - cron: "0 * * * *"
 
 concurrency:
   group: train
@@ -22,8 +25,12 @@ jobs:
     timeout-minutes: 355
     permissions:
       contents: write
+      actions: write  # lets the final step dispatch the next run
     steps:
       - uses: actions/checkout@v4
+
+      - name: mark start
+        run: echo "RUN_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
         with:
@@ -77,3 +84,25 @@ jobs:
           git add -f poc/runs/*.log poc/runs/foreman_state.json poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json
           git diff --cached --quiet || git commit -m "progress $(date -u +%FT%TZ)"
           git push || echo "push failed (non-fatal)"
+
+      # Chain the next run immediately instead of waiting for cron. Without this
+      # the accounts sat idle from 11:07 until the next tick, and one skipped
+      # tick cost hours of a four-day promo. The 50-minute floor keeps a
+      # fail-fast run from turning into a dispatch loop.
+      - name: chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "${RUN_STARTED_AT:-}" ] || exit 0
+          elapsed=$(( $(date +%s) - RUN_STARTED_AT ))
+          if [ "$elapsed" -lt 3000 ]; then
+            echo "run only ${elapsed}s old; leaving the chain to cron"
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/train.yml/dispatches" \
+            -d '{"ref":"main"}') || code=failed
+          echo "next run dispatch → $code"
