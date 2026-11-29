@@ -190,7 +190,9 @@ def main() -> int:
                 if line.strip():
                     m = json.loads(line)
                     if m.get("success"):
-                        ok.add(m.get("task_id"))
+                        # task_id is 1 in the cohort repo but "001" in the
+                        # per-model repos; compare as ints.
+                        ok.add(int(str(m.get("task_id")).lstrip("0") or 0))
         rows, n_tr = [], 0
         for p in sorted(Path(args.wa).rglob("trajectory.json")):
             task = None

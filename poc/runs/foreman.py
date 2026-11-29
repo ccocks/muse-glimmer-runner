@@ -96,6 +96,9 @@ QUEUES = {
         job("oswe_swe", "oswe_swe.jsonl", 8, 24576, 1, 128),
         job("oswe_oh", "oswe_oh.jsonl", 8, 24576, 1, 128),
         job("oswe_cc2", "oswe_cc2.jsonl", 8, 24576, 1, 128),
+        # Per-model WebArena arms are denser than the cohort repo: Codex GPT-6.2
+        # produced 3,613 rows (41.5M tokens) from its 192 successes.
+        job("wa_codex", "wa_codex.jsonl", 8, 24576, 1, 128),
     ],
     "caeso-malik-cgyu96ql": [
         job("mix_ultra", MIX_U, 8, 24576, 1, 128),
@@ -104,6 +107,7 @@ QUEUES = {
         job("oswe_ms", "oswe_ms.jsonl", 8, 24576, 1, 128),
         job("oswe_swe2", "oswe_swe2.jsonl", 8, 24576, 1, 128),
         job("oswe_oc2", "oswe_oc2.jsonl", 8, 24576, 1, 128),
+        job("wa_gemini", "wa_gemini.jsonl", 8, 24576, 1, 128),
     ],
     "dj49mc6k": [
         job("mix_verified", MIX_V, 8, 24576, 1, 128),
