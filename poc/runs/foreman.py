@@ -39,7 +39,7 @@ RUNS = ROOT / "poc/runs"
 STATE = Path(os.environ.get("FOREMAN_STATE") or str(RUNS / "foreman_state.json"))
 MORE = RUNS / "queue_more.json"
 SAVE_EVERY = 8
-MAX_ATTEMPTS = 60
+MAX_ATTEMPTS = 12  # 60 relaunches of a wedged job is 90+ minutes of nothing
 POLL = 10
 # 300 held-out greghavens 'val' rows: a split training never touches. The old
 # 11-row eval could not distinguish two adapters; every run now scores on this.
@@ -254,6 +254,27 @@ def progress(j) -> tuple[int, bool]:
     return steps, done
 
 
+def planned_steps(j) -> int:
+    """Planned optimizer steps, taken from this job's own preflight banner.
+
+    The trainer's exit code is not a completion signal: a failed promotion used
+    to return non-zero *after* the last step and before "training complete" was
+    logged, so a finished epoch looked like a crash and restarted from scratch.
+    Reaching the planned step count is the reliable signal.
+    """
+    p = log_path(j)
+    if not p.exists():
+        return 0
+    n = 0
+    for line in p.read_text(errors="replace").splitlines():
+        if "steps ≈" in line:
+            try:
+                n = int(line.split("steps ≈")[1].split()[0].replace(",", ""))
+            except Exception:
+                pass
+    return n
+
+
 def tail(j, n: int = 8) -> str:
     p = log_path(j)
     return "\n".join(p.read_text(errors="replace").splitlines()[-n:]) if p.exists() else ""
@@ -330,6 +351,15 @@ def main() -> None:
                 steps, done = progress(j)
                 alive_for, t = time.time() - st["started"], tail(j)
                 log(f"{acct}/{j['name']} exited after {alive_for:.0f}s at step {steps}")
+                planned = planned_steps(j)
+                # 95%, not exact: the last partial batch is dropped, so a
+                # finished epoch lands a few steps below the banner estimate.
+                if planned and steps >= max(1, int(planned * 0.95)):
+                    log(f"{j['name']}: reached {steps}/{planned} planned steps → done")
+                    done = True
+                if "already exists" in t:
+                    log(f"{j['name']}: output model already promoted → done")
+                    done = True
                 st["proc"] = None
                 if steps > st.get("last_steps", 0):
                     log(f"{j['name']}: progress {st.get('last_steps', 0)}→{steps}, attempt budget reset")

@@ -1613,7 +1613,20 @@ def main(
             )
             if cfg.output_model_id:
                 check_active()
-                ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+                try:
+                    ckpt.promote_latest(cfg.output_model_id, cfg.base_model, checkpoint_name=cp_name)
+                except Exception as e:
+                    # Resuming a finished job promotes to the same output id, and
+                    # the second promotion returns HTTP 409 "model already
+                    # exists". The weights are already served under that id, so
+                    # failing here would discard a completed epoch and retrain
+                    # it from scratch forever. Only that conflict is benign.
+                    if "already exists" not in str(e):
+                        raise
+                    logger.warning(
+                        "Output model %s already exists; keeping the promoted weights",
+                        cfg.output_model_id,
+                    )
 
         if generation_examples:
             try:
