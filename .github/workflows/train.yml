@@ -83,7 +83,10 @@ jobs:
           git config user.email "training-runner@users.noreply.github.com"
           git add -f poc/runs/*.log poc/runs/foreman_state.json poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json
           git diff --cached --quiet || git commit -m "progress $(date -u +%FT%TZ)"
-          git push || echo "push failed (non-fatal)"
+          # train3 pushes to the same branch and a rejected push would drop the
+          # logs and state the next run resumes from (a job then restarts at
+          # step 0), so rebase and try once more instead of giving up.
+          git push || { git pull --rebase --autostash && git push; }
 
       # Chain the next run immediately instead of waiting for cron. Without this
       # the accounts sat idle from 11:07 until the next tick, and one skipped
