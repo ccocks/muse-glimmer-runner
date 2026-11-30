@@ -298,3 +298,10 @@ oswe_ms2: 39998 rows from 1 minisweagent shards, ~495M tokens
 04:32:46 dj49mc6k: prefetching next corpus oswe_oh2
 oswe_oh2: 4515 rows from 1 openhands shards, ~69M tokens
 04:32:53 oswe_oh2: prefetch ready
+09:28:57 foreman up {"dj49mc6k": 8} resume_idx {"dj49mc6k": 3} pending_models 0
+oswe_ms2: 39998 rows from 1 minisweagent shards, ~495M tokens
+09:29:28 dj49mc6k: closed stale session ts-290fc7c079ba4f30b4774200ff962a07 (READY)
+09:29:28 dj49mc6k/oswe_ms2: launch #1 pid=2555 ref=dj49mc6k/run-16d3cd3b43ac4a8aae38767ddb8da673/step-2032
+09:29:38 dj49mc6k: prefetching next corpus oswe_oh2
+oswe_oh2: 4515 rows from 1 openhands shards, ~69M tokens
+09:29:43 oswe_oh2: prefetch ready
