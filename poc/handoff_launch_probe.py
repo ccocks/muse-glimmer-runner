@@ -135,7 +135,9 @@ while time.time() < deadline:
 
 if new:
     sid = new["name"].split("/")[-1]
-    print(f"[probe] CREATED {describe(new)} after {time.time() - t0:.0f}s", flush=True)
+    ready = new.get("state") in ("READY", "RUNNING") and new.get("baseModel", "").endswith("muse-glimmer-30b")
+    label = "CREATED+READY" if ready else "reserved session only (create_model rejected)"
+    print(f"[probe] {label}: {describe(new)} after {time.time() - t0:.0f}s", flush=True)
     print(f"[probe] account in resource path: {'accounts/' + ACCT in new.get('name','')}", flush=True)
     print(f"[probe] base model is muse-glimmer-30b: {new.get('baseModel','').endswith('muse-glimmer-30b')}", flush=True)
     st, at = newest(sid)
@@ -164,6 +166,22 @@ if live_id:
     st, at = newest(live_id)
     print(f"[probe] live step after launch attempt: {(st, at)} (before {live_step_before})", flush=True)
 
+# Steps/min from the live session's own last two checkpoints, for attributing
+# the gap between the last saved step and the first step after the restart.
+def rate_per_min(sid: str) -> float:
+    d = api(f"/v1/accounts/{ACCT}/trainingSessions/{sid}/checkpoints?pageSize=2")
+    cks = sorted(d.get("trainingSessionCheckpoints") or [],
+                 key=lambda c: c.get("createTime", ""))
+    if len(cks) < 2 or cks[1].get("createTime") == cks[0].get("createTime"):
+        return 0.0
+    from datetime import datetime
+    t0 = datetime.fromisoformat(cks[0]["createTime"].replace("Z", "+00:00"))
+    t1 = datetime.fromisoformat(cks[1]["createTime"].replace("Z", "+00:00"))
+    return (step_of(cks[1]) - step_of(cks[0])) / max((t1 - t0).total_seconds() / 60, 1e-6)
+
+rate = rate_per_min(live_id) if live_id else 0.0
+print(f"[probe] live rate: {rate:.2f} steps/min", flush=True)
+
 if MODE == "probe-free":
     print(f"[probe] waiting for the driver to relaunch {cur['name']} "
           f"at {time.strftime('%H:%M:%S', time.gmtime())}", flush=True)
@@ -178,6 +196,18 @@ if MODE == "probe-free":
             print(f"[probe] driver session {describe(s)}", flush=True)
             if st > 0:
                 print(f"[probe] first checkpoint of driver session: step={st} at={at}", flush=True)
+                if live_step_before[1] and at and rate:
+                    from datetime import datetime
+                    t_old = datetime.fromisoformat(live_step_before[1].replace("Z", "+00:00"))
+                    t_new = datetime.fromisoformat(at.replace("Z", "+00:00"))
+                    gap = (t_new - t_old).total_seconds() / 60
+                    rewind = live_step_before[0] - (st - 8)
+                    # The new session needs 8 fresh steps to write its first
+                    # checkpoint, so subtract that before calling the rest idle.
+                    idle = gap - (st - live_step_before[0]) / rate
+                    print(f"[probe] MEASURED gap last-saved-step→first-new-step {gap:.2f} min; "
+                          f"rewind {rewind} steps ≈ {rewind / rate:.2f} min; "
+                          f"idle (gap minus those 8 steps) {idle:.2f} min", flush=True)
                 break
         time.sleep(10)
         waited += 10
