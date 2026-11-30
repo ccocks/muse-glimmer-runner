@@ -500,6 +500,40 @@ def tail(j, n: int = 8) -> str:
     return "\n".join(p.read_text(errors="replace").splitlines()[-n:]) if p.exists() else ""
 
 
+def record_cursor(j, ref: str) -> None:
+    """Make dataloader.json carry the step of the checkpoint we resume from.
+
+    A serverless cross-run resume restores the weights but takes the recipe
+    step from ``poc/sft_logs/<job>/dataloader.json``. On 30 Nov the progress
+    commit that held that file was rejected, so the next run passed the right
+    checkpoint ref, loaded its weights, and then started at step 0: both jobs
+    retrained 1,152 and 1,192 steps they had already done. Recording the ref's
+    step here makes the resume keep its place even when the manifest is gone.
+    """
+    if not ref or "/step-" not in ref:
+        return
+    try:
+        step = int(ref.rsplit("/step-", 1)[1])
+    except ValueError:
+        return
+    p = Path("poc/sft_logs") / j["name"] / "dataloader.json"
+    try:
+        data = json.loads(p.read_text())
+    except Exception:
+        data = {"schema_version": 1, "checkpoints": {}}
+    cks = data.setdefault("checkpoints", {})
+    key = f"step-{step}"
+    if key in cks:
+        return
+    cks[key] = {"step": step, "data_consumed": step * j["batch"] + 16}
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(data, separators=(",", ":")))
+        log(f"{j['name']}: recorded {key} in dataloader.json so the resume keeps its step")
+    except OSError as e:
+        log(f"{j['name']}: could not record {key}: {e}")
+
+
 def launch(acct: str, j, ref: str | None) -> subprocess.Popen:
     cmd = [PY, "-u", "-m", "poc.sft_launch", "--launch",
            "--dataset", j["data"], "--eval-dataset", EVAL,
@@ -690,6 +724,8 @@ def main() -> None:
                 st["idx"] = len(q)
                 continue
             free_slot(acct, TOKENS[acct])
+            if ref:
+                record_cursor(j, ref)
             st["proc"] = launch(acct, j, ref)
             st["started"], st["attempts"] = time.time(), st["attempts"] + 1
             log(f"{acct}/{j['name']}: launch #{st['attempts']} pid={st['proc'].pid} ref={ref}")
