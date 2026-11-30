@@ -319,3 +319,34 @@ oswe_oh: 9913 rows from 1 openhands shards, ~140M tokens
 11:48:11 genlabs: prefetching next corpus oswe_cc2
 oswe_cc2: 23966 rows from 1 claudecode shards, ~239M tokens
 11:48:23 oswe_cc2: prefetch ready
+14:50:48 foreman up {"genlabs": 9, "caeso-malik-cgyu96ql": 9} resume_idx {"genlabs": 4, "caeso-malik-cgyu96ql": 4} pending_models 0
+oswe_oh: 9913 rows from 1 openhands shards, ~140M tokens
+14:51:05 genlabs: closed stale session ts-6ff1f2d859154f9ab8f1bad955d9a947 (READY)
+14:51:05 oswe_oh: recorded step-528 in dataloader.json so the resume keeps its step
+14:51:05 genlabs/oswe_oh: launch #1 pid=2552 ref=genlabs/run-d83162f62c9a49aba8bdaf04df8ccdf6/step-528
+  general: +2009 rows (advanced so far: 351)
+  bash_only_tool: +1516 rows (advanced so far: 611)
+  bash_only_tool_skills: +2481 rows (advanced so far: 1018)
+  question_tool: +2220 rows (advanced so far: 1343)
+  agent_skills: +1705 rows (advanced so far: 1567)
+  agent_skills_question_tool: +1783 rows (advanced so far: 1761)
+oc_adv: 11714 rows from 1761 advanced conversations (1 rejected by id balance), ~108M tokens
+14:51:24 caeso-malik-cgyu96ql: closed stale session ts-5d4200b296234835b8534441ca22dbff (READY)
+14:51:24 oc_adv: recorded step-1304 in dataloader.json so the resume keeps its step
+14:51:24 caeso-malik-cgyu96ql/oc_adv: launch #1 pid=2580 ref=caeso-malik-cgyu96ql/run-d67ab718b0e444e2aabb2cd0490dbc24/step-1304
+14:51:34 genlabs: prefetching next corpus oswe_cc2
+14:51:34 caeso-malik-cgyu96ql: prefetching next corpus oswe_oc2
+oswe_oc2: 9907 rows from 1 opencode shards, ~121M tokens
+14:51:47 oswe_oc2: prefetch ready
+oswe_cc2: 23966 rows from 1 claudecode shards, ~239M tokens
+14:51:50 oswe_cc2: prefetch ready
+16:13:14 caeso-malik-cgyu96ql/oc_adv exited after 4910s at step 1462
+16:13:14 oc_adv: reached 1462/1464, trace-oc-adv present → done
+16:13:14 oc_adv: progress 1303→1462, attempt budget reset
+16:13:14 oc_adv: DONE (trace-oc-adv) → next
+16:13:14 oc_adv: freed 837 MB corpus
+16:13:25 caeso-malik-cgyu96ql/oswe_oc2: launch #1 pid=4113 ref=None
+18:03:55 genlabs/oswe_oh exited after 11569s at step 991
+18:03:55 oswe_oh: progress 527→991, attempt budget reset
+18:03:55 oswe_oh: trace-oswe-oh already exists → skipping, no retrain
+18:04:05 genlabs/oswe_cc2: launch #1 pid=4766 ref=None
