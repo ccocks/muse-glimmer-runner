@@ -1,0 +1,57 @@
+{
+  "eval_json": "poc/sft_logs/mix_verified_b/generation_eval.json",
+  "sha256": "41b9211356c5a894ffed2586f4059d8ee4c16c2f40a958bfef6c4e1934c3359d",
+  "base_model": "accounts/fireworks/models/muse-glimmer-30b",
+  "step": 715,
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "status": "completed",
+  "adapter": {
+    "pass": 148,
+    "rate": 0.74,
+    "wilson95": [
+      0.6750925439746589,
+      0.7958616993642531
+    ],
+    "turn_ok": 200,
+    "no_echo": 200,
+    "call_ok": 193,
+    "gold_ok": 148
+  },
+  "checks": [
+    "turn_ok",
+    "no_echo",
+    "call_ok",
+    "gold_ok"
+  ],
+  "n": 200,
+  "base": {
+    "pass": 32,
+    "rate": 0.16,
+    "wilson95": [
+      0.1156741203158702,
+      0.21714070162067106
+    ],
+    "turn_ok": 60,
+    "no_echo": 159,
+    "call_ok": 60,
+    "gold_ok": 32
+  },
+  "paired": {
+    "both": 27,
+    "base_only": 5,
+    "adapter_only": 121,
+    "neither": 47
+  },
+  "diff": {
+    "adapter_minus_base": 0.58,
+    "bootstrap95": [
+      0.505,
+      0.65
+    ]
+  },
+  "mcnemar_p": 5.984800900580216e-30
+}
