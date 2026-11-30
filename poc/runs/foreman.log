@@ -292,3 +292,30 @@ oswe_oh: 9913 rows from 1 openhands shards, ~140M tokens
 07:34:48 caeso-malik-cgyu96ql: prefetching next corpus oswe_oc2
 oswe_oc2: 9907 rows from 1 opencode shards, ~121M tokens
 07:34:53 oswe_oc2: prefetch ready
+09:53:55 foreman up {"genlabs": 9, "caeso-malik-cgyu96ql": 9} resume_idx {"genlabs": 3, "caeso-malik-cgyu96ql": 4} pending_models 0
+oswe_swe: 10001 rows from 1 sweagent shards, ~129M tokens
+09:54:09 genlabs: closed stale session ts-ab1ca82ef1a4439a9c9935a56d01bc7e (READY)
+09:54:09 genlabs/oswe_swe: launch #1 pid=2541 ref=genlabs/run-f6011d89226b452db801b091c941946a/step-592
+  general: +2009 rows (advanced so far: 351)
+  bash_only_tool: +1516 rows (advanced so far: 611)
+  bash_only_tool_skills: +2481 rows (advanced so far: 1018)
+  question_tool: +2220 rows (advanced so far: 1343)
+  agent_skills: +1705 rows (advanced so far: 1567)
+  agent_skills_question_tool: +1783 rows (advanced so far: 1761)
+oc_adv: 11714 rows from 1761 advanced conversations (1 rejected by id balance), ~108M tokens
+09:54:31 caeso-malik-cgyu96ql: closed stale session ts-e37111a58d9d4019b5f799a7beb91eb7 (READY)
+09:54:31 oc_adv: recorded step-368 in dataloader.json so the resume keeps its step
+09:54:31 caeso-malik-cgyu96ql/oc_adv: launch #1 pid=2573 ref=caeso-malik-cgyu96ql/run-5d529defa19b4872a4888f9301662ff5/step-368
+09:54:41 genlabs: prefetching next corpus oswe_oh
+09:54:41 caeso-malik-cgyu96ql: prefetching next corpus oswe_oc2
+oswe_oc2: 9907 rows from 1 opencode shards, ~121M tokens
+09:54:52 oswe_oc2: prefetch ready
+oswe_oh: 9913 rows from 1 openhands shards, ~140M tokens
+09:54:53 oswe_oh: prefetch ready
+11:47:51 genlabs/oswe_swe exited after 6821s at step 900
+11:47:51 oswe_swe: progress 598→900, attempt budget reset
+11:47:51 oswe_swe: trace-oswe-swe already exists → skipping, no retrain
+11:48:01 genlabs/oswe_oh: launch #1 pid=4360 ref=None
+11:48:11 genlabs: prefetching next corpus oswe_cc2
+oswe_cc2: 23966 rows from 1 claudecode shards, ~239M tokens
+11:48:23 oswe_cc2: prefetch ready
