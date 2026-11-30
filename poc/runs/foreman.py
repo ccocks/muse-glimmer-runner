@@ -171,7 +171,9 @@ def ensure_data(j) -> bool:
         return False
     try:
         build(stem)
-    except Exception as e:
+    # wave_data raises SystemExit when a harness has too few shards left; that
+    # escaped this handler and killed the whole driver on the way to a launch.
+    except (Exception, SystemExit) as e:
         log(f"{j['name']}: wave build failed: {e}")
     return p.exists()
 
@@ -201,7 +203,7 @@ def prefetch_next(acct: str, q, st) -> None:
         try:
             ok = ensure_data(j)
             log(f"{j['name']}: prefetch {'ready' if ok else 'failed'}")
-        except Exception as e:  # noqa: BLE001 - a prefetch must never kill the loop
+        except (Exception, SystemExit) as e:  # a prefetch must never kill the loop
             log(f"{j['name']}: prefetch failed: {str(e)[:200]}")
 
     log(f"{acct}: prefetching next corpus {j['name']}")
@@ -524,7 +526,7 @@ def load_state() -> dict:
             saved = {}
     return {a: {"idx": int(saved.get(a, {}).get("idx", 0)), "proc": None, "attempts": 0,
                 "started": 0.0, "bad_ref": False, "done": False, "last_steps": 0,
-                "stall": 0, "data_next": 0.0} for a in QUEUES}
+                "stall": 0, "data_next": 0.0, "build_tries": 0} for a in QUEUES}
 
 
 def absorb_more(state) -> None:
@@ -657,21 +659,23 @@ def main() -> None:
             # queue behind a launch that can never read its corpus.
             if not ensure_data(j):
                 # A flaky HF fetch used to skip the job for the whole promo. Retry
-                # a few times with a gap, and only give up after the same budget
-                # a failing launch gets.
-                st["attempts"] += 1
-                if st["attempts"] >= MAX_ATTEMPTS:
+                # with a gap, and only give up after the same budget a failing
+                # launch gets. Counted separately: a slow download must not eat
+                # the launch budget and make one later crash skip the job.
+                st["build_tries"] = st.get("build_tries", 0) + 1
+                if st["build_tries"] >= MAX_ATTEMPTS:
                     log(f"{j['name']}: data missing ({j['data']}) after "
-                        f"{st['attempts']} builds → skipped")
+                        f"{st['build_tries']} builds → skipped")
                     st["idx"] += 1
-                    st["attempts"], st["bad_ref"] = 0, False
+                    st["attempts"], st["bad_ref"], st["build_tries"] = 0, False, 0
                     save_state(state)
                 else:
                     st["data_next"] = time.time() + 120
                     log(f"{j['name']}: build failed, retry "
-                        f"{st['attempts']}/{MAX_ATTEMPTS} in 120s")
+                        f"{st['build_tries']}/{MAX_ATTEMPTS} in 120s")
                 continue
 
+            st["build_tries"] = 0
             ref = None
             if not st["bad_ref"]:
                 ref = job_checkpoint(acct, TOKENS[acct], j) or j.get("ref")

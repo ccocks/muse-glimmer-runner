@@ -20,6 +20,7 @@ import argparse
 import gzip
 import json
 import os
+import threading
 import urllib.request
 from pathlib import Path
 
@@ -78,36 +79,51 @@ def _list(harness: str) -> list[str]:
     return [n for _, n in sorted(got)]
 
 
+_BUILD_LOCKS: dict[str, threading.RLock] = {}
+_BUILD_GUARD = threading.Lock()
+
+
+def _lock(name: str) -> threading.RLock:
+    with _BUILD_GUARD:
+        return _BUILD_LOCKS.setdefault(name, threading.RLock())
+
+
 def build(name: str) -> Path:
     harness, off, n = CORPORA[name]
-    if harness == "opencode_adv":
-        # Advanced-only rows from Nemotron-SFT-OpenCode-v1, streamed by
-        # poc/opencode_adv.py; not an Open-SWE harness.
-        from poc.opencode_adv import build as build_advanced
-        return build_advanced(name)
-    files = _list(harness)[off:off + n]
-    if len(files) < n:
-        raise SystemExit(f"{name}: only {len(files)} shards left for {harness} at offset {off}")
-    TMP.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for f in files:
-        p = TMP / Path(f).name
-        if not p.exists():
-            urllib.request.urlretrieve(RAW + f, p)
-        rs, _ = oswe(p)
-        rows.extend(rs)
-        p.unlink(missing_ok=True)
-    rows.sort(key=lambda r: (str(r["messages"][1].get("content"))[:120],
-                             json.dumps(r["messages"][-1])[:200]))
-    DEST.mkdir(parents=True, exist_ok=True)
     out = DEST / f"{name}.jsonl"
-    # Write then rename: a prefetch can be interrupted (runner killed, HF stall)
-    # without leaving a truncated corpus that the next launch would accept.
-    tmp = out.with_name(f"{name}.jsonl.tmp{os.getpid()}")
-    with tmp.open("w") as fh:
-        for r in rows:
-            fh.write(json.dumps(r) + "\n")
-    os.replace(tmp, out)
+    # One build per corpus at a time: the prefetch thread and a launch can ask
+    # for the same file at handoff, and two writers sharing a temp name would
+    # corrupt it. The second caller waits, then finds the finished file.
+    with _lock(name):
+        if out.exists():
+            return out
+        if harness == "opencode_adv":
+            # Advanced-only rows from Nemotron-SFT-OpenCode-v1, streamed by
+            # poc/opencode_adv.py; not an Open-SWE harness.
+            from poc.opencode_adv import build as build_advanced
+            return build_advanced(name)
+        files = _list(harness)[off:off + n]
+        if len(files) < n:
+            raise SystemExit(f"{name}: only {len(files)} shards left for {harness} at offset {off}")
+        TMP.mkdir(parents=True, exist_ok=True)
+        rows = []
+        for f in files:
+            p = TMP / Path(f).name
+            if not p.exists():
+                urllib.request.urlretrieve(RAW + f, p)
+            rs, _ = oswe(p)
+            rows.extend(rs)
+            p.unlink(missing_ok=True)
+        rows.sort(key=lambda r: (str(r["messages"][1].get("content"))[:120],
+                                 json.dumps(r["messages"][-1])[:200]))
+        DEST.mkdir(parents=True, exist_ok=True)
+        # Write then rename: a prefetch can be interrupted (runner killed, HF
+        # stall) without leaving a truncated corpus that a launch would accept.
+        tmp = out.with_name(f"{name}.jsonl.tmp{os.getpid()}")
+        with tmp.open("w") as fh:
+            for r in rows:
+                fh.write(json.dumps(r) + "\n")
+        os.replace(tmp, out)
     from poc.build_new import est_tokens
     toks = sum(est_tokens(r["messages"]) for r in rows)
     print(f"{name}: {len(rows)} rows from {len(files)} {harness} shards, ~{toks/1e6:.0f}M tokens")

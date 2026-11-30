@@ -83,7 +83,7 @@ jobs:
           git add -f poc/runs/*.log poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json || true
           [ -f poc/runs/foreman_state3.json ] && git add -f poc/runs/foreman_state3.json || true
           git diff --cached --quiet || git commit -m "progress a3 $(date -u +%FT%TZ)"
-          git push || { git pull --rebase --autostash && git push; }
+          git push || { git pull --rebase --autostash origin main && git push origin HEAD:main; }
 
       # Chain the next run immediately; 50-minute floor so a fail-fast run cannot
       # become a dispatch loop.
