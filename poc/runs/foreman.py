@@ -306,7 +306,12 @@ def job_checkpoint(acct: str, token: str, j) -> str | None:
             if not (run_id.startswith("run-") and step.isdigit()):
                 continue
             n = int(step)
-            if n <= steps and steps - n <= 40 and n > best_step:
+            # A save lands as its step finishes, so the newest checkpoint can be
+            # up to one save interval ahead of the last line in the log. Using
+            # it loses nothing; the old ``n <= steps`` rule stepped back to the
+            # previous save and recomputed up to 8 steps (~2 min) on every
+            # restart.
+            if n <= steps + SAVE_EVERY and steps - n <= 40 and n > best_step:
                 best, best_step = f"{acct}/{run_id}/step-{n}", n
     return best
 
