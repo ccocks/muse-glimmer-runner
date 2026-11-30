@@ -1,0 +1,62 @@
+# One-off, manually dispatched probe: run the driver's own launch() for an
+# account's next queued job and report the real Fireworks training session it
+# creates. Separate concurrency group so it never blocks or replaces train /
+# train3, and no persist step: it only reads the repo and deletes its own
+# session. See poc/handoff_launch_probe.py.
+name: handoff-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "genlabs | caeso-malik-cgyu96ql | dj49mc6k"
+        required: true
+        type: string
+      mode:
+        description: "probe (leave the live session) or probe-free (free the slot first)"
+        required: false
+        default: probe
+        type: string
+
+concurrency:
+  group: handoff-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: install
+        run: |
+          python -m pip install -U pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e . pyarrow zstandard
+
+      - name: unzip corpora
+        run: |
+          mkdir -p poc/data/traces/clean
+          for f in data/*.jsonl.gz; do
+            gunzip -c "$f" > "poc/data/traces/clean/$(basename "${f%.gz}")"
+          done
+          cp data/eval_small.jsonl poc/data/eval_small.jsonl
+          cp data/eval_agent_300.jsonl poc/data/eval_agent_300.jsonl
+
+      - name: probe
+        env:
+          FIREWORKS_TOKEN: ${{ secrets.FIREWORKS_TOKEN }}
+          FIREWORKS_TOKEN2: ${{ secrets.FIREWORKS_TOKEN2 }}
+          FIREWORKS_TOKEN3: ${{ secrets.FIREWORKS_TOKEN3 }}
+          PY: python
+        run: python -u poc/handoff_launch_probe.py "${{ inputs.account }}" "${{ inputs.mode }}"
