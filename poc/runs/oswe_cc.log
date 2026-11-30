@@ -1,0 +1,1 @@
+{"type": "metrics", "step": 1152, "ce_loss": 0.0415, "ppl": 1.0424, "tokens_per_sec": 6450.0, "lr": 0.0001}

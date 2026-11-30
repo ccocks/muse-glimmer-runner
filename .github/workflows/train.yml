@@ -81,8 +81,16 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           git config user.name "training-runner"
           git config user.email "training-runner@users.noreply.github.com"
-          git add -f poc/runs/*.log poc/runs/foreman_state.json poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json
+          # An unmatched glob makes ``git add`` exit 128 under bash -e, which
+          # skipped the commit entirely on 30 Nov 04:30: the new run then saw an
+          # empty log, launched both jobs at step 0 and threw away 1,152 and
+          # 1,192 trained steps. Never let staging fail the step.
+          git add -f poc/runs/*.log poc/runs/foreman_state.json || true
+          git add -f poc/sft_logs/*/dataloader.json poc/sft_logs/*/generation_eval.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "progress $(date -u +%FT%TZ)"
+          # A rejected push used to be swallowed as "non-fatal" in the run that
+          # started before this fix; the retry below is what actually lands it.
+          git fetch -q origin main
           # train3 pushes to the same branch and a rejected push would drop the
           # logs and state the next run resumes from (a job then restarts at
           # step 0), so rebase and try once more instead of giving up.
