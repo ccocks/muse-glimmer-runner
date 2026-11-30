@@ -45,6 +45,7 @@ CORPORA = {
     "oswe_cc2": ("claudecode", 1, 1),
     # account 2 (caeso)
     "oswe_oc": ("opencode", 0, 1),
+    "oc_adv": ("opencode_adv", 0, 1),
     "oswe_ms": ("minisweagent", 0, 1),
     "oswe_swe2": ("sweagent", 1, 1),
     "oswe_oc2": ("opencode", 1, 1),
@@ -72,6 +73,11 @@ def _list(harness: str) -> list[str]:
 
 def build(name: str) -> Path:
     harness, off, n = CORPORA[name]
+    if harness == "opencode_adv":
+        # Advanced-only rows from Nemotron-SFT-OpenCode-v1, streamed by
+        # poc/opencode_adv.py; not an Open-SWE harness.
+        from poc.opencode_adv import build as build_advanced
+        return build_advanced(name)
     files = _list(harness)[off:off + n]
     if len(files) < n:
         raise SystemExit(f"{name}: only {len(files)} shards left for {harness} at offset {off}")

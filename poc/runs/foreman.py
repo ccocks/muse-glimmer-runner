@@ -113,7 +113,9 @@ QUEUES = {
         job("mix_ultra_b", MIX_U_B, 8, 24576, 1, 128),
         job("oswe_oc", "oswe_oc.jsonl", 8, 24576, 1, 128),
         job("oswe_ms", "oswe_ms.jsonl", 8, 24576, 1, 128),
-        job("oswe_swe2", "oswe_swe2.jsonl", 8, 24576, 1, 128),
+        # Replaces one Open-SWE shard: advanced-only OpenCode rows (the hard,
+        # multi-step ones) instead of another samey sweagent shard.
+        job("oc_adv", "oc_adv.jsonl", 8, 24576, 1, 128),
         job("oswe_oc2", "oswe_oc2.jsonl", 8, 24576, 1, 128),
         job("wa_gemini", "wa_gemini.jsonl", 8, 24576, 1, 128),
     ],
