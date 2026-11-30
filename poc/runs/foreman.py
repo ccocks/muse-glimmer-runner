@@ -28,6 +28,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -107,6 +108,10 @@ QUEUES = {
         # Per-model WebArena arms are denser than the cohort repo: Codex GPT-6.2
         # produced 3,613 rows (41.5M tokens) from its 192 successes.
         job("wa_codex", "wa_codex.jsonl", 8, 24576, 1, 128),
+        # Full-throttle tail: without these genlabs idles ~7 h before the promo
+        # expires. Fresh claudecode/opencode shards, never trained here.
+        job("oswe_cc4", "oswe_cc4.jsonl", 8, 24576, 1, 128),
+        job("oswe_oc3", "oswe_oc3.jsonl", 8, 24576, 1, 128),
     ],
     "caeso-malik-cgyu96ql": [
         job("mix_ultra", MIX_U, 8, 24576, 1, 128),
@@ -118,6 +123,9 @@ QUEUES = {
         job("oc_adv", "oc_adv.jsonl", 8, 24576, 1, 128),
         job("oswe_oc2", "oswe_oc2.jsonl", 8, 24576, 1, 128),
         job("wa_gemini", "wa_gemini.jsonl", 8, 24576, 1, 128),
+        # Full-throttle tail (see genlabs): caeso otherwise idles ~13 h.
+        job("oswe_oc4", "oswe_oc4.jsonl", 8, 24576, 1, 128),
+        job("oswe_cc5", "oswe_cc5.jsonl", 8, 24576, 1, 128),
     ],
     "dj49mc6k": [
         job("mix_verified", MIX_V, 8, 24576, 1, 128),
@@ -126,6 +134,9 @@ QUEUES = {
         job("oswe_ms2", "oswe_ms2.jsonl", 8, 24576, 1, 128),
         job("oswe_oh2", "oswe_oh2.jsonl", 8, 24576, 1, 128),
         job("oswe_cc3", "oswe_cc3.jsonl", 8, 24576, 1, 128),
+        # Full-throttle tail (see genlabs): dj49 otherwise idles ~14 h.
+        job("oswe_cc6", "oswe_cc6.jsonl", 8, 24576, 1, 128),
+        job("oswe_oc5", "oswe_oc5.jsonl", 8, 24576, 1, 128),
     ],
 }
 
@@ -163,6 +174,61 @@ def ensure_data(j) -> bool:
     except Exception as e:
         log(f"{j['name']}: wave build failed: {e}")
     return p.exists()
+
+
+def prefetch_next(acct: str, q, st) -> None:
+    """Build the next job's corpus while the current one is still training.
+
+    A build at launch costs 2–5 minutes of an idle GPU slot per handoff, and a
+    build that fails at launch used to skip the job outright. Starting it in the
+    background as soon as its predecessor is running turns the handoff into a
+    session launch instead of a download.
+    """
+    nxt = st["idx"] + 1
+    if nxt >= len(q):
+        return
+    j = q[nxt]
+    try:
+        if Path(j["data"]).exists():
+            return
+    except OSError:
+        return
+    if time.time() - PREFETCH.get(j["name"], 0.0) < 900:
+        return
+    PREFETCH[j["name"]] = time.time()
+
+    def run() -> None:
+        try:
+            ok = ensure_data(j)
+            log(f"{j['name']}: prefetch {'ready' if ok else 'failed'}")
+        except Exception as e:  # noqa: BLE001 - a prefetch must never kill the loop
+            log(f"{j['name']}: prefetch failed: {str(e)[:200]}")
+
+    log(f"{acct}: prefetching next corpus {j['name']}")
+    threading.Thread(target=run, daemon=True).start()
+
+
+def cleanup_data(j) -> None:
+    """Delete a finished job's generated corpus to keep the runner disk free.
+
+    Each Open-SWE corpus is 1–2 GB. With six more jobs queued, leaving every
+    finished corpus on the 14 GB runner fills the disk and later builds (and so
+    later launches) fail. Corpora are deterministic and rebuilt on demand, so a
+    finished job's copy is disposable; committed data/ files are never touched.
+    """
+    p = Path(j["data"])
+    try:
+        from poc.wave_data import CORPORA
+    except Exception:
+        return
+    if p.stem not in CORPORA or not p.exists():
+        return
+    try:
+        mb = p.stat().st_size / 1e6
+        p.unlink()
+        log(f"{j['name']}: freed {mb:.0f} MB corpus")
+    except OSError as e:
+        log(f"{j['name']}: corpus not deleted ({e})")
 
 
 def api(path: str, token: str, timeout: int = 30):
@@ -244,6 +310,9 @@ def job_checkpoint(acct: str, token: str, j) -> str | None:
 
 
 PENDING = RUNS / "pending_models.json"
+# Corpus name → when its background build was last started, so a failed prefetch
+# is not restarted on every 10-second poll.
+PREFETCH: dict[str, float] = {}
 BASE_MODEL = "accounts/fireworks/models/muse-glimmer-30b"
 
 
@@ -454,7 +523,8 @@ def load_state() -> dict:
         except Exception:
             saved = {}
     return {a: {"idx": int(saved.get(a, {}).get("idx", 0)), "proc": None, "attempts": 0,
-                "started": 0.0, "bad_ref": False, "done": False, "last_steps": 0} for a in QUEUES}
+                "started": 0.0, "bad_ref": False, "done": False, "last_steps": 0,
+                "stall": 0, "data_next": 0.0} for a in QUEUES}
 
 
 def absorb_more(state) -> None:
@@ -491,6 +561,9 @@ def main() -> None:
             if st["done"] or st["idx"] >= len(q):
                 continue
             if st["proc"] is not None and st["proc"].poll() is None:
+                prefetch_next(acct, q, st)
+                continue
+            if st.get("data_next", 0.0) > time.time():
                 continue
 
             if st["proc"] is not None:
@@ -537,6 +610,7 @@ def main() -> None:
                         st["attempts"] = MAX_ATTEMPTS
                 if done:
                     log(f"{j['name']}: DONE ({j['model']}) → next")
+                    cleanup_data(j)
                     st["idx"] += 1
                     st["attempts"], st["bad_ref"], st["stall"] = 0, False, 0
                     save_state(state)
@@ -582,10 +656,20 @@ def main() -> None:
             # failed the file is absent: skip the job instead of wedging the
             # queue behind a launch that can never read its corpus.
             if not ensure_data(j):
-                log(f"{j['name']}: data missing ({j['data']}) → skipped")
-                st["idx"] += 1
-                st["attempts"], st["bad_ref"] = 0, False
-                save_state(state)
+                # A flaky HF fetch used to skip the job for the whole promo. Retry
+                # a few times with a gap, and only give up after the same budget
+                # a failing launch gets.
+                st["attempts"] += 1
+                if st["attempts"] >= MAX_ATTEMPTS:
+                    log(f"{j['name']}: data missing ({j['data']}) after "
+                        f"{st['attempts']} builds → skipped")
+                    st["idx"] += 1
+                    st["attempts"], st["bad_ref"] = 0, False
+                    save_state(state)
+                else:
+                    st["data_next"] = time.time() + 120
+                    log(f"{j['name']}: build failed, retry "
+                        f"{st['attempts']}/{MAX_ATTEMPTS} in 120s")
                 continue
 
             ref = None

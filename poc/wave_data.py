@@ -54,6 +54,13 @@ CORPORA = {
     "oswe_oh2": ("openhands", 1, 1),
     "oswe_cc3": ("claudecode", 2, 1),
     "oswe_oc3": ("opencode", 2, 1),
+    # Full-throttle tail: shards 3–5 of the two harnesses the user rates highest,
+    # so every account keeps training until the promo expires.
+    "oswe_cc4": ("claudecode", 3, 1),
+    "oswe_cc5": ("claudecode", 4, 1),
+    "oswe_cc6": ("claudecode", 5, 1),
+    "oswe_oc4": ("opencode", 3, 1),
+    "oswe_oc5": ("opencode", 4, 1),
 }
 # Committed corpora are unzipped by the workflow; nothing to build here.
 PRESENT = {"wa_pro"}
@@ -94,9 +101,13 @@ def build(name: str) -> Path:
                              json.dumps(r["messages"][-1])[:200]))
     DEST.mkdir(parents=True, exist_ok=True)
     out = DEST / f"{name}.jsonl"
-    with out.open("w") as fh:
+    # Write then rename: a prefetch can be interrupted (runner killed, HF stall)
+    # without leaving a truncated corpus that the next launch would accept.
+    tmp = out.with_name(f"{name}.jsonl.tmp{os.getpid()}")
+    with tmp.open("w") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
+    os.replace(tmp, out)
     from poc.build_new import est_tokens
     toks = sum(est_tokens(r["messages"]) for r in rows)
     print(f"{name}: {len(rows)} rows from {len(files)} {harness} shards, ~{toks/1e6:.0f}M tokens")
