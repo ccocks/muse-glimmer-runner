@@ -430,3 +430,22 @@ oswe_oc3: 20707 rows from 1 opencode shards, ~241M tokens
 13:38:41 oswe_oc4: progress 1598→2636, attempt budget reset
 13:38:41 oswe_oc4: trace-oswe-oc4 already exists → skipping, no retrain
 13:38:51 caeso-malik-cgyu96ql/oswe_cc5: launch #1 pid=5572 ref=None
+15:35:56 foreman up {"genlabs": 9, "caeso-malik-cgyu96ql": 9} resume_idx {"genlabs": 7, "caeso-malik-cgyu96ql": 8} pending_models 0
+oswe_cc4: 26071 rows from 1 claudecode shards, ~263M tokens
+15:36:21 genlabs: closed stale session ts-7564d2eb2b4241eb82437dc604d24c61 (READY)
+15:36:21 oswe_cc4: recorded step-1976 in dataloader.json so the resume keeps its step
+15:36:21 genlabs/oswe_cc4: launch #1 pid=2685 ref=genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976
+oswe_cc5: 24961 rows from 1 claudecode shards, ~256M tokens
+15:36:47 caeso-malik-cgyu96ql: closed stale session ts-e52d32efde9c4fa0b7993996830be9cc (READY)
+15:36:47 oswe_cc5: recorded step-784 in dataloader.json so the resume keeps its step
+15:36:47 caeso-malik-cgyu96ql/oswe_cc5: launch #1 pid=2720 ref=caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-784
+15:36:57 genlabs: prefetching next corpus oswe_oc3
+oswe_oc3: 20707 rows from 1 opencode shards, ~241M tokens
+15:37:12 oswe_oc3: prefetch ready
+15:49:17 genlabs/oswe_cc4 exited after 775s at step 1979
+15:49:17 oswe_cc4: progress 1975→1979, attempt budget reset
+15:49:30 genlabs/oswe_cc4: launch #1 pid=3067 ref=genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976
+15:49:30 caeso-malik-cgyu96ql/oswe_cc5 exited after 763s at step 834
+15:49:30 oswe_cc5: progress 780→834, attempt budget reset
+15:49:43 oswe_cc5: recorded step-840 in dataloader.json so the resume keeps its step
+15:49:43 caeso-malik-cgyu96ql/oswe_cc5: launch #1 pid=3070 ref=caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-840

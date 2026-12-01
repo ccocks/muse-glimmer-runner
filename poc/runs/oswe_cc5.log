@@ -796,3 +796,166 @@ Intermediate checkpoints are resumable only; set sampler_save_interval for infer
 {"type": "metrics", "step": 778, "ce_loss": 0.1777906643686105, "ppl": 1.1945752278994164, "tokens_per_sec": 10473.397504643166, "lr": 0.0001}
 {"type": "metrics", "step": 779, "ce_loss": 0.10008482297288405, "ppl": 1.1052646659343937, "tokens_per_sec": 10468.376860239616, "lr": 0.0001}
 {"type": "metrics", "step": 780, "ce_loss": 0.12789321414487193, "ppl": 1.1364316413927196, "tokens_per_sec": 10464.35198600464, "lr": 0.0001}
+
+=== foreman 15:36:47 oswe_cc5 epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-784 ===
+rows 24,961   mean 8533 tok/row   epochs 1   batch 8
+steps ≈ 3,120   tokens/step ≈ 68,264   train tokens ≈ 213,014,499 (213.01M)
+resume from caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-784
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 785, "ce_loss": 0.37008296711256833, "ppl": 1.447854734006977, "tokens_per_sec": 205.19294530846773, "lr": 0.0001}
+{"type": "metrics", "step": 786, "ce_loss": 0.7094041428238584, "ppl": 2.032779651367371, "tokens_per_sec": 834.8085745047351, "lr": 0.0001}
+{"type": "metrics", "step": 787, "ce_loss": 0.6098835291268989, "ppl": 1.8402170546124073, "tokens_per_sec": 1249.66223778492, "lr": 0.0001}
+{"type": "metrics", "step": 788, "ce_loss": 0.809359496885924, "ppl": 2.246468655608071, "tokens_per_sec": 1481.4630492232138, "lr": 0.0001}
+{"type": "metrics", "step": 789, "ce_loss": 0.6271346768637276, "ppl": 1.8722383185376998, "tokens_per_sec": 1797.8058432703158, "lr": 0.0001}
+{"type": "metrics", "step": 790, "ce_loss": 0.3955611017779765, "ppl": 1.4852173152415507, "tokens_per_sec": 1910.8660737581015, "lr": 0.0001}
+{"type": "metrics", "step": 791, "ce_loss": 0.47928477826349725, "ppl": 1.6149189638991854, "tokens_per_sec": 2159.065497775297, "lr": 0.0001}
+{"type": "metrics", "step": 792, "ce_loss": 0.564758648312239, "ppl": 1.7590231882702827, "tokens_per_sec": 2622.8128848900838, "lr": 0.0001}
+{"type": "metrics", "step": 793, "ce_loss": 0.7010351235228505, "ppl": 2.0158382694881145, "tokens_per_sec": 2587.683107417751, "lr": 0.0001}
+{"type": "metrics", "step": 794, "ce_loss": 0.5963350685045248, "ppl": 1.8154530819721513, "tokens_per_sec": 2900.1777837945438, "lr": 0.0001}
+{"type": "metrics", "step": 795, "ce_loss": 0.47236287142122246, "ppl": 1.6037792438035188, "tokens_per_sec": 3134.648728511501, "lr": 0.0001}
+{"type": "metrics", "step": 796, "ce_loss": 0.7571156788644897, "ppl": 2.132117631144797, "tokens_per_sec": 3507.65339007525, "lr": 0.0001}
+{"type": "metrics", "step": 797, "ce_loss": 0.21732383578737, "ppl": 1.2427464827673718, "tokens_per_sec": 3557.1058126664893, "lr": 0.0001}
+{"type": "metrics", "step": 798, "ce_loss": 0.6997099541494795, "ppl": 2.013168711550591, "tokens_per_sec": 3829.1562808500425, "lr": 0.0001}
+{"type": "metrics", "step": 799, "ce_loss": 0.22825101081060267, "ppl": 1.2564006560021024, "tokens_per_sec": 3890.006257201051, "lr": 0.0001}
+{"type": "metrics", "step": 800, "ce_loss": 0.5067869938227274, "ppl": 1.6599491905917023, "tokens_per_sec": 3971.954456224828, "lr": 0.0001}
+{"type": "metrics", "step": 801, "ce_loss": 0.5614945148751834, "ppl": 1.7532908624926349, "tokens_per_sec": 3953.203486873159, "lr": 0.0001}
+{"type": "metrics", "step": 802, "ce_loss": 0.483855585833011, "ppl": 1.622317343126667, "tokens_per_sec": 4159.921574512323, "lr": 0.0001}
+{"type": "metrics", "step": 803, "ce_loss": 0.637567555341205, "ppl": 1.891873400509961, "tokens_per_sec": 4441.7601576906945, "lr": 0.0001}
+{"type": "metrics", "step": 804, "ce_loss": 0.489605791107108, "ppl": 1.631672873200298, "tokens_per_sec": 4601.504310314673, "lr": 0.0001}
+{"type": "metrics", "step": 805, "ce_loss": 0.35859892408918054, "ppl": 1.4313226174111835, "tokens_per_sec": 4727.9298609400175, "lr": 0.0001}
+{"type": "metrics", "step": 806, "ce_loss": 0.602999428442388, "ppl": 1.8275923199573696, "tokens_per_sec": 4984.159269228085, "lr": 0.0001}
+{"type": "metrics", "step": 807, "ce_loss": 0.6631981856190169, "ppl": 1.9409900648852176, "tokens_per_sec": 5251.643596070311, "lr": 0.0001}
+{"type": "metrics", "step": 808, "ce_loss": 0.23987795372397575, "ppl": 1.2710940085641385, "tokens_per_sec": 5301.004967534281, "lr": 0.0001}
+{"type": "metrics", "step": 809, "ce_loss": 0.5375414328606626, "ppl": 1.7117931261016595, "tokens_per_sec": 5122.770342380017, "lr": 0.0001}
+{"type": "metrics", "step": 810, "ce_loss": 0.6459060578793847, "ppl": 1.9077147464254736, "tokens_per_sec": 5417.8640727396205, "lr": 0.0001}
+{"type": "metrics", "step": 811, "ce_loss": 0.4032075665845186, "ppl": 1.4966175072100656, "tokens_per_sec": 5551.037927725284, "lr": 0.0001}
+{"type": "metrics", "step": 812, "ce_loss": 0.592968885892501, "ppl": 1.8093522094609962, "tokens_per_sec": 5779.34724544346, "lr": 0.0001}
+{"type": "metrics", "step": 813, "ce_loss": 0.47787493579526674, "ppl": 1.612643786758663, "tokens_per_sec": 5862.968082106534, "lr": 0.0001}
+{"type": "metrics", "step": 814, "ce_loss": 0.47272567994329723, "ppl": 1.6043612141462136, "tokens_per_sec": 5957.263629076566, "lr": 0.0001}
+{"type": "metrics", "step": 815, "ce_loss": 0.5229986455870181, "ppl": 1.687079024343932, "tokens_per_sec": 6167.757396285319, "lr": 0.0001}
+{"type": "metrics", "step": 816, "ce_loss": 0.15419986046497408, "ppl": 1.166724045488287, "tokens_per_sec": 6207.093278921701, "lr": 0.0001}
+{"type": "metrics", "step": 817, "ce_loss": 0.6169782230311558, "ppl": 1.8533192544229644, "tokens_per_sec": 6121.903681569381, "lr": 0.0001}
+{"type": "metrics", "step": 818, "ce_loss": 0.5903122258092796, "ppl": 1.8045517550808032, "tokens_per_sec": 6332.963991243737, "lr": 0.0001}
+{"type": "metrics", "step": 819, "ce_loss": 0.5378039707705069, "ppl": 1.7122425956898935, "tokens_per_sec": 6442.623950383523, "lr": 0.0001}
+{"type": "metrics", "step": 820, "ce_loss": 0.4510596956181573, "ppl": 1.5699749999240147, "tokens_per_sec": 6590.272028427487, "lr": 0.0001}
+{"type": "metrics", "step": 821, "ce_loss": 0.5525536229035989, "ppl": 1.737684748547765, "tokens_per_sec": 6785.383133966738, "lr": 0.0001}
+{"type": "metrics", "step": 822, "ce_loss": 0.6205313185074341, "ppl": 1.8599159871525348, "tokens_per_sec": 6980.507880653766, "lr": 0.0001}
+{"type": "metrics", "step": 823, "ce_loss": 0.5973064465155373, "ppl": 1.8172174299616914, "tokens_per_sec": 7038.686963608937, "lr": 0.0001}
+{"type": "metrics", "step": 824, "ce_loss": 0.32569932760599435, "ppl": 1.3849988753343259, "tokens_per_sec": 7084.898760936061, "lr": 0.0001}
+{"type": "metrics", "step": 825, "ce_loss": 0.5531946273559766, "ppl": 1.7387989692804866, "tokens_per_sec": 6854.87479485635, "lr": 0.0001}
+{"type": "metrics", "step": 826, "ce_loss": 0.3242583940179531, "ppl": 1.3830046210744844, "tokens_per_sec": 6900.076707782121, "lr": 0.0001}
+{"type": "metrics", "step": 827, "ce_loss": 0.501046703314656, "ppl": 1.6504478961937883, "tokens_per_sec": 6999.309540112209, "lr": 0.0001}
+{"type": "metrics", "step": 828, "ce_loss": 0.5450120817454513, "ppl": 1.7246292187817844, "tokens_per_sec": 7189.966904924707, "lr": 0.0001}
+{"type": "metrics", "step": 829, "ce_loss": 0.6461746793096302, "ppl": 1.9082272683232597, "tokens_per_sec": 7386.816494614934, "lr": 0.0001}
+{"type": "metrics", "step": 830, "ce_loss": 0.6414497028625362, "ppl": 1.8992322068863021, "tokens_per_sec": 7547.640041871047, "lr": 0.0001}
+{"type": "metrics", "step": 831, "ce_loss": 0.5956256605216128, "ppl": 1.8141656417773668, "tokens_per_sec": 7697.344204442254, "lr": 0.0001}
+{"type": "metrics", "step": 832, "ce_loss": 0.5500422393884904, "ppl": 1.7333262309611963, "tokens_per_sec": 7837.52667398893, "lr": 0.0001}
+{"type": "metrics", "step": 833, "ce_loss": 0.37821063692386325, "ppl": 1.4596703709736019, "tokens_per_sec": 7457.28835360156, "lr": 0.0001}
+{"type": "metrics", "step": 834, "ce_loss": 0.5307176071482613, "ppl": 1.7001519121333903, "tokens_per_sec": 7597.460100391474, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '1c677ad1-8720-4984-a421-76aeb7e2b394'} with status 499 for self.request_id='run-2724c40e5a78442dbde3b9df080d3996:fut:c260909747c24a90b0e8e6e2d730fe7a' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '33d8ba28-6949-4c13-b305-533fa180b131'} with status 499 for self.request_id='run-2724c40e5a78442dbde3b9df080d3996:fut:c326b52202c04d14aae8d05edccccc26' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'e02d3976-8881-401e-8cfb-f8efcb60a2c5'} with status 499 for self.request_id='run-2724c40e5a78442dbde3b9df080d3996:fut:00aa861f6fc04c3b8cd1503e2eb5b9b4' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '4104266b-ab70-4f9d-bd65-a2eed7672c9e'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1414, in _pipe_collect
+    result = fb_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 912, in result
+    return self._transform(self._inner.result(timeout))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 173, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2205, in _forward_backward_async
+    return await combined_future
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 680, in result_async
+    results = await asyncio.gather(*[future.result_async(timeout) for future in self.futures])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '4104266b-ab70-4f9d-bd65-a2eed7672c9e'} with status 499 for self.request_id='run-2724c40e5a78442dbde3b9df080d3996:fut:39b32e9796cb4e0198f24573d7cc10ad' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+
+=== foreman 15:49:43 oswe_cc5 epochs=1 rank=128 ref=caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-840 ===
+rows 24,961   mean 8533 tok/row   epochs 1   batch 8
+steps ≈ 3,120   tokens/step ≈ 68,264   train tokens ≈ 213,014,499 (213.01M)
+resume from caeso-malik-cgyu96ql/run-f861119a4e264a09ab1d8c6ca3a81e34/step-840
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.

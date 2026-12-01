@@ -1991,3 +1991,113 @@ Intermediate checkpoints are resumable only; set sampler_save_interval for infer
 {"type": "metrics", "step": 1973, "ce_loss": 0.1454028559877099, "ppl": 1.1565053815520663, "tokens_per_sec": 11651.581287791707, "lr": 0.0001}
 {"type": "metrics", "step": 1974, "ce_loss": 0.2556690941327515, "ppl": 1.291325350097812, "tokens_per_sec": 11656.750689424227, "lr": 0.0001}
 {"type": "metrics", "step": 1975, "ce_loss": 0.15541450108059912, "ppl": 1.1681420569139602, "tokens_per_sec": 11661.747632068857, "lr": 0.0001}
+
+=== foreman 15:36:21 oswe_cc4 epochs=1 rank=128 ref=genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976 ===
+rows 26,071   mean 8410 tok/row   epochs 1   batch 8
+steps ≈ 3,258   tokens/step ≈ 67,280   train tokens ≈ 219,258,250 (219.26M)
+resume from genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
+{"type": "metrics", "step": 1977, "ce_loss": 0.07053111256518022, "ppl": 1.0730779551191751, "tokens_per_sec": 193.43477380677922, "lr": 0.0001}
+{"type": "metrics", "step": 1978, "ce_loss": 0.05180198728153278, "ppl": 1.0531671813685834, "tokens_per_sec": 373.3315499065804, "lr": 0.0001}
+{"type": "metrics", "step": 1979, "ce_loss": 0.037316001494064985, "ppl": 1.0380209851990077, "tokens_per_sec": 446.89930020678395, "lr": 0.0001}
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '9b6c2fc4-1c0a-49dd-aecf-b3eb6f481e04'} with status 499 for self.request_id='run-294d52e249c14dc4a8c848f87b9aef83:fut:cb378520d3e34bdaa13ec6555240f2ae' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'd8e7f835-8ae8-4bfa-8687-31673517e968'} with status 499 for self.request_id='run-294d52e249c14dc4a8c848f87b9aef83:fut:c6aa2a61a1a14ece9dfa1ec4976b7a9d' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+pipeline drain: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': '1f809b9b-f3e2-41c5-be1c-fcb145a4d3b9'} with status 499 for self.request_id='run-294d52e249c14dc4a8c848f87b9aef83:fut:5a4da65d8369433abe06f9bc071fb268' and expected type self.model_cls=<class 'fireworks.training.sdk.types.forward_backward_output.ForwardBackwardOutput'>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 482, in _fetch_via_rest
+    result = await _retrieve_response()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 462, in _retrieve_response
+    response = await asyncio.wait_for(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/contextlib.py", line 659, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_response.py", line 643, in __aenter__
+    self.__response = await self._api_request
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/resources/futures.py", line 74, in retrieve
+    await self._post(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1257, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/_base_client.py", line 1062, in request
+    raise self._make_status_error_from_response(err.response) from None
+fireworks.training.sdk._core._exceptions.APIStatusError: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'dbd61b3e-dd1e-4f35-af4d-a27e22c60216'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/poc/sft_launch.py", line 216, in main
+    exec(compile(code, "<sft_launch>", "exec"), {"__name__": "__main__"})
+  File "<sft_launch>", line 30, in <module>
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1533, in main
+    _pipe_collect()
+  File "/home/runner/work/muse-glimmer-runner/muse-glimmer-runner/recipes/sft_loop.py", line 1417, in _pipe_collect
+    optim_result = opt_fut.result(timeout=cfg.step_timeout or DEFAULT_TIMEOUT_S)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 127, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/training_client.py", line 173, in run
+    return await coro
+           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/client.py", line 2146, in _optim_step_async
+    return await _APIFuture(
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 658, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/public_interfaces/api_future.py", line 132, in result_async
+    return await asyncio.shield(asyncio.wrap_future(self._future))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 295, in _result_async
+    await self._handle_transport_error(fetched, state, iteration, start_time)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 311, in _handle_transport_error
+    await self._handle_transport_error_impl(err, state, iteration, start_time)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fireworks/training/sdk/_core/lib/api_future_impl.py", line 415, in _handle_transport_error_impl
+    raise ValueError(
+ValueError: Error retrieving result: Error code: 499 - {'error': {'message': 'Training session was deleted.', 'param': None, 'code': 'CLIENT_CLOSED_REQUEST', 'type': 'error'}, 'request_id': 'dbd61b3e-dd1e-4f35-af4d-a27e22c60216'} with status 499 for self.request_id='run-294d52e249c14dc4a8c848f87b9aef83:fut:64ec4942e2a340efb4be3db294d8fe8e' and expected type self.model_cls=<class 'fireworks.training.sdk.types._pydantic_types.optim_step_response.OptimStepResponse'>
+
+=== foreman 15:49:30 oswe_cc4 epochs=1 rank=128 ref=genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976 ===
+rows 26,071   mean 8410 tok/row   epochs 1   batch 8
+steps ≈ 3,258   tokens/step ≈ 67,280   train tokens ≈ 219,258,250 (219.26M)
+resume from genlabs/run-07ba557cdf7b4f9aa33b7da0734b61a2/step-1976
+
+preflight clean
+
+launching…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Skipping generation eval row 124: prompt length 26124 leaves no room within max_seq_len 24576
+Skipping generation eval row 187: prompt length 24857 leaves no room within max_seq_len 24576
+Skipping generation eval row 188: prompt length 25746 leaves no room within max_seq_len 24576
+Skipping generation eval row 189: prompt length 26753 leaves no room within max_seq_len 24576
+Skipping generation eval row 190: prompt length 27225 leaves no room within max_seq_len 24576
+Skipping generation eval row 193: prompt length 27704 leaves no room within max_seq_len 24576
+Skipping generation eval row 198: prompt length 27307 leaves no room within max_seq_len 24576
+Intermediate checkpoints are resumable only; set sampler_save_interval for inference evaluation.
