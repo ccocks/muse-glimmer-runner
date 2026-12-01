@@ -351,3 +351,17 @@ oswe_cc3: 25506 rows from 1 claudecode shards, ~259M tokens
 05:17:21 dj49mc6k: prefetching next corpus oswe_cc6
 oswe_cc6: 25796 rows from 1 claudecode shards, ~260M tokens
 05:17:38 oswe_cc6: prefetch ready
+10:13:44 foreman up {"dj49mc6k": 8} resume_idx {"dj49mc6k": 5} pending_models 0
+oswe_cc3: 25506 rows from 1 claudecode shards, ~259M tokens
+10:14:09 dj49mc6k: closed stale session ts-57c8e60f1ff64ec19247f3b1655070d8 (READY)
+10:14:09 dj49mc6k/oswe_cc3: launch #1 pid=2407 ref=dj49mc6k/run-5a8d925a7b554bea82730992f0115669/step-1216
+10:14:19 dj49mc6k: prefetching next corpus oswe_cc6
+oswe_cc6: 25796 rows from 1 claudecode shards, ~260M tokens
+10:15:30 oswe_cc6: prefetch ready
+14:00:20 dj49mc6k/oswe_cc3 exited after 13570s at step 2857
+14:00:20 oswe_cc3: progress 1220→2857, attempt budget reset
+14:00:20 oswe_cc3: trace-oswe-cc3 already exists → skipping, no retrain
+14:00:30 dj49mc6k/oswe_cc6: launch #1 pid=5594 ref=None
+14:00:40 dj49mc6k: prefetching next corpus oswe_oc5
+oswe_oc5: 27063 rows from 1 opencode shards, ~304M tokens
+14:00:59 oswe_oc5: prefetch ready
