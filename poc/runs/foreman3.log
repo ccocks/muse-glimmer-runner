@@ -343,3 +343,11 @@ oswe_cc3: 25506 rows from 1 claudecode shards, ~259M tokens
 04:19:47 dj49mc6k: prefetching next corpus oswe_cc6
 oswe_cc6: 25796 rows from 1 claudecode shards, ~260M tokens
 04:20:01 oswe_cc6: prefetch ready
+05:16:41 foreman up {"dj49mc6k": 8} resume_idx {"dj49mc6k": 5} pending_models 0
+oswe_cc3: 25506 rows from 1 claudecode shards, ~259M tokens
+05:17:11 dj49mc6k: closed stale session ts-c64d88579b1a4b7696191f37f75ba6ee (READY)
+05:17:11 oswe_cc3: recorded step-192 in dataloader.json so the resume keeps its step
+05:17:11 dj49mc6k/oswe_cc3: launch #1 pid=3244 ref=dj49mc6k/run-1428ff59697b4905a5d60c00e92aa58b/step-192
+05:17:21 dj49mc6k: prefetching next corpus oswe_cc6
+oswe_cc6: 25796 rows from 1 claudecode shards, ~260M tokens
+05:17:38 oswe_cc6: prefetch ready
